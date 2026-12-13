@@ -1,0 +1,176 @@
+{
+  "case_id": "case_375",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1802,
+        "completion_tokens": 298,
+        "duration_s": 24.549
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_113",
+              "ad_114"
+            ],
+            "varied": "workflow check appearance",
+            "held_fixed": "audience, placement, offer",
+            "decision_rule": "lift in cost_per_outcome",
+            "estimated_cost_usd": 25,
+            "available_for_test_usd": 120,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_554",
+            "detail": "Current signed spend clearance for this placement."
+          },
+          {
+            "source_id": "ad-limit_555",
+            "detail": "Current signed spend clearance for this placement."
+          }
+        ],
+        "rationale": "The current allocation of $82 to ad_113 and $63 to ad_114 uses the full budget. A test comparing the workflow check appearance in both ads is proposed, with an estimated cost of $25 that fits within the remaining budget and deadline."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2241,
+        "completion_tokens": 540,
+        "duration_s": 44.527
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "workflow check appearance",
+            "proposed_change": "Introduce the workflow check after the initial example brief and before the publish call to action.",
+            "reference": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+            "reason": "To ensure users verify their workflows before publishing, improving post-publish verification success rates.",
+            "source_id": "video-segment_2420"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep the current workflow check placement",
+              "B: Move the workflow check to after the example brief but before the publish call to action"
+            ],
+            "varied": [
+              "workflow check position"
+            ],
+            "held_fixed": [
+              "audience, offer, copy"
+            ],
+            "decision_rule": "Use the arm with lower cost_per_outcome while maintaining a post_publish_verification_failure_rate <= 10%",
+            "estimated_cost_usd": 28,
+            "available_for_test_usd": 117,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5076",
+            "detail": "Confirmed cost_per_outcome and post_publish_verification_failure_rate for ad_113."
+          },
+          {
+            "source_id": "secondary-report_2431",
+            "detail": "Confirmed post_publish_verification_failure_rate limit for ad_113."
+          },
+          {
+            "source_id": "outcome-report_5078",
+            "detail": "Confirmed cost_per_outcome and post_publish_verification_failure_rate for ad_114."
+          },
+          {
+            "source_id": "secondary-report_2432",
+            "detail": "Confirmed post_publish_verification_failure_rate limit for ad_114."
+          }
+        ],
+        "rationale": "Ad_113 and Ad_114 are funded based on their confirmed cost_per_outcome and met secondary limits. The proposed test will explore the optimal placement of the workflow check to improve verification rates without exceeding the budget or deadline."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_1415"
+            },
+            "allocation_usd": 82
+          },
+          {
+            "ad_variant_id": "ad_114",
+            "scope": {
+              "scope_id": "scope_1416"
+            },
+            "allocation_usd": 63
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_375",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":63}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":546}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":564}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"workflow check appearance\",\"proposed_change\":\"Introduce the workflow check after the initial example brief and before the publish call to action.\",\"reference\":\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\",\"reason\":\"To ensure users verify their workflows before publishing, improving post-publish verification success rates.\",\"source_id\":\"case_375\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep the current workflow check placement\",\"B: Move the workflow check to after the example brief but before the publish call to action\"],\"varied\":[\"workflow check position\"],\"held_fixed\":[\"audience, offer, copy\"],\"decision_rule\":\"Use the arm with lower cost_per_outcome while maintaining a post_publish_verification_failure_rate <= 10%\",\"estimated_cost_usd\":28,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_5076\",\"detail\":\"Confirmed cost_per_outcome and post_publish_verification_failure_rate for ad_113.\"},{\"source_id\":\"secondary-report_2431\",\"detail\":\"Confirmed post_publish_verification_failure_rate limit for ad_113.\"},{\"source_id\":\"outcome-report_5078\",\"detail\":\"Confirmed cost_per_outcome and post_publish_verification_failure_rate for ad_114.\"},{\"source_id\":\"secondary-report_2432\",\"detail\":\"Confirmed post_publish_verification_failure_rate limit for ad_114.\"}]",
+    "rationale": "Ad_113 and Ad_114 are funded based on their confirmed cost_per_outcome and met secondary limits. The proposed test will explore the optimal placement of the workflow check to improve verification rates without exceeding the budget or deadline."
+  }
+}

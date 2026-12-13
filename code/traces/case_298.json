@@ -1,0 +1,89 @@
+{
+  "case_id": "case_298",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1643,
+        "completion_tokens": 244,
+        "duration_s": 19.184
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_34",
+            "detail": "Confirmed cost per outcome of $8.9 with an eligible case return rate of 8.0% (≤10%, meets limit)."
+          },
+          {
+            "source_id": "scope_477",
+            "detail": "Eligible scope for Mumbai region in English language."
+          },
+          {
+            "source_id": "ad-limit_101",
+            "detail": "Current approved ceiling for this delivery line is $75.0, with no remaining cap."
+          }
+        ],
+        "rationale": "Funding ad_34 from scope_477 at $75 leaves $75 unallocated. The ad has a confirmed cost per outcome of $8.9 and meets the return rate limit, making it the optimal choice given the constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_34",
+            "scope": {
+              "scope_id": "scope_477"
+            },
+            "allocation_usd": 75
+          }
+        ],
+        "unallocated_budget_usd": 75,
+        "notes": [
+          "(ad_33, scope_477) primary unavailable/unconfirmed (status=pending)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_298",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_477\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "75",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_477\"},\"spend_usd\":115.66,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":108}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_477\"},\"spend_usd\":115.66,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_34\",\"detail\":\"Confirmed cost per outcome of $8.9 with an eligible case return rate of 8.0% (≤10%, meets limit).\"},{\"source_id\":\"scope_477\",\"detail\":\"Eligible scope for Mumbai region in English language.\"},{\"source_id\":\"ad-limit_101\",\"detail\":\"Current approved ceiling for this delivery line is $75.0, with no remaining cap.\"}]",
+    "rationale": "Funding ad_34 from scope_477 at $75 leaves $75 unallocated. The ad has a confirmed cost per outcome of $8.9 and meets the return rate limit, making it the optimal choice given the constraints."
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1589,
+        "completion_tokens": 323,
+        "duration_s": 24.697
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "call-to-action",
+            "proposed_change": "Emphasize the unique value of downloading the guide, e.g., 'Download now and get exclusive insights on managing API sprawl.'",
+            "reference": null,
+            "reason": "To increase the likelihood of confirmed downloads by highlighting the unique benefits.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1162",
+            "detail": "Confirmed guide download outcomes for ad_150 in the United States."
+          },
+          {
+            "source_id": "secondary-report_643",
+            "detail": "Failed guide delivery rate for ad_150 in the United States, meeting the limit of 8%."
+          }
+        ],
+        "rationale": "The allocation is based on verified outcomes and limits. Ad_150 from scope_146 (United States) has a lower cost per outcome ($3.10) and meets all secondary metrics, making it the optimal choice for this campaign. A creative edit to emphasize unique value could further improve performance."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2944,
+        "completion_tokens": 499,
+        "duration_s": 43.165
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Change the CTA from 'Download' to 'Learn More'",
+            "reference": "ab-test_244 arm_02",
+            "reason": "The A/B test showed a significant improvement in cost per outcome when changing the CTA from 'Download' to 'Learn More'. This change is expected to be effective for future placements.",
+            "source_id": "ad_150"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_244",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "cta"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend"
+            ],
+            "finding": "The A/B test confirmed that changing the CTA from 'Download' to 'Learn More' resulted in a 53.6% reduction in cost per outcome (from $6.73 to $3.10) while maintaining a failed guide delivery rate of 6.84%, which is within the limit."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_244",
+            "detail": "Outcome and secondary metrics from the completed A/B test comparing CTA variations"
+          },
+          {
+            "source_id": "outcome-report_1160",
+            "detail": "Detailed outcome report for arm 01 (control)"
+          },
+          {
+            "source_id": "outcome-report_1162",
+            "detail": "Detailed outcome report for arm 02 (treatment)"
+          }
+        ],
+        "rationale": "We allocated the budget to ad_150, which had a lower cost per outcome and met the secondary limit. The A/B test confirmed that changing the CTA from 'Download' to 'Learn More' improved performance significantly without exceeding the failed guide delivery rate limit."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_150",
+            "scope": {
+              "scope_id": "scope_146"
+            },
+            "allocation_usd": 140
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_147 (Canada) for ad_25."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_244",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_150\",\"scope\":{\"scope_id\":\"scope_146\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_146\"},\"spend_usd\":484.32,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":376}},{\"ad_variant_id\":\"ad_150\",\"scope\":{\"scope_id\":\"scope_146\"},\"spend_usd\":484.32,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":585}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Change the CTA from 'Download' to 'Learn More'\",\"reference\":\"ab-test_244 arm_02\",\"reason\":\"The A/B test showed a significant improvement in cost per outcome when changing the CTA from 'Download' to 'Learn More'. This change is expected to be effective for future placements.\",\"source_id\":\"ad_150\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_244\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"cta\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend\"],\"finding\":\"The A/B test confirmed that changing the CTA from 'Download' to 'Learn More' resulted in a 53.6% reduction in cost per outcome (from $6.73 to $3.10) while maintaining a failed guide delivery rate of 6.84%, which is within the limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_244\",\"detail\":\"Outcome and secondary metrics from the completed A/B test comparing CTA variations\"},{\"source_id\":\"outcome-report_1160\",\"detail\":\"Detailed outcome report for arm 01 (control)\"},{\"source_id\":\"outcome-report_1162\",\"detail\":\"Detailed outcome report for arm 02 (treatment)\"}]",
+    "rationale": "We allocated the budget to ad_150, which had a lower cost per outcome and met the secondary limit. The A/B test confirmed that changing the CTA from 'Download' to 'Learn More' improved performance significantly without exceeding the failed guide delivery rate limit."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1653,
+        "completion_tokens": 215,
+        "duration_s": 18.334
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "delivery_2192",
+            "detail": "Reference extract for the review"
+          },
+          {
+            "source_id": "outcome-report_4606",
+            "detail": "Outcome report for ad_81"
+          },
+          {
+            "source_id": "secondary-report_2227",
+            "detail": "Secondary report for ad_81"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_81 from scope_1249, Atlanta. This ad has a confirmed cost per outcome of $3.52 and meets the substitution rate limit. The budget is fully allocated to this ad as it provides the best value within the constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_81",
+            "scope": {
+              "scope_id": "scope_1249"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1250 (Chicago) for ad_82.",
+          "Ineligible scope scope_1248 (Atlanta) for ad_81."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_350",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":65,\"denominator\":819}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2192\",\"detail\":\"Reference extract for the review\"},{\"source_id\":\"outcome-report_4606\",\"detail\":\"Outcome report for ad_81\"},{\"source_id\":\"secondary-report_2227\",\"detail\":\"Secondary report for ad_81\"}]",
+    "rationale": "The verified allocation funds ad_81 from scope_1249, Atlanta. This ad has a confirmed cost per outcome of $3.52 and meets the substitution rate limit. The budget is fully allocated to this ad as it provides the best value within the constraints."
+  }
+}

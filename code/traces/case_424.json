@@ -1,0 +1,149 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1595,
+        "completion_tokens": 220,
+        "duration_s": 17.665
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1220",
+            "detail": "Confirmed outcomes and primary metric for ad_157 in scope_165 (Northeast)."
+          },
+          {
+            "source_id": "secondary-report_673",
+            "detail": "Secondary metric for ad_157 in scope_165 (Northeast) meets the limit of 8% failed guide delivery rate."
+          }
+        ],
+        "rationale": "The verified allocation funds ad_157 with a confirmed cost per unique confirmed AI factory guide download of $5.04, within the budget and meeting all secondary limits. This ad performed better than the other candidate in the Northeast region."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2896,
+        "completion_tokens": 517,
+        "duration_s": 39.122
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "ad_copy",
+            "proposed_change": "Start here if you are planning AI factory infrastructure.\nPlanning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+            "reference": "ad_157",
+            "reason": "The ad copy change in Arm B resulted in a significant improvement in cost per outcome while meeting the secondary limit on failed guide delivery rate.",
+            "source_id": "ab-test_424"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_424",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+            ],
+            "finding": "The ad copy change in Arm B resulted in a significant improvement in cost per outcome (5.04 vs 10.47) while meeting the secondary limit on failed guide delivery rate (7.07% vs 7.14%). This supports the claim that the improved unique confirmed AI factory guide downloads were due to the ad copy change."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_424",
+            "detail": "Outcome and secondary rate comparison between two arms of an A/B test"
+          },
+          {
+            "source_id": "outcome-report_1220",
+            "detail": "Detailed outcome report for Arm B (ad_157)"
+          },
+          {
+            "source_id": "secondary-report_673",
+            "detail": "Secondary rate report for Arm B (ad_157)"
+          }
+        ],
+        "rationale": "We funded ad_157 with the improved ad copy, as it achieved a lower cost per outcome while meeting the secondary limit on failed guide delivery rate. The A/B test results confirm that this change was responsible for the improvement in unique confirmed AI factory guide downloads."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_157",
+            "scope": {
+              "scope_id": "scope_165"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_166 (West Coast) for ad_47."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_424",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":336}},{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":396}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Start here if you are planning AI factory infrastructure.\\nPlanning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"reference\":\"ad_157\",\"reason\":\"The ad copy change in Arm B resulted in a significant improvement in cost per outcome while meeting the secondary limit on failed guide delivery rate.\",\"source_id\":\"ab-test_424\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_424\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend\"],\"finding\":\"The ad copy change in Arm B resulted in a significant improvement in cost per outcome (5.04 vs 10.47) while meeting the secondary limit on failed guide delivery rate (7.07% vs 7.14%). This supports the claim that the improved unique confirmed AI factory guide downloads were due to the ad copy change.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_424\",\"detail\":\"Outcome and secondary rate comparison between two arms of an A/B test\"},{\"source_id\":\"outcome-report_1220\",\"detail\":\"Detailed outcome report for Arm B (ad_157)\"},{\"source_id\":\"secondary-report_673\",\"detail\":\"Secondary rate report for Arm B (ad_157)\"}]",
+    "rationale": "We funded ad_157 with the improved ad copy, as it achieved a lower cost per outcome while meeting the secondary limit on failed guide delivery rate. The A/B test results confirm that this change was responsible for the improvement in unique confirmed AI factory guide downloads."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1973,
+        "completion_tokens": 198,
+        "duration_s": 15.214
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5222",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          },
+          {
+            "source_id": "outcome-report_5223",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_195, which achieved a cost per outcome of $8.34 with an eligible fold8 return rate of 6.56%, meeting the limit of <=10%. The other ad did not meet this criteria."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4024,
+        "completion_tokens": 415,
+        "duration_s": 33.66
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "opening segment",
+            "proposed_change": "Maintain the opening segment as is, focusing on the 'SAMSUNG presents' caption.",
+            "reference": "video-segment_522",
+            "reason": "The opening segment has a low CTA click rate but does not significantly impact overall performance.",
+            "source_id": "video-segment_522"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test-5222",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening segment presentation"
+            ],
+            "held_fixed": [
+              "audience, delivery dates, qualifying cohort, offer and destination"
+            ],
+            "finding": "The ad with the 'Explore what you can do on the Galaxy Z Fold8.' copy (ad_195) performed better in terms of CPO and secondary rate compared to the alternative presentation (ad_194)."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_522",
+            "detail": "Opening segment with 'SAMSUNG presents' caption."
+          },
+          {
+            "source_id": "ab-test-5222",
+            "detail": "Completed A/B test comparing two presentations of the ad copy."
+          }
+        ],
+        "rationale": "Ad_195, which includes the 'Explore what you can do on the Galaxy Z Fold8.' copy in its opening segment, performed better with a lower cost per outcome and secondary rate. No creative edits are proposed as the existing ad is effective."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_195",
+            "scope": {
+              "scope_id": "scope_1169"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1170 (Texas) for ad_45."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_216",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":427}},{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":536}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"opening segment\",\"proposed_change\":\"Maintain the opening segment as is, focusing on the 'SAMSUNG presents' caption.\",\"reference\":\"video-segment_522\",\"reason\":\"The opening segment has a low CTA click rate but does not significantly impact overall performance.\",\"source_id\":\"video-segment_522\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_522\",\"detail\":\"Opening segment with 'SAMSUNG presents' caption.\"}]",
+    "rationale": "Ad_195, which includes the 'Explore what you can do on the Galaxy Z Fold8.' copy in its opening segment, performed better with a lower cost per outcome and secondary rate. No creative edits are proposed as the existing ad is effective."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1658,
+        "completion_tokens": 190,
+        "duration_s": 16.535
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "scope_1255",
+            "detail": "Eligible scope for California"
+          },
+          {
+            "source_id": "delivery_2200",
+            "detail": "Reference delivery for ad_117"
+          },
+          {
+            "source_id": "outcome-report_4622",
+            "detail": "Outcome report for ad_117"
+          }
+        ],
+        "rationale": "The allocation is based on the verified evidence, with ad_117 from scope_1255 (California) selected as it meets the criteria and has a confirmed cost per outcome of $4.72, within the budget limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3485,
+        "completion_tokens": 475,
+        "duration_s": 42.16
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Use the Anker soundcore brand in the creative to set an engagement target for the next test.",
+            "reference": "ad_119 and ad_122",
+            "reason": "The Anker soundcore ads have a higher return rate, indicating better customer retention. This suggests that using their brand could help achieve the desired outcome.",
+            "source_id": "ad_119, ad_122"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Use JBL Soundgear Clips in the creative",
+              "B: Use Anker soundcore in the creative"
+            ],
+            "varied": [
+              "brand"
+            ],
+            "held_fixed": [
+              "audience, placement, offer, copy"
+            ],
+            "decision_rule": "Use the brand with higher return rate based on past performance.",
+            "estimated_cost_usd": 300,
+            "available_for_test_usd": 120,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "secondary-report_608",
+            "detail": "Anker soundcore delivery in California had a return rate of 19.2% (32/168)"
+          },
+          {
+            "source_id": "secondary-report_610",
+            "detail": "Anker soundcore delivery in Florida had a return rate of 14.5% (27/189)"
+          }
+        ],
+        "rationale": "Ad_117 and ad_118 were not funded due to their higher cost per outcome. The secondary limit for eligible_soundgear_clips_return_rate was met by both ads, but the proposed test will use Anker soundcore based on its better return rate performance in past deliveries."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_117",
+            "scope": {
+              "scope_id": "scope_1255"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1256 (Florida) for ad_118."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_359",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":396}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":420}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy\",\"proposed_change\":\"Use the Anker soundcore brand in the creative to set an engagement target for the next test.\",\"reference\":\"ad_119 and ad_122\",\"reason\":\"The Anker soundcore ads have a higher return rate, indicating better customer retention. This suggests that using their brand could help achieve the desired outcome.\",\"source_id\":\"case_359\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Use JBL Soundgear Clips in the creative\",\"B: Use Anker soundcore in the creative\"],\"varied\":[\"brand\"],\"held_fixed\":[\"audience, placement, offer, copy\"],\"decision_rule\":\"Use the brand with higher return rate based on past performance.\",\"estimated_cost_usd\":300,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_359\",\"detail\":\"Objective cost_per_outcome, budget $150, cutoff 2026-07-18.\"},{\"source_id\":\"outcome-report_4622\",\"detail\":\"Outcome count for ad_117 in scope_1255.\"},{\"source_id\":\"secondary-report_2233\",\"detail\":\"Secondary metric for ad_117 in scope_1255.\"},{\"source_id\":\"outcome-report_4624\",\"detail\":\"Outcome count for ad_118 in scope_1255.\"},{\"source_id\":\"secondary-report_2234\",\"detail\":\"Secondary metric for ad_118 in scope_1255.\"}]",
+    "rationale": "Ad_117 and ad_118 were not funded due to their higher cost per outcome. The secondary limit for eligible_soundgear_clips_return_rate was met by both ads, but the proposed test will use Anker soundcore based on its better return rate performance in past deliveries."
+  }
+}

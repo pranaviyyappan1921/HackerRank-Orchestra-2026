@@ -1,0 +1,144 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1792,
+        "completion_tokens": 250,
+        "duration_s": 18.495
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_75",
+            "detail": "The ad uses the signed creative and retains the caption to ask how the exact electric trim fits a route, while the picture may carry the generic Kangoo Van title."
+          },
+          {
+            "source_id": "scope_1146",
+            "detail": "The scope is for Greater London, which aligns with the campaign's target region."
+          }
+        ],
+        "rationale": "Ad_75 from delivery_2051 in scope_1146 (Greater London) was verified to meet all criteria. It has a confirmed cost per outcome of $6.33 and a dealer no-show rate of 14%, which is within the limit. The ad uses the signed creative with the required caption, and the picture may carry the generic Kangoo Van title as specified."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2151,
+        "completion_tokens": 517,
+        "duration_s": 36.259
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_75",
+            "element": "caption",
+            "proposed_change": "Retain the current caption: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'",
+            "reference": null,
+            "reason": "The existing creative meets the secondary limit and aligns with the client's objective.",
+            "source_id": "ad_75"
+          },
+          {
+            "ad_variant_id": "ad_76",
+            "element": "caption",
+            "proposed_change": "Retain the current caption: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+            "reference": null,
+            "reason": "The existing creative meets the secondary limit and aligns with the client's objective.",
+            "source_id": "ad_76"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4310",
+            "detail": "Confirmed cost_per_outcome of $6.33 for ad_75, within the budget."
+          },
+          {
+            "source_id": "secondary-report_2107",
+            "detail": "Dealer no-show rate is 14.0%, meeting the limit of <=18% for ad_75."
+          },
+          {
+            "source_id": "outcome-report_4312",
+            "detail": "Confirmed cost_per_outcome of $6.33 for ad_76, within the budget."
+          },
+          {
+            "source_id": "secondary-report_2108",
+            "detail": "Dealer no-show rate is 14.29%, meeting the limit of <=18% for ad_76."
+          }
+        ],
+        "rationale": "Both ads, ad_75 and ad_76, meet the secondary dealer no-show rate limit of <=18%. The captions are retained as they align with the client's objective. No creative edits or tests were proposed within the given timeframe."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_75",
+            "scope": {
+              "scope_id": "scope_1146"
+            },
+            "allocation_usd": 155
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1147 (West Midlands) for ad_169."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_162",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":42,\"denominator\":300}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":39,\"denominator\":273}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"caption\",\"proposed_change\":\"Retain the current caption: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'\",\"reference\":null,\"reason\":\"The existing creative meets the secondary limit and aligns with the client's objective.\",\"source_id\":\"ad_75\"},{\"ad_variant_id\":\"ad_76\",\"element\":\"caption\",\"proposed_change\":\"Retain the current caption: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'\",\"reference\":null,\"reason\":\"The existing creative meets the secondary limit and aligns with the client's objective.\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_4310\",\"detail\":\"Confirmed cost_per_outcome of $6.33 for ad_75, within the budget.\"},{\"source_id\":\"secondary-report_2107\",\"detail\":\"Dealer no-show rate is 14.0%, meeting the limit of <=18% for ad_75.\"},{\"source_id\":\"outcome-report_4312\",\"detail\":\"Confirmed cost_per_outcome of $6.33 for ad_76, within the budget.\"},{\"source_id\":\"secondary-report_2108\",\"detail\":\"Dealer no-show rate is 14.29%, meeting the limit of <=18% for ad_76.\"}]",
+    "rationale": "Both ads, ad_75 and ad_76, meet the secondary dealer no-show rate limit of <=18%. The captions are retained as they align with the client's objective. No creative edits or tests were proposed within the given timeframe."
+  }
+}

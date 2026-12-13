@@ -1,0 +1,142 @@
+{
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1697,
+        "completion_tokens": 205,
+        "duration_s": 16.089
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_25",
+            "detail": "Confirmed cost per outcome of $7.01 with an intended audience share of delivered guides meeting the 80% threshold."
+          },
+          {
+            "source_id": "scope_507",
+            "detail": "United States region, en-US language, scope cap of $140."
+          }
+        ],
+        "rationale": "Ad 'ad_25' was selected for funding as it meets the criteria with a confirmed cost per outcome of $7.01 and an intended audience share of delivered guides at 80%, which is within the required limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2066,
+        "completion_tokens": 339,
+        "duration_s": 27.587
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_24",
+              "B: ad_25"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer"
+            ],
+            "decision_rule": "Select the version with a lower cost per confirmed intended-guide download after at least 100 outcomes.",
+            "estimated_cost_usd": 280,
+            "available_for_test_usd": 140,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_24",
+            "detail": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance."
+          },
+          {
+            "source_id": "ad_25",
+            "detail": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes."
+          }
+        ],
+        "rationale": "Ad ad_25 was selected for funding as it meets the secondary limit with an intended audience share of 80.0%. A proposed test between ad_24 and ad_25 will help determine which version performs better in terms of cost per confirmed intended-guide download."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_25",
+            "scope": {
+              "scope_id": "scope_507"
+            },
+            "allocation_usd": 140
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_24, scope_507) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_508 (Berlin) for ad_24."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_349",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":77.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":false,\"numerator\":93,\"denominator\":120}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":true,\"numerator\":104,\"denominator\":130}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_24\",\"B: ad_25\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\"],\"decision_rule\":\"Select the version with a lower cost per confirmed intended-guide download after at least 100 outcomes.\",\"estimated_cost_usd\":280,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_24\",\"detail\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"},{\"source_id\":\"ad_25\",\"detail\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"}]",
+    "rationale": "Ad ad_25 was selected for funding as it meets the secondary limit with an intended audience share of 80.0%. A proposed test between ad_24 and ad_25 will help determine which version performs better in terms of cost per confirmed intended-guide download."
+  }
+}

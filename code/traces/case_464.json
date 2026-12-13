@@ -1,0 +1,88 @@
+{
+  "case_id": "case_464",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1680,
+        "completion_tokens": 199,
+        "duration_s": 14.328
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3697",
+            "detail": "Confirmed outcomes for ad_11 in scope_943"
+          },
+          {
+            "source_id": "secondary-report_1828",
+            "detail": "Late gift fulfillment rate for ad_11 in scope_943"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes from the verified evidence. Ad_11 delivered 92 net fulfilled featured Apple units, compared to 40 for ad_09, making it the most efficient qualified delivery within the given constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_11",
+            "scope": {
+              "scope_id": "scope_943"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_942 (Twin Cities) for ad_09.",
+          "Ineligible scope scope_942 (Twin Cities) for ad_11.",
+          "Ineligible scope scope_944 (Chicago) for ad_09.",
+          "Ineligible scope scope_944 (Chicago) for ad_11."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_464",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_943\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_943\"},\"spend_usd\":388.4,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":40,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":15,\"denominator\":432}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_943\"},\"spend_usd\":388.4,\"qualifying_outcomes\":92,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":92,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":12,\"denominator\":360}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3697\",\"detail\":\"Confirmed outcomes for ad_11 in scope_943\"},{\"source_id\":\"secondary-report_1828\",\"detail\":\"Late gift fulfillment rate for ad_11 in scope_943\"}]",
+    "rationale": "The allocation is based on the confirmed outcomes from the verified evidence. Ad_11 delivered 92 net fulfilled featured Apple units, compared to 40 for ad_09, making it the most efficient qualified delivery within the given constraints."
+  }
+}

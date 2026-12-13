@@ -1,0 +1,168 @@
+{
+  "case_id": "case_386",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1794,
+        "completion_tokens": 311,
+        "duration_s": 21.642
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_107",
+              "ad_108"
+            ],
+            "varied": "test_mode_position",
+            "held_fixed": "audience, placement, offer, copy",
+            "decision_rule": "lift in cost_per_outcome",
+            "estimated_cost_usd": 140,
+            "available_for_test_usd": 140,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_23",
+            "detail": "Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode."
+          },
+          {
+            "source_id": "ad-limit_562",
+            "detail": "Current signed spend clearance for this placement."
+          }
+        ],
+        "rationale": "The verified allocation of $80 to ad_107 and $60 to ad_108 uses the full budget. To test the second variant, a new A/B comparison is proposed with both ads varying the position of test mode in the checkout process."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2226,
+        "completion_tokens": 450,
+        "duration_s": 31.625
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Move the 'Sign Up' CTA to a more prominent position in the video at the peak cta_segment.",
+            "reference": "video-segment_107_peak_cta",
+            "reason": "To increase click-through rates and conversions by making the call-to-action more noticeable.",
+            "source_id": "ad_107"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Show test mode before first payment interaction",
+              "B: Show test mode after first payment interaction"
+            ],
+            "varied": [
+              "Order of test mode and payment interaction"
+            ],
+            "held_fixed": [
+              "Audience, placement, offer"
+            ],
+            "decision_rule": "Use the arm with lower cost per outcome while maintaining a live_mode_misrouting_rate <= 2%",
+            "estimated_cost_usd": 140,
+            "available_for_test_usd": 140,
+            "fits_budget": true,
+            "fits_deadline": false
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5084",
+            "detail": "Confirmed cost_per_outcome for ad_107"
+          },
+          {
+            "source_id": "secondary-report_2435",
+            "detail": "Confirmed live_mode_misrouting_rate for ad_107"
+          }
+        ],
+        "rationale": "Ad_107 and Ad_108 are both fully funded within their respective caps. The proposed test will address the question of whether to show test mode before or after the first payment interaction, with a budget of $140. Creative recommendation focuses on improving CTA visibility based on peak cta_segment analysis."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_107",
+            "scope": {
+              "scope_id": "scope_1419"
+            },
+            "allocation_usd": 80
+          },
+          {
+            "ad_variant_id": "ad_108",
+            "scope": {
+              "scope_id": "scope_1420"
+            },
+            "allocation_usd": 60
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_386",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1419\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1420\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1419\"},\"spend_usd\":434.05,\"qualifying_outcomes\":125,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":655}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1420\"},\"spend_usd\":434.05,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":545}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Move the 'Sign Up' CTA to a more prominent position in the video at the peak cta_segment.\",\"reference\":\"video-segment_107_peak_cta\",\"reason\":\"To increase click-through rates and conversions by making the call-to-action more noticeable.\",\"source_id\":\"ad_107\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Show test mode before first payment interaction\",\"B: Show test mode after first payment interaction\"],\"varied\":[\"Order of test mode and payment interaction\"],\"held_fixed\":[\"Audience, placement, offer\"],\"decision_rule\":\"Use the arm with lower cost per outcome while maintaining a live_mode_misrouting_rate <= 2%\",\"estimated_cost_usd\":140,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_5084\",\"detail\":\"Confirmed cost_per_outcome for ad_107\"},{\"source_id\":\"secondary-report_2435\",\"detail\":\"Confirmed live_mode_misrouting_rate for ad_107\"}]",
+    "rationale": "Ad_107 and Ad_108 are both fully funded within their respective caps. The proposed test will address the question of whether to show test mode before or after the first payment interaction, with a budget of $140. Creative recommendation focuses on improving CTA visibility based on peak cta_segment analysis."
+  }
+}

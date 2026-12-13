@@ -1,0 +1,142 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1988,
+        "completion_tokens": 192,
+        "duration_s": 16.926
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "ad_201",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          },
+          {
+            "source_id": "scope_1161",
+            "detail": "Region: California, eligible scope confirmed"
+          }
+        ],
+        "rationale": "The allocation is based on the verified performance of ad_201 with a cost per outcome of $9.94 and an eligible soundgear clips return rate of 6.35%, meeting the limit of <=10%. No further action is required as the budget is fully allocated to the most effective creative."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4049,
+        "completion_tokens": 420,
+        "duration_s": 37.695
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_201",
+            "element": "timestamp range 00:31.7–00:35.8",
+            "proposed_change": "Adjust CTA placement to this higher-performing segment.",
+            "reference": "video-segment_563",
+            "reason": "This segment has the highest CTA click-through rate per 100 starts among all segments analyzed."
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test-5236",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "presentation"
+            ],
+            "held_fixed": [
+              "audience, placement, delivery dates, qualifying cohort, offer, destination"
+            ],
+            "finding": "Ad 201 (arm_01) had a lower cost per outcome but higher secondary rate compared to Ad 200 (arm_02)."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_563",
+            "detail": "Peak CTA segment with the highest click-through rate."
+          },
+          {
+            "source_id": "ab-test-5236",
+            "detail": "Completed A/B test comparing Ad 200 and Ad 201."
+          }
+        ],
+        "rationale": "Ad 201 was selected for funding due to its lower cost per outcome while maintaining a competitive secondary rate. The CTA should be placed in the segment from 00:31.7–00:35.8, as it has the highest click-through rate among all segments analyzed."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_201",
+            "scope": {
+              "scope_id": "scope_1161"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1162 (Florida) for ad_181."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":300}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":315}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"timestamp range 00:31.7–00:35.8\",\"proposed_change\":\"Adjust CTA placement to this higher-performing segment.\",\"reference\":\"video-segment_563\",\"reason\":\"This segment has the highest CTA click-through rate per 100 starts among all segments analyzed.\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_563\",\"detail\":\"Peak CTA segment with the highest click-through rate.\"}]",
+    "rationale": "Ad 201 was selected for funding due to its lower cost per outcome while maintaining a competitive secondary rate. The CTA should be placed in the segment from 00:31.7–00:35.8, as it has the highest click-through rate among all segments analyzed."
+  }
+}

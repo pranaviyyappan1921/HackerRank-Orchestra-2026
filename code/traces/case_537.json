@@ -1,0 +1,133 @@
+{
+  "case_id": "case_537",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1852,
+        "completion_tokens": 196,
+        "duration_s": 14.416
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3846",
+            "detail": "Confirmed cost per outcome for ad_55 in Northeast region"
+          },
+          {
+            "source_id": "ad-limit_415",
+            "detail": "Placement approval and budget limit for ad_55"
+          }
+        ],
+        "rationale": "Funding ad_55 in the Northeast region with a confirmed cost per outcome of $7.39, meeting the qualified demo no-show rate limit of <=20%. The allocation uses the available room in this approved market while leaving $30 unallocated."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2276,
+        "completion_tokens": 359,
+        "duration_s": 25.691
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_55",
+            "element": "cta",
+            "proposed_change": "Change 'Request a demo' to 'Learn More'",
+            "reference": "ad_55",
+            "reason": "To align with the other ad's call-to-action and improve consistency.",
+            "source_id": "ad_55"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3846",
+            "detail": "Confirmed cost per outcome of $7.39 with a qualified demo no-show rate of 15.56% (<=20%) for ad_55 in scope_996."
+          },
+          {
+            "source_id": "outcome-report_3848",
+            "detail": "Confirmed cost per outcome of $25.51 with a qualified demo no-show rate of 17.71% (<=20%) for ad_55 in scope_997."
+          }
+        ],
+        "rationale": "Ad_55 in the Northeast region has the lowest cost per outcome and meets the secondary limit on qualified demo no-show rates. Ad_55 in the West Coast region also meets the criteria but at a higher cost per outcome, so it is not funded. The call-to-action for ad_55 was recommended to be changed to 'Learn More' for consistency."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_55",
+            "scope": {
+              "scope_id": "scope_996"
+            },
+            "allocation_usd": 65
+          },
+          {
+            "ad_variant_id": "ad_55",
+            "scope": {
+              "scope_id": "scope_997"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 30,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_537",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":46,\"denominator\":256}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":21,\"denominator\":135}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"spend_usd\":510.15,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":25.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":51,\"denominator\":288}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"cta\",\"proposed_change\":\"Change 'Request a demo' to 'Learn More'\",\"reference\":\"ad_55\",\"reason\":\"To align with the other ad's call-to-action and improve consistency.\",\"source_id\":\"ad_55\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3846\",\"detail\":\"Confirmed cost per outcome of $7.39 with a qualified demo no-show rate of 15.56% (<=20%) for ad_55 in scope_996.\"},{\"source_id\":\"outcome-report_3848\",\"detail\":\"Confirmed cost per outcome of $25.51 with a qualified demo no-show rate of 17.71% (<=20%) for ad_55 in scope_997.\"}]",
+    "rationale": "Ad_55 in the Northeast region has the lowest cost per outcome and meets the secondary limit on qualified demo no-show rates. Ad_55 in the West Coast region also meets the criteria but at a higher cost per outcome, so it is not funded. The call-to-action for ad_55 was recommended to be changed to 'Learn More' for consistency."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1732,
+        "completion_tokens": 285,
+        "duration_s": 19.929
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": [
+            [
+              "ad_102",
+              "scope_574"
+            ]
+          ]
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Revise the call-to-action to emphasize 'Get your featured tiramisu drink now!' and include a limited-time offer.",
+            "reference": "outcome-report_2484",
+            "reason": "The current ad did not result in any outcomes, suggesting a need for stronger encouragement.",
+            "source_id": "case_482"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2484",
+            "detail": "Final unique qualifying outcomes after reconciliation."
+          },
+          {
+            "source_id": "ad-limit_113",
+            "detail": "Current approved ceiling for this delivery line."
+          }
+        ],
+        "rationale": "The current ad (ad_102) has not generated any outcomes, and its scope is ineligible. Therefore, we recommend revising the copy to include a stronger call-to-action."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2137,
+        "completion_tokens": 437,
+        "duration_s": 30.412
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "visual",
+            "proposed_change": "Replace the current image with one that better represents a Da Hong Pao oolong or matcha tea, as the current images do not clearly show these options.",
+            "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+            "reason": "The current images are confusing and do not clearly represent the Da Hong Pao oolong or matcha tea options, leading to potential misinterpretation by users.",
+            "source_id": "ad_101"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep current ad copy and visuals",
+              "B: Update visual to clearly show Da Hong Pao oolong or matcha tea options"
+            ],
+            "varied": [
+              "visuals"
+            ],
+            "held_fixed": [
+              "ad copy, audience, placement, offer"
+            ],
+            "decision_rule": "Use the arm with lower paid_pickup_cancellation_rate after a 7-day test period."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2484",
+            "detail": "Final unique qualifying outcomes after reconciliation for ad_102."
+          },
+          {
+            "source_id": "secondary-report_1256",
+            "detail": "Paid pickup cancellation rate for ad_102."
+          }
+        ],
+        "rationale": "Ad_102 has not generated any outcomes and is within its secondary limit. A follow-up creative test is proposed to update the visuals, ensuring clarity on the featured drink options. This will help in reducing paid pickup cancellations while staying within budget constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_101",
+            "scope": {
+              "scope_id": "scope_574"
+            },
+            "allocation_usd": 67
+          }
+        ],
+        "unallocated_budget_usd": 68,
+        "notes": [
+          "(ad_102, scope_574) primary unavailable/unconfirmed (status=unavailable).",
+          "Ineligible scope scope_575 (Orange County) for ad_102."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_482",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":303}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual\",\"proposed_change\":\"Replace the current image with one that better represents a Da Hong Pao oolong or matcha tea, as the current images do not clearly show these options.\",\"reference\":\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\",\"reason\":\"The current images are confusing and do not clearly represent the Da Hong Pao oolong or matcha tea options, leading to potential misinterpretation by users.\",\"source_id\":\"ad_101\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep current ad copy and visuals\",\"B: Update visual to clearly show Da Hong Pao oolong or matcha tea options\"],\"varied\":[\"visuals\"],\"held_fixed\":[\"ad copy, audience, placement, offer\"],\"decision_rule\":\"Use the arm with lower paid_pickup_cancellation_rate after a 7-day test period.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2484\",\"detail\":\"Final unique qualifying outcomes after reconciliation for ad_102.\"},{\"source_id\":\"secondary-report_1256\",\"detail\":\"Paid pickup cancellation rate for ad_102.\"}]",
+    "rationale": "Ad_102 has not generated any outcomes and is within its secondary limit. A follow-up creative test is proposed to update the visuals, ensuring clarity on the featured drink options. This will help in reducing paid pickup cancellations while staying within budget constraints."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1876,
+        "completion_tokens": 376,
+        "duration_s": 28.473
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3964",
+            "detail": "Confirmed cost per outcome for ad_118 in California: $3.58"
+          },
+          {
+            "source_id": "secondary-report_1954",
+            "detail": "Eligible Soundgear Clips return rate for ad_118 in California: 6.67% (meets limit)"
+          },
+          {
+            "source_id": "outcome-report_3966",
+            "detail": "Confirmed cost per outcome for ad_117 in California: $5.37"
+          },
+          {
+            "source_id": "secondary-report_1955",
+            "detail": "Eligible Soundgear Clips return rate for ad_117 in California: 7.59% (meets limit)"
+          },
+          {
+            "source_id": "outcome-report_3968",
+            "detail": "Confirmed cost per outcome for ad_118 in Florida: $7.61"
+          },
+          {
+            "source_id": "secondary-report_1956",
+            "detail": "Eligible Soundgear Clips return rate for ad_118 in Florida: 7.28% (meets limit)"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_118 in California with $75 and ad_118 in Florida with $35, as it has the lowest cost per outcome while meeting the return rate limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2332,
+        "completion_tokens": 471,
+        "duration_s": 34.78
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_118",
+            "element": "video_duration_ms",
+            "proposed_change": "Reduce video duration to improve load times and user experience.",
+            "reference": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+            "reason": "Longer videos may impact ad performance due to slower loading times, especially on mobile devices. Shortening the video can help maintain engagement while reducing load time.",
+            "source_id": "ad_118"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_117",
+              "B: ad_118"
+            ],
+            "varied": [
+              "video content and duration"
+            ],
+            "held_fixed": [
+              "audience, placement, offer, copy"
+            ],
+            "decision_rule": "Select the ad with a lower cost per outcome while maintaining or improving the eligible soundgear clips return rate.",
+            "estimated_cost_usd": 20,
+            "available_for_test_usd": 40,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3964",
+            "detail": "Confirmed cost per outcome and return rate for ad_118 in California."
+          },
+          {
+            "source_id": "secondary-report_1954",
+            "detail": "Confirmed eligible soundgear clips return rate for ad_118 in California."
+          }
+        ],
+        "rationale": "Ad_118 was selected for funding in both California and Florida due to its lower cost per outcome and meeting the secondary limit of <=10% eligible soundgear clips return rate. A proposed test comparing ad_117 and ad_118 is suggested to further optimize performance."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_118",
+            "scope": {
+              "scope_id": "scope_1035"
+            },
+            "allocation_usd": 75
+          },
+          {
+            "ad_variant_id": "ad_118",
+            "scope": {
+              "scope_id": "scope_1036"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 40,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_585",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "40",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":22,\"denominator\":330}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":725}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"spend_usd\":890.5,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":755}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_118\",\"element\":\"video_duration_ms\",\"proposed_change\":\"Reduce video duration to improve load times and user experience.\",\"reference\":\"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4\",\"reason\":\"Longer videos may impact ad performance due to slower loading times, especially on mobile devices. Shortening the video can help maintain engagement while reducing load time.\",\"source_id\":\"ad_118\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_117\",\"B: ad_118\"],\"varied\":[\"video content and duration\"],\"held_fixed\":[\"audience, placement, offer, copy\"],\"decision_rule\":\"Select the ad with a lower cost per outcome while maintaining or improving the eligible soundgear clips return rate.\",\"estimated_cost_usd\":20,\"available_for_test_usd\":40,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3964\",\"detail\":\"Confirmed cost per outcome and return rate for ad_118 in California.\"},{\"source_id\":\"secondary-report_1954\",\"detail\":\"Confirmed eligible soundgear clips return rate for ad_118 in California.\"}]",
+    "rationale": "Ad_118 was selected for funding in both California and Florida due to its lower cost per outcome and meeting the secondary limit of <=10% eligible soundgear clips return rate. A proposed test comparing ad_117 and ad_118 is suggested to further optimize performance."
+  }
+}

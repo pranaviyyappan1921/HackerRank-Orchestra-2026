@@ -1,0 +1,124 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1629,
+        "completion_tokens": 217,
+        "duration_s": 15.391
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_11",
+            "detail": "max_confirmed_outcomes=153 (confirmed)"
+          },
+          {
+            "source_id": "scope_562",
+            "detail": "region=Twin Cities"
+          },
+          {
+            "source_id": "secondary-report_1239",
+            "detail": "late_gift_fulfillment_rate=4.0% (confirmed, <=6%, meets_limit=True)"
+          }
+        ],
+        "rationale": "Ad ad_11 from scope_562 in the Twin Cities region achieved 153 confirmed outcomes with a late gift fulfillment rate of 4.0%, meeting the client's criteria and staying within the budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2017,
+        "completion_tokens": 220,
+        "duration_s": 16.212
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_11",
+            "detail": "Ad with the lowest late gift fulfillment rate and meets the secondary limit."
+          },
+          {
+            "source_id": "outcome-report_2445",
+            "detail": "Outcome report for ad_11, showing confirmed outcomes of 153 with a late gift fulfillment rate of 4.0%."
+          }
+        ],
+        "rationale": "Ad_11 was selected as it meets the secondary limit of a late gift fulfillment rate of 4.0%, which is below the 6% cap. Ad_09 did not meet this secondary limit, with a rate of 7.0%. No creative edits or A/B tests were proposed due to the clear performance difference between the two ads."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_11",
+            "scope": {
+              "scope_id": "scope_562"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_09, scope_562) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_563 (Chicago) for ad_09."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_466",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_562\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_562\"},\"spend_usd\":809.28,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":198,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":7.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false,\"numerator\":49,\"denominator\":700}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_562\"},\"spend_usd\":809.28,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":153,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":30,\"denominator\":750}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_11\",\"detail\":\"Ad with the lowest late gift fulfillment rate and meets the secondary limit.\"},{\"source_id\":\"outcome-report_2445\",\"detail\":\"Outcome report for ad_11, showing confirmed outcomes of 153 with a late gift fulfillment rate of 4.0%.\"}]",
+    "rationale": "Ad_11 was selected as it meets the secondary limit of a late gift fulfillment rate of 4.0%, which is below the 6% cap. Ad_09 did not meet this secondary limit, with a rate of 7.0%. No creative edits or A/B tests were proposed due to the clear performance difference between the two ads."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1636,
+        "completion_tokens": 197,
+        "duration_s": 16.641
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2043",
+            "detail": "Confirmed net value of $7,094.28 for ad_123 with a coastal collection return rate of 8.0%."
+          },
+          {
+            "source_id": "secondary-report_1063",
+            "detail": "Secondary metric confirmed that the return rate meets the limit of 8%. Scope is eligible and within budget constraints."
+          }
+        ],
+        "rationale": "Ad ad_123 was allocated $155 based on its confirmed net value of $7,094.28 with a coastal collection return rate of exactly 8%, meeting all criteria."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2051,
+        "completion_tokens": 322,
+        "duration_s": 27.871
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_123",
+            "element": "copy",
+            "proposed_change": "Update the call-to-action to 'Shop Now' for consistency with ad_124.",
+            "reference": "ad_124",
+            "reason": "To maintain a cohesive campaign and improve user experience.",
+            "source_id": "ad_123"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2043",
+            "detail": "Confirmed net value of $7,094.28 with a coastal collection return rate of 8.0%."
+          },
+          {
+            "source_id": "secondary-report_1063",
+            "detail": "Coastal collection return rate is within the limit at 8.0%, meeting the secondary metric requirement."
+          }
+        ],
+        "rationale": "Ad_123 was selected for funding as it meets both primary and secondary objectives, with a net value of $7,094.28 and an 8.0% coastal collection return rate within the 8% limit. Ad_124 did not meet the budget constraint and had a lower net contribution."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_123",
+            "scope": {
+              "scope_id": "scope_447"
+            },
+            "allocation_usd": 155
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_448 (Massachusetts) for ad_123."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_243",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":7094.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":46,\"denominator\":575}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"value\":4574.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":450}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_123\",\"element\":\"copy\",\"proposed_change\":\"Update the call-to-action to 'Shop Now' for consistency with ad_124.\",\"reference\":\"ad_124\",\"reason\":\"To maintain a cohesive campaign and improve user experience.\",\"source_id\":\"ad_123\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2043\",\"detail\":\"Confirmed net value of $7,094.28 with a coastal collection return rate of 8.0%.\"},{\"source_id\":\"secondary-report_1063\",\"detail\":\"Coastal collection return rate is within the limit at 8.0%, meeting the secondary metric requirement.\"}]",
+    "rationale": "Ad_123 was selected for funding as it meets both primary and secondary objectives, with a net value of $7,094.28 and an 8.0% coastal collection return rate within the 8% limit. Ad_124 did not meet the budget constraint and had a lower net contribution."
+  }
+}

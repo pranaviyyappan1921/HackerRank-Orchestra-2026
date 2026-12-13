@@ -1,0 +1,148 @@
+{
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1647,
+        "completion_tokens": 246,
+        "duration_s": 18.157
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_86",
+            "detail": "cost_per_outcome=5.3 (confirmed)"
+          },
+          {
+            "source_id": "scope_530",
+            "detail": "region=Hyderabad, lang=en-IN"
+          },
+          {
+            "source_id": "secondary-report_1191",
+            "detail": "first_order_delivery_failure_rate=8.0% (confirmed, <=10%, meets_limit=True, 104/1300)"
+          }
+        ],
+        "rationale": "Ad 'ad_86' in scope 'scope_530' for Hyderabad has a confirmed cost per outcome of $5.3 and meets the first-order delivery failure rate limit at 8.0%, making it the optimal choice to earn the next $120 within the given constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2007,
+        "completion_tokens": 435,
+        "duration_s": 29.965
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_85",
+              "B: ad_86"
+            ],
+            "varied": [
+              "ad copy and media path"
+            ],
+            "held_fixed": [
+              "audience, placement, offer, copy"
+            ],
+            "decision_rule": "Run a test to determine which creative has lower first-order delivery failure rate while maintaining cost per outcome within the budget."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_85",
+            "detail": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code."
+          },
+          {
+            "source_id": "ad_86",
+            "detail": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app."
+          },
+          {
+            "source_id": "outcome-report_2336",
+            "detail": "Confirmed cost per outcome = 3.74, first order delivery failure rate = 11.0% (confirmed, <=10%, meets_limit=False)"
+          },
+          {
+            "source_id": "outcome-report_2338",
+            "detail": "Confirmed cost per outcome = 5.3, first order delivery failure rate = 8.0% (confirmed, <=10%, meets_limit=True)"
+          }
+        ],
+        "rationale": "Ad ad_86 was selected for funding as it met the secondary limit of first-order delivery failure rate at 8.0%, which is within the allowed 10%. Ad ad_85 did not meet this limit with a 11.0% failure rate. A proposed test will compare these two creatives to determine which one performs better in terms of reducing first-order delivery failures while maintaining cost efficiency."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_86",
+            "scope": {
+              "scope_id": "scope_530"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_85, scope_530) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_531 (Pune) for ad_85."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_395",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":11.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":143,\"denominator\":1300}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":104,\"denominator\":1300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_85\",\"B: ad_86\"],\"varied\":[\"ad copy and media path\"],\"held_fixed\":[\"audience, placement, offer, copy\"],\"decision_rule\":\"Run a test to determine which creative has lower first-order delivery failure rate while maintaining cost per outcome within the budget.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_85\",\"detail\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"},{\"source_id\":\"ad_86\",\"detail\":\"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\"},{\"source_id\":\"outcome-report_2336\",\"detail\":\"Confirmed cost per outcome = 3.74, first order delivery failure rate = 11.0% (confirmed, <=10%, meets_limit=False)\"},{\"source_id\":\"outcome-report_2338\",\"detail\":\"Confirmed cost per outcome = 5.3, first order delivery failure rate = 8.0% (confirmed, <=10%, meets_limit=True)\"}]",
+    "rationale": "Ad ad_86 was selected for funding as it met the secondary limit of first-order delivery failure rate at 8.0%, which is within the allowed 10%. Ad ad_85 did not meet this limit with a 11.0% failure rate. A proposed test will compare these two creatives to determine which one performs better in terms of reducing first-order delivery failures while maintaining cost efficiency."
+  }
+}

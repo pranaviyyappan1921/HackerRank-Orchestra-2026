@@ -1,0 +1,86 @@
+{
+  "case_id": "case_285",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1698,
+        "completion_tokens": 249,
+        "duration_s": 18.525
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4503",
+            "detail": "Confirmed net value of $7162.2 for ad_123 with a coastal collection return rate of 4.55%."
+          },
+          {
+            "source_id": "outcome-report_4505",
+            "detail": "Confirmed net value of $5482.2 for ad_124 with a coastal collection return rate of 6.35%"
+          }
+        ],
+        "rationale": "Based on the verified allocation, ad_123 delivered a higher net value ($7162.2) compared to ad_124 ($5482.2), while both met the coastal collection return rate limit. Therefore, we will allocate the entire budget to ad_123 for its superior performance."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_123",
+            "scope": {
+              "scope_id": "scope_1213"
+            },
+            "allocation_usd": 155
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1214 (Massachusetts) for ad_124.",
+          "Ineligible scope scope_1212 (New York) for ad_123."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_285",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"net_value\",\"value\":7162.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":17,\"denominator\":374}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"net_value\",\"value\":5482.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":441}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_4503\",\"detail\":\"Confirmed net value of $7162.2 for ad_123 with a coastal collection return rate of 4.55%.\"},{\"source_id\":\"outcome-report_4505\",\"detail\":\"Confirmed net value of $5482.2 for ad_124 with a coastal collection return rate of 6.35%\"}]",
+    "rationale": "Based on the verified allocation, ad_123 delivered a higher net value ($7162.2) compared to ad_124 ($5482.2), while both met the coastal collection return rate limit. Therefore, we will allocate the entire budget to ad_123 for its superior performance."
+  }
+}

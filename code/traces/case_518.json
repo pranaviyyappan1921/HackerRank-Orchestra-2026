@@ -1,0 +1,116 @@
+{
+  "case_id": "case_518",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1903,
+        "completion_tokens": 195,
+        "duration_s": 16.025
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": true,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2551",
+            "detail": "Confirmed outcomes and net value for ad_127 in Northeast region."
+          },
+          {
+            "source_id": "outcome-report_2550",
+            "detail": "Confirmed outcomes and net value for ad_128 in Northeast region."
+          }
+        ],
+        "rationale": "Both ads meet the criteria with positive net values. Ad_127 offers a higher projected net value of $70.95 compared to $50.60 for ad_128, and both have confirmed substitution rates within limits. Therefore, ad_127 is allocated the full budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2341,
+        "completion_tokens": 225,
+        "duration_s": 18.179
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_764",
+            "detail": "Signed account finance terms for this full $160 booking."
+          },
+          {
+            "source_id": "ad-limit_766",
+            "detail": "Signed account finance terms for this full $160 booking."
+          }
+        ],
+        "rationale": "Both ads ad_127 and ad_128 offer positive net value, but ad_127 provides a higher projected net value of $70.95 compared to ad_128 at $50.60. Both meet the secondary limit for featured bar substitution rate (≤10%). Given the budget constraints and the objective to maximize net value, we allocate the full $160 to ad_127."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_127",
+            "scope": {
+              "scope_id": "scope_594"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_595 (Toronto) for ad_127."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_518",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"net_value\",\"value\":70.95,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":572}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_value\",\"value\":50.6,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":469}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_764\",\"detail\":\"Signed account finance terms for this full $160 booking.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"Signed account finance terms for this full $160 booking.\"}]",
+    "rationale": "Both ads ad_127 and ad_128 offer positive net value, but ad_127 provides a higher projected net value of $70.95 compared to ad_128 at $50.60. Both meet the secondary limit for featured bar substitution rate (≤10%). Given the budget constraints and the objective to maximize net value, we allocate the full $160 to ad_127."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "case_id": "case_421",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1622,
+        "completion_tokens": 204,
+        "duration_s": 15.026
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2388",
+            "detail": "Confirmed outcomes and cost per outcome for ad_24."
+          },
+          {
+            "source_id": "ad-limit_110",
+            "detail": "Current approved ceiling for this delivery line."
+          }
+        ],
+        "rationale": "Funding ad_24 with the full $140 as it has confirmed unique qualified downloads at a lower cost per outcome ($5.38) compared to ad_25 ($9.79). The failed guide delivery rate is within limits for both ads, and there are no unallocated budget constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2011,
+        "completion_tokens": 377,
+        "duration_s": 27.851
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_24",
+              "B: ad_25"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "region: United States, lang: en-US, scope: scope_546"
+            ],
+            "decision_rule": "Higher cost_per_outcome will favor the arm with lower spend per outcome.",
+            "estimated_cost_usd": 140,
+            "available_for_test_usd": 70.0,
+            "fits_budget": true,
+            "fits_deadline": false
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2388",
+            "detail": "Confirmed outcomes for ad_24"
+          },
+          {
+            "source_id": "secondary-report_1213",
+            "detail": "Secondary metric report for ad_24"
+          },
+          {
+            "source_id": "outcome-report_2386",
+            "detail": "Confirmed outcomes for ad_25"
+          },
+          {
+            "source_id": "secondary-report_1214",
+            "detail": "Secondary metric report for ad_25"
+          }
+        ],
+        "rationale": "We have allocated the full $140 to ad_24 as it has a lower cost_per_outcome and meets all secondary limits. A proposed test comparing ad_copy variations of ad_24 and ad_25 is suggested, but due to budget constraints and the deadline, we cannot fund this test today."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_24",
+            "scope": {
+              "scope_id": "scope_546"
+            },
+            "allocation_usd": 140
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_421",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_546\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_546\"},\"spend_usd\":107.67,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":7,\"denominator\":120}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_546\"},\"spend_usd\":107.67,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":103}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_24\",\"B: ad_25\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"region: United States, lang: en-US, scope: scope_546\"],\"decision_rule\":\"Higher cost_per_outcome will favor the arm with lower spend per outcome.\",\"estimated_cost_usd\":140,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2388\",\"detail\":\"Confirmed outcomes for ad_24\"},{\"source_id\":\"secondary-report_1213\",\"detail\":\"Secondary metric report for ad_24\"},{\"source_id\":\"outcome-report_2386\",\"detail\":\"Confirmed outcomes for ad_25\"},{\"source_id\":\"secondary-report_1214\",\"detail\":\"Secondary metric report for ad_25\"}]",
+    "rationale": "We have allocated the full $140 to ad_24 as it has a lower cost_per_outcome and meets all secondary limits. A proposed test comparing ad_copy variations of ad_24 and ad_25 is suggested, but due to budget constraints and the deadline, we cannot fund this test today."
+  }
+}

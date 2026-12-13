@@ -1,0 +1,86 @@
+{
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1677,
+        "completion_tokens": 200,
+        "duration_s": 14.493
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "delivery_2245",
+            "detail": "First paid app order after an ad-attributed new install, once the order is fulfilled"
+          },
+          {
+            "source_id": "outcome-report_4718",
+            "detail": "Confirmed cost per outcome for ad_97 in Colorado"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_97 with a confirmed cost_per_outcome of $5.66, meeting the seven_day_uninstall_rate limit and providing a strong benchmark. No additional tools are needed as this aligns with the client's objective."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_97",
+            "scope": {
+              "scope_id": "scope_1287"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1288 (Texas) for ad_98.",
+          "Ineligible scope scope_1286 (Colorado) for ad_97."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_425",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1287\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1287\"},\"spend_usd\":951.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":564}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1287\"},\"spend_usd\":951.36,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":612}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2245\",\"detail\":\"First paid app order after an ad-attributed new install, once the order is fulfilled\"},{\"source_id\":\"outcome-report_4718\",\"detail\":\"Confirmed cost per outcome for ad_97 in Colorado\"}]",
+    "rationale": "The verified allocation funds ad_97 with a confirmed cost_per_outcome of $5.66, meeting the seven_day_uninstall_rate limit and providing a strong benchmark. No additional tools are needed as this aligns with the client's objective."
+  }
+}

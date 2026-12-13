@@ -1,0 +1,158 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1616,
+        "completion_tokens": 305,
+        "duration_s": 21.33
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Update the claim confirmation message to include a clear and direct statement about receiving the free Cadbury chocolate bar.",
+            "reference": "outcome-report_1144, secondary-report_634",
+            "reason": "The ad with the improved performance (ad_147) had a more effective copy that likely contributed to higher outcomes. This change could be tested and potentially applied to other ads for further optimization.",
+            "source_id": "creative_recommendation_01"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1144",
+            "detail": "Confirmed outcomes and cost per outcome details"
+          },
+          {
+            "source_id": "secondary-report_634",
+            "detail": "Rejected eligible area claim rate details"
+          }
+        ],
+        "rationale": "The verified allocation shows that ad_147 performed better with a lower cost per outcome. The improved copy in this ad likely contributed to the higher outcomes, and we can test this change across other ads for further optimization."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3075,
+        "completion_tokens": 562,
+        "duration_s": 43.245
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "opening line",
+            "proposed_change": "Add 'Find a participating Secret Santa poster to start your gift claim.' at the beginning of the ad copy.",
+            "reference": "arm_02 in ab-test_41",
+            "reason": "The addition of this opening line significantly reduced cost per outcome while maintaining a low rejected eligible area claim rate, indicating its effectiveness.",
+            "source_id": "ab-test_41"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_41",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening line of ad copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, and total arm spend"
+            ],
+            "finding": "The addition of the opening line 'Find a participating Secret Santa poster to start your gift claim.' in Arm B significantly reduced cost per outcome from 8.64 to 3.8 while maintaining a rejected eligible area claim rate below the limit (7.27% vs 6.86%). This supports the claim that this creative edit can be repeated."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_41",
+            "detail": "Completed A/B test comparing ad copy with and without an opening line to start gift claims, showing improved cost per outcome while meeting secondary limit."
+          },
+          {
+            "source_id": "outcome-report_1142",
+            "detail": "Outcome report for arm 01 (control) of the A/B test, showing cost per outcome and rejected eligible area claim rate."
+          },
+          {
+            "source_id": "outcome-report_1144",
+            "detail": "Outcome report for arm 02 (treatment) of the A/B test, showing cost per outcome and rejected eligible area claim rate."
+          }
+        ],
+        "rationale": "We have allocated $135 to ad_147 with an opening line added to its copy. This edit was tested against a control group in an A/B test, which showed a significant reduction in cost per outcome while maintaining the secondary limit on rejected eligible area claim rate. The findings support repeating this creative change."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_147",
+            "scope": {
+              "scope_id": "scope_140"
+            },
+            "allocation_usd": 135
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_141 (West Midlands) for ad_23."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_41",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":770}},{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":714}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"opening line\",\"proposed_change\":\"Add 'Find a participating Secret Santa poster to start your gift claim.' at the beginning of the ad copy.\",\"reference\":\"arm_02 in ab-test_41\",\"reason\":\"The addition of this opening line significantly reduced cost per outcome while maintaining a low rejected eligible area claim rate, indicating its effectiveness.\",\"source_id\":\"ab-test_41\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_41\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, and total arm spend\"],\"finding\":\"The addition of the opening line 'Find a participating Secret Santa poster to start your gift claim.' in Arm B significantly reduced cost per outcome from 8.64 to 3.8 while maintaining a rejected eligible area claim rate below the limit (7.27% vs 6.86%). This supports the claim that this creative edit can be repeated.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_41\",\"detail\":\"Completed A/B test comparing ad copy with and without an opening line to start gift claims, showing improved cost per outcome while meeting secondary limit.\"},{\"source_id\":\"outcome-report_1142\",\"detail\":\"Outcome report for arm 01 (control) of the A/B test, showing cost per outcome and rejected eligible area claim rate.\"},{\"source_id\":\"outcome-report_1144\",\"detail\":\"Outcome report for arm 02 (treatment) of the A/B test, showing cost per outcome and rejected eligible area claim rate.\"}]",
+    "rationale": "We have allocated $135 to ad_147 with an opening line added to its copy. This edit was tested against a control group in an A/B test, which showed a significant reduction in cost per outcome while maintaining the secondary limit on rejected eligible area claim rate. The findings support repeating this creative change."
+  }
+}

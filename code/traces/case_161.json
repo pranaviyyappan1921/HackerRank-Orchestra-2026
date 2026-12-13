@@ -1,0 +1,158 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1795,
+        "completion_tokens": 317,
+        "duration_s": 22.425
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_92",
+            "detail": "cost_per_outcome=9.83 (confirmed)"
+          },
+          {
+            "source_id": "scope_208",
+            "detail": "region=California, eligible=true"
+          },
+          {
+            "source_id": "outcome-report_1350",
+            "detail": "outcomes=65, eligible_air_monarch_iv_return_rate=9.35% (confirmed, <=10%, meets_limit=True)"
+          },
+          {
+            "source_id": "ad_173",
+            "detail": "cost_per_outcome=5.65 (confirmed), eligible_air_monarch_iv_return_rate=10.46% (confirmed, >10%, meets_limit=False)"
+          }
+        ],
+        "rationale": "Ad ad_92 was allocated $125 with a cost per outcome of $9.83 and an eligible Air Monarch IV return rate of 9.35%, meeting the secondary limit. Ad ad_173, despite having a lower cost per outcome, exceeded the return rate limit (10.46%). Therefore, ad_92 is recommended to go live."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3285,
+        "completion_tokens": 562,
+        "duration_s": 42.515
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Remove 'Check available Air Monarch IV sizes before ordering.' from the ad copy.",
+            "reference": "ab-test_161 arm_02",
+            "reason": "The addition of this text in the proposed change did not improve cost per outcome and increased the eligible Air Monarch IV return rate, which is a secondary limit metric.",
+            "source_id": "ab-test_161"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_161",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "The incumbent retains the original first sentence."
+            ],
+            "held_fixed": [
+              "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+            ],
+            "finding": "Arm 01 (ad_92) had a lower cost per outcome ($9.83 vs $5.65) and a lower eligible Air Monarch IV return rate (9.35% vs 10.46%). The addition of 'Check available Air Monarch IV sizes before ordering.' in Arm 02 did not improve the primary metric and increased the secondary limit, thus supporting the original ad copy."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_161",
+            "detail": "Completed A/B test comparing the incumbent ad with an ad that included additional text in California."
+          },
+          {
+            "source_id": "outcome-report_1350",
+            "detail": "Outcome report for arm 01 (ad_92) of the completed A/B test."
+          },
+          {
+            "source_id": "secondary-report_741",
+            "detail": "Secondary returns rate report for arm 01 (ad_92) of the completed A/B test."
+          }
+        ],
+        "rationale": "Arm 01 (ad_92) performed better in terms of cost per outcome and met the secondary limit. The addition of 'Check available Air Monarch IV sizes before ordering.' did not improve performance, so it is recommended to revert to the original ad copy."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_92",
+            "scope": {
+              "scope_id": "scope_208"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_173, scope_208) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_209 (New York) for ad_93."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_161",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}},{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":113,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":10.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":57,\"denominator\":545}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy\",\"proposed_change\":\"Remove 'Check available Air Monarch IV sizes before ordering.' from the ad copy.\",\"reference\":\"ab-test_161 arm_02\",\"reason\":\"The addition of this text in the proposed change did not improve cost per outcome and increased the eligible Air Monarch IV return rate, which is a secondary limit metric.\",\"source_id\":\"ab-test_161\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_161\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 01 (ad_92) had a lower cost per outcome ($9.83 vs $5.65) and a lower eligible Air Monarch IV return rate (9.35% vs 10.46%). The addition of 'Check available Air Monarch IV sizes before ordering.' in Arm 02 did not improve the primary metric and increased the secondary limit, thus supporting the original ad copy.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_161\",\"detail\":\"Completed A/B test comparing the incumbent ad with an ad that included additional text in California.\"},{\"source_id\":\"outcome-report_1350\",\"detail\":\"Outcome report for arm 01 (ad_92) of the completed A/B test.\"},{\"source_id\":\"secondary-report_741\",\"detail\":\"Secondary returns rate report for arm 01 (ad_92) of the completed A/B test.\"}]",
+    "rationale": "Arm 01 (ad_92) performed better in terms of cost per outcome and met the secondary limit. The addition of 'Check available Air Monarch IV sizes before ordering.' did not improve performance, so it is recommended to revert to the original ad copy."
+  }
+}

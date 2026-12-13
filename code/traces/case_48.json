@@ -1,0 +1,149 @@
+{
+  "case_id": "case_48",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1598,
+        "completion_tokens": 338,
+        "duration_s": 26.967
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Highlight the unique value proposition of Ramp Token Spend Management, emphasizing cost savings and transparency.",
+            "reference": "outcome-report_1244: 'The primary metric is Cost per attended qualified demo.'",
+            "reason": "To reinforce the key benefits that led to a lower cost per outcome in ad_160 compared to ad_54.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1244",
+            "detail": "Cost per attended qualified demo: $3.42 (confirmed)"
+          },
+          {
+            "source_id": "secondary-report_686",
+            "detail": "Qualified demo no-show rate: 19.2% (confirmed, <=20%, meets_limit=True, 24/125)"
+          }
+        ],
+        "rationale": "The allocation is based on the verified evidence showing that ad_160 achieved a lower cost per outcome ($3.42) compared to ad_54 ($7.78). The creative recommendation focuses on highlighting the unique value proposition of Ramp Token Spend Management, which contributed to the improved performance."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3031,
+        "completion_tokens": 435,
+        "duration_s": 37.544
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_48",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening line of ad copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, and total arm spend"
+            ],
+            "finding": "The addition of the opening line in Arm B resulted in a lower cost per outcome (3.42) compared to Arm A (7.78), while both arms met the secondary limit for qualified demo no-show rate."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_48",
+            "detail": "Completed A/B test comparing ad copy with and without an opening line in Northeast."
+          },
+          {
+            "source_id": "outcome-report_1242",
+            "detail": "Outcome report for Arm A (ad_54) showing 7.78 cost per outcome and 18.75% qualified demo no-show rate."
+          },
+          {
+            "source_id": "outcome-report_1244",
+            "detail": "Outcome report for Arm B (ad_160) showing 3.42 cost per outcome and 19.2% qualified demo no-show rate."
+          }
+        ],
+        "rationale": "We funded ad_160 with the opening line 'See which team owns a charge before your next AI-spend review.' This change, while not significantly reducing the secondary rate, did lower the cost per outcome to $3.42, meeting the objective and staying within the qualified demo no-show limit of 20%. The ad_54 control was also confirmed to meet its secondary limit but at a higher cost."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_160",
+            "scope": {
+              "scope_id": "scope_173"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_174 (West Coast) for ad_55."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_48",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":33,\"denominator\":176}},{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":24,\"denominator\":125}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_48\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, and total arm spend\"],\"finding\":\"The addition of the opening line in Arm B resulted in a lower cost per outcome (3.42) compared to Arm A (7.78), while both arms met the secondary limit for qualified demo no-show rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_48\",\"detail\":\"Completed A/B test comparing ad copy with and without an opening line in Northeast.\"},{\"source_id\":\"outcome-report_1242\",\"detail\":\"Outcome report for Arm A (ad_54) showing 7.78 cost per outcome and 18.75% qualified demo no-show rate.\"},{\"source_id\":\"outcome-report_1244\",\"detail\":\"Outcome report for Arm B (ad_160) showing 3.42 cost per outcome and 19.2% qualified demo no-show rate.\"}]",
+    "rationale": "We funded ad_160 with the opening line 'See which team owns a charge before your next AI-spend review.' This change, while not significantly reducing the secondary rate, did lower the cost per outcome to $3.42, meeting the objective and staying within the qualified demo no-show limit of 20%. The ad_54 control was also confirmed to meet its secondary limit but at a higher cost."
+  }
+}

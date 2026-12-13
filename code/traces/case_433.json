@@ -1,0 +1,154 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 1,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1769,
+        "completion_tokens": 205,
+        "duration_s": 14.939
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_24",
+            "detail": "First successfully delivered intended PDF per eligible person within 48 hours of the assigned ad click."
+          },
+          {
+            "source_id": "scope_253",
+            "detail": "Eligible scope for US general-guide rollout with confirmed download metric."
+          }
+        ],
+        "rationale": "The allocation is based on the verified evidence, funding ad_24 from scope_253 in the United States. The spend of $90 and 17 confirmed guide downloads result in a cost per outcome of $5.29, meeting the campaign's objective."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1911,
+        "completion_tokens": 455,
+        "duration_s": 31.111
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Keep the current CTA 'Download'",
+            "reference": "ad_24",
+            "reason": "The current CTA is performing well and meets the objective.",
+            "source_id": "ad_24"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep current CTA",
+              "B: Change to 'Get Started'"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "Audience, placement, offer, media path"
+            ],
+            "decision_rule": "Use the arm with lower cost_per_outcome after 7 days",
+            "estimated_cost_usd": 28,
+            "available_for_test_usd": 140,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_24",
+            "detail": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance."
+          },
+          {
+            "source_id": "outcome-report_1486",
+            "detail": "First successfully delivered intended PDF per eligible person within 48 hours of the assigned ad click."
+          },
+          {
+            "source_id": "secondary-report_813",
+            "detail": "failed_guide_delivery_rate=5.56% (confirmed, <=8%, meets_limit=True, 1/18)"
+          }
+        ],
+        "rationale": "The current CTA 'Download' is performing well and meets the objective. A proposed test will compare it against a new CTA 'Get Started' to optimize cost_per_outcome while ensuring the secondary limit on failed guide delivery rate is met."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_24",
+            "scope": {
+              "scope_id": "scope_253"
+            },
+            "allocation_usd": 110
+          }
+        ],
+        "unallocated_budget_usd": 30,
+        "notes": [
+          "Ineligible scope scope_254 (United States) for ad_25.",
+          "Ineligible scope scope_255 (United States) for ad_27.",
+          "Ineligible scope scope_256 (Canada) for ad_24."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_433",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"spend_usd\":90,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":1,\"denominator\":18}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Keep the current CTA 'Download'\",\"reference\":\"ad_24\",\"reason\":\"The current CTA is performing well and meets the objective.\",\"source_id\":\"ad_24\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep current CTA\",\"B: Change to 'Get Started'\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"Audience, placement, offer, media path\"],\"decision_rule\":\"Use the arm with lower cost_per_outcome after 7 days\",\"estimated_cost_usd\":28,\"available_for_test_usd\":30,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_24\",\"detail\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"},{\"source_id\":\"outcome-report_1486\",\"detail\":\"First successfully delivered intended PDF per eligible person within 48 hours of the assigned ad click.\"},{\"source_id\":\"secondary-report_813\",\"detail\":\"failed_guide_delivery_rate=5.56% (confirmed, <=8%, meets_limit=True, 1/18)\"}]",
+    "rationale": "The current CTA 'Download' is performing well and meets the objective. A proposed test will compare it against a new CTA 'Get Started' to optimize cost_per_outcome while ensuring the secondary limit on failed guide delivery rate is met."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1633,
+        "completion_tokens": 230,
+        "duration_s": 17.943
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "scope_351",
+            "detail": "Scope for eligible Air Monarch IV orders in California and New York"
+          },
+          {
+            "source_id": "ad_92",
+            "detail": "Ad with confirmed outcomes and meets secondary limit"
+          },
+          {
+            "source_id": "delivery_846",
+            "detail": "Delivery details for ad_92"
+          },
+          {
+            "source_id": "outcome-report_1703",
+            "detail": "Outcome report for ad_92"
+          }
+        ],
+        "rationale": "Funding ad_92 with $125 as it has confirmed outcomes and meets the secondary limit of eligible Air Monarch IV return rate. The spend is within the budget and does not exceed any limits."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_92",
+            "scope": {
+              "scope_id": "scope_351"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":38}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":39}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_351\",\"detail\":\"Scope for eligible Air Monarch IV orders in California and New York\"},{\"source_id\":\"ad_92\",\"detail\":\"Ad with confirmed outcomes and meets secondary limit\"},{\"source_id\":\"delivery_846\",\"detail\":\"Delivery details for ad_92\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"Outcome report for ad_92\"}]",
+    "rationale": "Funding ad_92 with $125 as it has confirmed outcomes and meets the secondary limit of eligible Air Monarch IV return rate. The spend is within the budget and does not exceed any limits."
+  }
+}

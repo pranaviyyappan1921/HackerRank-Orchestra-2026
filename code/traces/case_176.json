@@ -1,0 +1,160 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1645,
+        "completion_tokens": 310,
+        "duration_s": 21.506
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Inspire by the peer ad's use of a relatable everyday scenario to highlight ease in file sharing.",
+            "reference": "0:15–0:25 from peer_ad_43",
+            "reason": "The peer ad effectively uses a real-life situation to showcase the benefits, which can resonate with potential switchers.",
+            "source_id": "peer_ad_43"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "delivery_2061",
+            "detail": "This delivery is used as the reference extract for this review."
+          },
+          {
+            "source_id": "outcome-report_4331",
+            "detail": "Outcome report detailing the performance of ad_41 in scope_1154, California."
+          }
+        ],
+        "rationale": "The verified allocation funds ad_41 for the eligible scope of California. The peer creative provides inspiration to use a relatable scenario to highlight ease in file sharing, which aligns with the campaign objective."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2908,
+        "completion_tokens": 452,
+        "duration_s": 33.86
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Replace 'Learn More' with 'Try Now'",
+            "reference": "ad_41 ad_copy: Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+            "reason": "Encourages immediate action and aligns better with Google Pixel's messaging feature emphasis",
+            "source_id": "ad_41"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_41",
+              "B: ad_42"
+            ],
+            "varied": [
+              "cta"
+            ],
+            "held_fixed": [
+              "ad_copy",
+              "media_path",
+              "region",
+              "lang"
+            ],
+            "decision_rule": "Higher engagement interaction rate will be preferred",
+            "estimated_cost_usd": 320,
+            "available_for_test_usd": 160,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "delivery_2064",
+            "detail": "Google Pixel delivery targeting Fold8 shoppers checking how to move photos and files, with high engagement interaction rate"
+          },
+          {
+            "source_id": "ad_41",
+            "detail": "Samsung ad copy: Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8."
+          }
+        ],
+        "rationale": "Ad_41 is funded due to its confirmed secondary limit of eligible fold8 return rate. Ad_42 is not funded as it exceeds the budget and does not meet the objective. A proposed test comparing CTA elements from ad_41 and ad_42 will be conducted to optimize engagement."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_41",
+            "scope": {
+              "scope_id": "scope_1154"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1155 (Texas) for ad_42."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_176",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":507}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":693}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Replace 'Learn More' with 'Try Now'\",\"reference\":\"ad_41 ad_copy: Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\"reason\":\"Encourages immediate action and aligns better with Google Pixel's messaging feature emphasis\",\"source_id\":\"ad_41\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_41\",\"B: ad_42\"],\"varied\":[\"cta\"],\"held_fixed\":[\"ad_copy\",\"media_path\",\"region\",\"lang\"],\"decision_rule\":\"Higher engagement interaction rate will be preferred\",\"estimated_cost_usd\":320,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_41\",\"detail\":\"Samsung ad copy: Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"}]",
+    "rationale": "Ad_41 is funded due to its confirmed secondary limit of eligible fold8 return rate. Ad_42 is not funded as it exceeds the budget and does not meet the objective. A proposed test comparing CTA elements from ad_41 and ad_42 will be conducted to optimize engagement."
+  }
+}

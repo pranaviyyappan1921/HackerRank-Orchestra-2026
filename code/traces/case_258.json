@@ -1,0 +1,133 @@
+{
+  "case_id": "case_258",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1845,
+        "completion_tokens": 210,
+        "duration_s": 16.365
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3257",
+            "detail": "Confirmed cost_per_outcome=6.04 for ad_108 in scope_802"
+          },
+          {
+            "source_id": "ad-limit_233",
+            "detail": "Placement approval with max_usd: 70.0 for ad_108 in scope_802"
+          }
+        ],
+        "rationale": "Funding ad_108 in the US Eastern region (scope_802) at $70, as it has the lowest cost_per_outcome of $6.04 and meets all criteria."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2277,
+        "completion_tokens": 361,
+        "duration_s": 28.701
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_108",
+            "element": "ad_copy",
+            "proposed_change": "Update the ad copy to: 'Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'",
+            "reference": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+            "reason": "The existing ad copy is very similar to the winning creative, but this version explicitly mentions 'test mode', which aligns with the merchant's first completed checkout requirement.",
+            "source_id": "ad_107"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3257",
+            "detail": "Confirmed cost_per_outcome for ad_108 in scope_802."
+          },
+          {
+            "source_id": "secondary-report_1618",
+            "detail": "Confirmed live_mode_misrouting_rate for ad_108 in scope_802."
+          }
+        ],
+        "rationale": "We fund ad_108 with $70 in the US Eastern market as it has the lowest cost_per_outcome and meets all secondary limits. The creative recommendation updates the existing copy to explicitly mention 'test mode' for better alignment with the merchant's first completed checkout requirement."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_108",
+            "scope": {
+              "scope_id": "scope_802"
+            },
+            "allocation_usd": 70
+          },
+          {
+            "ad_variant_id": "ad_108",
+            "scope": {
+              "scope_id": "scope_803"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 35,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_258",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_803\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "35",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":483.2,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":360}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":483.2,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":330}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_803\"},\"spend_usd\":513.4,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":330}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_108\",\"element\":\"ad_copy\",\"proposed_change\":\"Update the ad copy to: 'Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'\",\"reference\":\"media/stripe/share-a-payment-link-1683921193299585.mp4\",\"reason\":\"The existing ad copy is very similar to the winning creative, but this version explicitly mentions 'test mode', which aligns with the merchant's first completed checkout requirement.\",\"source_id\":\"ad_107\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3257\",\"detail\":\"Confirmed cost_per_outcome for ad_108 in scope_802.\"},{\"source_id\":\"secondary-report_1618\",\"detail\":\"Confirmed live_mode_misrouting_rate for ad_108 in scope_802.\"}]",
+    "rationale": "We fund ad_108 with $70 in the US Eastern market as it has the lowest cost_per_outcome and meets all secondary limits. The creative recommendation updates the existing copy to explicitly mention 'test mode' for better alignment with the merchant's first completed checkout requirement."
+  }
+}

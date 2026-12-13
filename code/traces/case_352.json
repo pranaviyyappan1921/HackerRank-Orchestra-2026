@@ -1,0 +1,191 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1869,
+        "completion_tokens": 354,
+        "duration_s": 28.16
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_28",
+              "ad_30"
+            ],
+            "varied": [
+              "copy_line"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer"
+            ],
+            "decision_rule": "Switch to the ad with lower cost per outcome if both arms meet the minimum spend requirement of $32 per arm.",
+            "estimated_cost_usd": 71,
+            "available_for_test_usd": 71,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_06",
+            "detail": "Campaign objective and success criteria"
+          },
+          {
+            "source_id": "outcome-report_1535",
+            "detail": "Outcome report for ad_28 in Dallas–Fort Worth"
+          },
+          {
+            "source_id": "secondary-report_837",
+            "detail": "Secondary report for ad_29 in Houston"
+          },
+          {
+            "source_id": "outcome-report_1539",
+            "detail": "Outcome report for ad_29 in Dallas–Fort Worth"
+          }
+        ],
+        "rationale": "The verified allocation funds ads_28 and 29 up to their applicable caps. A proposed test comparing copy lines of these two ads is recommended, as it meets the minimum spend requirement and fits within the budget and deadline."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2301,
+        "completion_tokens": 538,
+        "duration_s": 44.398
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "call-to-action",
+            "proposed_change": "Update the CTA to 'Check Eligibility Now'",
+            "reference": "outcome-report_1539",
+            "reason": "Improve user engagement by clearly indicating the next step after viewing the ad.",
+            "source_id": "ad_28"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Ad_28 with 'Check Eligibility Now' CTA",
+              "B: Ad_29 with original CTA"
+            ],
+            "varied": [
+              "call-to-action"
+            ],
+            "held_fixed": [
+              "audience, placement, offer, media path"
+            ],
+            "decision_rule": "Switch to the ad variant that has a lower cost per outcome while keeping the number transfer failure rate below 10%.",
+            "estimated_cost_usd": 43,
+            "available_for_test_usd": 71,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_28",
+            "detail": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan."
+          },
+          {
+            "source_id": "ad_29",
+            "detail": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch."
+          },
+          {
+            "source_id": "outcome-report_1539",
+            "detail": "Number transfer failure rate=13.11% (confirmed, <=10%, meets_limit=False, 8/61)"
+          },
+          {
+            "source_id": "ad-limit_28",
+            "detail": "Signed placement clearance for the current rollout."
+          }
+        ],
+        "rationale": "Ad_28 and Ad_29 are funded in Dallas–Fort Worth up to their applicable caps. Ad_29's secondary limit was not met, so it is excluded from funding. A proposed test will compare the effectiveness of updating the call-to-action on Ad_28 with keeping the original CTA on Ad_29, ensuring a cost per outcome below $32 and maintaining a number transfer failure rate under 10%."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_28",
+            "scope": {
+              "scope_id": "scope_299"
+            },
+            "allocation_usd": 69
+          },
+          {
+            "ad_variant_id": "ad_29",
+            "scope": {
+              "scope_id": "scope_300"
+            },
+            "allocation_usd": 75
+          }
+        ],
+        "unallocated_budget_usd": 71,
+        "notes": [
+          "(ad_29, scope_299) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_352",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "71",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":53}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":51}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":8,\"denominator\":61}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"call-to-action\",\"proposed_change\":\"Update the CTA to 'Check Eligibility Now'\",\"reference\":\"outcome-report_1539\",\"reason\":\"Improve user engagement by clearly indicating the next step after viewing the ad.\",\"source_id\":\"ad_28\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Ad_28 with 'Check Eligibility Now' CTA\",\"B: Ad_29 with original CTA\"],\"varied\":[\"call-to-action\"],\"held_fixed\":[\"audience, placement, offer, media path\"],\"decision_rule\":\"Switch to the ad variant that has a lower cost per outcome while keeping the number transfer failure rate below 10%.\",\"estimated_cost_usd\":43,\"available_for_test_usd\":71,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_28\",\"detail\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\"},{\"source_id\":\"ad_29\",\"detail\":\"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"},{\"source_id\":\"outcome-report_1539\",\"detail\":\"Number transfer failure rate=13.11% (confirmed, <=10%, meets_limit=False, 8/61)\"},{\"source_id\":\"ad-limit_28\",\"detail\":\"Signed placement clearance for the current rollout.\"}]",
+    "rationale": "Ad_28 and Ad_29 are funded in Dallas–Fort Worth up to their applicable caps. Ad_29's secondary limit was not met, so it is excluded from funding. A proposed test will compare the effectiveness of updating the call-to-action on Ad_28 with keeping the original CTA on Ad_29, ensuring a cost per outcome below $32 and maintaining a number transfer failure rate under 10%."
+  }
+}

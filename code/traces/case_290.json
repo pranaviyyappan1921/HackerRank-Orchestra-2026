@@ -1,0 +1,81 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1714,
+        "completion_tokens": 166,
+        "duration_s": 15.182
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_255",
+            "detail": "Approved local backup capacity, with remaining budget of $80."
+          }
+        ],
+        "rationale": "The allocation is based on the verified evidence. Ad_128 in scope_825 was selected as it has a confirmed cost per outcome and meets the secondary metric limit. The unallocated budget of $80 remains due to ad_limit constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_128",
+            "scope": {
+              "scope_id": "scope_825"
+            },
+            "allocation_usd": 80
+          }
+        ],
+        "unallocated_budget_usd": 80,
+        "notes": [
+          "(ad_127, scope_824) blocked by ad_limit=$0 (Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_290",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_824\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":27,\"denominator\":423}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1160}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_255\",\"detail\":\"Approved local backup capacity, with remaining budget of $80.\"}]",
+    "rationale": "The allocation is based on the verified evidence. Ad_128 in scope_825 was selected as it has a confirmed cost per outcome and meets the secondary metric limit. The unallocated budget of $80 remains due to ad_limit constraints."
+  }
+}

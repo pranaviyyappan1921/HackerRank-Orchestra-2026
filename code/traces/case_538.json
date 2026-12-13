@@ -1,0 +1,88 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 4,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1978,
+        "completion_tokens": 195,
+        "duration_s": 14.642
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3857",
+            "detail": "Outcome report for ad_23 in scope_999"
+          },
+          {
+            "source_id": "secondary-report_1904",
+            "detail": "Secondary report for ad_23 in scope_999"
+          }
+        ],
+        "rationale": "The allocation is based on the verified evidence, with ad_23 in scope_999 delivering the lowest cost per outcome ($3.18) and meeting all secondary metrics (rejected eligible area claim rate <= 8%)."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_23",
+            "scope": {
+              "scope_id": "scope_999"
+            },
+            "allocation_usd": 135
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_21, scope_998) blocked by scope_cap=$0.",
+          "(ad_23, scope_998) blocked by scope_cap=$0.",
+          "Ineligible scope scope_1000 (West Midlands) for ad_21.",
+          "Ineligible scope scope_1000 (West Midlands) for ad_23."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_538",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":549}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":8,\"denominator\":232}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":712}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":456}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3857\",\"detail\":\"Outcome report for ad_23 in scope_999\"},{\"source_id\":\"secondary-report_1904\",\"detail\":\"Secondary report for ad_23 in scope_999\"}]",
+    "rationale": "The allocation is based on the verified evidence, with ad_23 in scope_999 delivering the lowest cost per outcome ($3.18) and meeting all secondary metrics (rejected eligible area claim rate <= 8%)."
+  }
+}

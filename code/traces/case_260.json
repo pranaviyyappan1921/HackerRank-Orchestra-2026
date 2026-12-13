@@ -1,0 +1,154 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1701,
+        "completion_tokens": 330,
+        "duration_s": 27.589
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Revise the call-to-action to emphasize 'Download now for immediate access to AI factory guide.'",
+            "reference": "outcome-report_2081: 'Qualification review still open for this cohort.'",
+            "reason": "The current call-to-action may not be compelling enough, and a more direct prompt could improve download rates.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2081",
+            "detail": "Qualification review still open for this cohort."
+          },
+          {
+            "source_id": "secondary-report_1079",
+            "detail": "failed_guide_delivery_rate=5.52% (confirmed, <=8%, meets_limit=True, 16/290)"
+          }
+        ],
+        "rationale": "The current allocation is based on the confirmed outcomes from ad_47, which has a cost per outcome of $5.29 and meets all secondary metrics. However, since the primary metric for this cohort (ad_46) is still pending qualification, we recommend revising the copy to improve download rates."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2054,
+        "completion_tokens": 430,
+        "duration_s": 34.704
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Change 'Learn more' to 'Download now'",
+            "reference": "ad_46 ad_copy: Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+            "reason": "Encourage immediate action by highlighting the download option, which is the primary goal of the campaign.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep current ad copy",
+              "B: Change CTA to 'Download now'"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "Ad visuals, audience, offer, and placement"
+            ],
+            "decision_rule": "Choose the arm with lower cost per outcome while maintaining a failed guide delivery rate <= 8%"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2082",
+            "detail": "Qualification review still open for this cohort."
+          },
+          {
+            "source_id": "secondary-report_1079",
+            "detail": "failed_guide_delivery_rate=5.52% (confirmed, <=8%, meets_limit=True, 16/290)"
+          }
+        ],
+        "rationale": "Ad_46 is not funded due to pending primary metric confirmation and the current cohort's qualification review being open. Ad_47 is funded as it meets both primary and secondary limits. A proposed test will compare the current CTA with a 'Download now' option to optimize for cost per outcome while maintaining performance on failed guide delivery rate."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_47",
+            "scope": {
+              "scope_id": "scope_457"
+            },
+            "allocation_usd": 60
+          }
+        ],
+        "unallocated_budget_usd": 60,
+        "notes": [
+          "(ad_46, scope_457) primary unavailable/unconfirmed (status=pending).",
+          "Ineligible scope scope_458 (West Coast) for ad_46."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_260",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":160.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":290}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":190.41,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":226}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Change 'Learn more' to 'Download now'\",\"reference\":\"ad_46 ad_copy: Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"reason\":\"Encourage immediate action by highlighting the download option, which is the primary goal of the campaign.\",\"source_id\":\"case_260\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep current ad copy\",\"B: Change CTA to 'Download now'\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"Ad visuals, audience, offer, and placement\"],\"decision_rule\":\"Choose the arm with lower cost per outcome while maintaining a failed guide delivery rate <= 8%\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2082\",\"detail\":\"Qualification review still open for this cohort.\"},{\"source_id\":\"secondary-report_1079\",\"detail\":\"failed_guide_delivery_rate=5.52% (confirmed, <=8%, meets_limit=True, 16/290)\"}]",
+    "rationale": "Ad_46 is not funded due to pending primary metric confirmation and the current cohort's qualification review being open. Ad_47 is funded as it meets both primary and secondary limits. A proposed test will compare the current CTA with a 'Download now' option to optimize for cost per outcome while maintaining performance on failed guide delivery rate."
+  }
+}

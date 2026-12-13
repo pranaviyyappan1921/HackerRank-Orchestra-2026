@@ -1,0 +1,143 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1610,
+        "completion_tokens": 214,
+        "duration_s": 17.349
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_25",
+            "detail": "Confirmed cost per outcome of $5.23 with a failed guide delivery rate of 6.0% (≤8%)"
+          },
+          {
+            "source_id": "scope_438",
+            "detail": "United States region, en-US language"
+          }
+        ],
+        "rationale": "Ad ad_25 from scope_438 in the United States meets the criteria with a confirmed cost per outcome of $5.23 and a failed guide delivery rate of 6.0%, which is within the limit of 8%. Ad ad_24 was excluded due to failing the secondary metric."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1979,
+        "completion_tokens": 342,
+        "duration_s": 27.374
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_24",
+              "B: ad_25"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "copy elements other than the CTA text"
+            ],
+            "decision_rule": "Higher cost per outcome will be chosen based on performance after a 7-day test period.",
+            "estimated_cost_usd": 140,
+            "available_for_test_usd": 140,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_24",
+            "detail": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance."
+          },
+          {
+            "source_id": "ad_25",
+            "detail": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes."
+          }
+        ],
+        "rationale": "Ad ad_25 is selected for funding as it meets the secondary limit with a lower failed guide delivery rate. A proposed test comparing these two ads based on their copy will be conducted over the next 7 days, with the more cost-effective option being chosen."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_25",
+            "scope": {
+              "scope_id": "scope_438"
+            },
+            "allocation_usd": 140
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_24, scope_438) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_439 (Canada) for ad_24."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_231",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":18,\"denominator\":200}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":200}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_24\",\"B: ad_25\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy elements other than the CTA text\"],\"decision_rule\":\"Higher cost per outcome will be chosen based on performance after a 7-day test period.\",\"estimated_cost_usd\":140,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_24\",\"detail\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"},{\"source_id\":\"ad_25\",\"detail\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"}]",
+    "rationale": "Ad ad_25 is selected for funding as it meets the secondary limit with a lower failed guide delivery rate. A proposed test comparing these two ads based on their copy will be conducted over the next 7 days, with the more cost-effective option being chosen."
+  }
+}

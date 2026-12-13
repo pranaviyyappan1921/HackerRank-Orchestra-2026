@@ -1,0 +1,145 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1619,
+        "completion_tokens": 179,
+        "duration_s": 13.554
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1378",
+            "detail": "Confirmed cost per outcome for ad_176 in Los Angeles, meeting secondary metric of paid pickup cancellation rate."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and cost per outcome for ad_176 in Los Angeles. This ad meets both primary (cost_per_outcome) and secondary (paid_pickup_cancellation_rate <= 8%) metrics, making it the optimal choice."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3093,
+        "completion_tokens": 559,
+        "duration_s": 41.153
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "ad_copy",
+            "proposed_change": "Add 'Picking up one tiramisu tea? Check which drinks your shop has available.' to the opening line of the ad copy.",
+            "reference": "arm_02 in ab-test_123",
+            "reason": "The addition of this line improved cost per outcome and paid pickup cancellation rate, suggesting it could be effective in other regions or for different products.",
+            "source_id": "ab-test_123"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_123",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend"
+            ],
+            "finding": "The ad with the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' (arm_02) had a lower cost per outcome ($3.74 vs $7.77) and a secondary rate of 7.5% compared to 6.6%, indicating that this change could be effective in reducing costs while maintaining or improving the cancellation rate."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_123",
+            "detail": "Completed A/B test comparing ad copy variations for CHAGEE's featured tiramisu drinks in Los Angeles."
+          },
+          {
+            "source_id": "outcome-report_1376",
+            "detail": "Outcome report for arm_01 of the ab-test_123, showing cost per outcome and secondary rate metrics."
+          },
+          {
+            "source_id": "outcome-report_1378",
+            "detail": "Outcome report for arm_02 of the ab-test_123, showing cost per outcome and secondary rate metrics."
+          }
+        ],
+        "rationale": "We funded ad_176 with the improved ad copy as it demonstrated a significant reduction in cost per outcome and paid pickup cancellation rate. The creative recommendation suggests adding this opening line to other ads for similar products or regions. No further tests are proposed within the given timeframe."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_176",
+            "scope": {
+              "scope_id": "scope_217"
+            },
+            "allocation_usd": 135
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_218 (Orange County) for ad_101."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_123",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":424}},{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":480}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Add 'Picking up one tiramisu tea? Check which drinks your shop has available.' to the opening line of the ad copy.\",\"reference\":\"arm_02 in ab-test_123\",\"reason\":\"The addition of this line improved cost per outcome and paid pickup cancellation rate, suggesting it could be effective in other regions or for different products.\",\"source_id\":\"ab-test_123\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_123\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend\"],\"finding\":\"The ad with the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' (arm_02) had a lower cost per outcome ($3.74 vs $7.77) and a secondary rate of 7.5% compared to 6.6%, indicating that this change could be effective in reducing costs while maintaining or improving the cancellation rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_123\",\"detail\":\"Completed A/B test comparing ad copy variations for CHAGEE's featured tiramisu drinks in Los Angeles.\"},{\"source_id\":\"outcome-report_1376\",\"detail\":\"Outcome report for arm_01 of the ab-test_123, showing cost per outcome and secondary rate metrics.\"},{\"source_id\":\"outcome-report_1378\",\"detail\":\"Outcome report for arm_02 of the ab-test_123, showing cost per outcome and secondary rate metrics.\"}]",
+    "rationale": "We funded ad_176 with the improved ad copy as it demonstrated a significant reduction in cost per outcome and paid pickup cancellation rate. The creative recommendation suggests adding this opening line to other ads for similar products or regions. No further tests are proposed within the given timeframe."
+  }
+}

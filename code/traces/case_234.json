@@ -1,0 +1,88 @@
+{
+  "case_id": "case_234",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 4,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1967,
+        "completion_tokens": 204,
+        "duration_s": 17.596
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3207",
+            "detail": "Outcome report for ad_114 in scope_788"
+          },
+          {
+            "source_id": "secondary-report_1594",
+            "detail": "Secondary report for ad_114 in scope_788"
+          }
+        ],
+        "rationale": "The allocation is based on the verified outcomes and cost per outcome. Ad_114 in scope_788 delivered 230 outcomes at a cost_per_outcome of $5.25, meeting all criteria and having the lowest cost among qualified placements."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_114",
+            "scope": {
+              "scope_id": "scope_788"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_113, scope_787) blocked by scope_cap=$0.",
+          "(ad_114, scope_787) blocked by scope_cap=$0.",
+          "Ineligible scope scope_789 (West Coast) for ad_113.",
+          "Ineligible scope scope_789 (West Coast) for ad_114."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_234",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_788\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_787\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":620}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_787\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":945}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_788\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":890}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_788\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":450}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3207\",\"detail\":\"Outcome report for ad_114 in scope_788\"},{\"source_id\":\"secondary-report_1594\",\"detail\":\"Secondary report for ad_114 in scope_788\"}]",
+    "rationale": "The allocation is based on the verified outcomes and cost per outcome. Ad_114 in scope_788 delivered 230 outcomes at a cost_per_outcome of $5.25, meeting all criteria and having the lowest cost among qualified placements."
+  }
+}

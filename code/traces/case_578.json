@@ -1,0 +1,145 @@
+{
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1711,
+        "completion_tokens": 186,
+        "duration_s": 16.424
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2686",
+            "detail": "Outcome report for ad_108"
+          },
+          {
+            "source_id": "secondary-report_1348",
+            "detail": "Secondary report for ad_108"
+          }
+        ],
+        "rationale": "The current allocation funds ad_108 with $70, as it has confirmed outcomes and meets the primary metric of cost per completed test checkout. The first completed Stripe test checkout was recorded on this ad, meeting the merchant's goal."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2122,
+        "completion_tokens": 469,
+        "duration_s": 35.999
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "ad_copy",
+            "proposed_change": "Revise the ad copy to focus on the test mode aspect more clearly and directly.",
+            "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+            "reason": "The current ad copy is not emphasizing the test mode feature enough, which may be causing confusion or lack of urgency for users to try the payment link in test mode.",
+            "source_id": "ad_107"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Ad Copy Emphasizing Test Mode",
+              "B: Current Ad Copy"
+            ],
+            "varied": [
+              "Ad copy"
+            ],
+            "held_fixed": [
+              "Audience, placement, offer"
+            ],
+            "decision_rule": "Run the test for 7 days and analyze the cost per outcome. If Arm A shows a significant improvement in outcomes or lower cost per outcome, adopt it as the new ad copy."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2688",
+            "detail": "Final unique qualifying outcomes after reconciliation for ad_107."
+          },
+          {
+            "source_id": "secondary-report_1347",
+            "detail": "Live mode misrouting rate for ad_107, confirmed to be <= 2% and meets the limit."
+          }
+        ],
+        "rationale": "Ad_108 is funded with $70 out of the available $140 budget. The primary metric (cost per outcome) is not yet available for Ad_107 due to zero outcomes, but its secondary metric (live mode misrouting rate) meets the limit. A proposed test will compare the current ad copy with a revised version that emphasizes the test mode feature more clearly."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_108",
+            "scope": {
+              "scope_id": "scope_632"
+            },
+            "allocation_usd": 70
+          }
+        ],
+        "unallocated_budget_usd": 70,
+        "notes": [
+          "(ad_107, scope_632) primary unavailable/unconfirmed (status=unavailable).",
+          "Ineligible scope scope_633 (US Pacific) for ad_107."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_578",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "70",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":223.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":564}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":265.64,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Revise the ad copy to focus on the test mode aspect more clearly and directly.\",\"reference\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\"reason\":\"The current ad copy is not emphasizing the test mode feature enough, which may be causing confusion or lack of urgency for users to try the payment link in test mode.\",\"source_id\":\"ad_107\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Ad Copy Emphasizing Test Mode\",\"B: Current Ad Copy\"],\"varied\":[\"Ad copy\"],\"held_fixed\":[\"Audience, placement, offer\"],\"decision_rule\":\"Run the test for 7 days and analyze the cost per outcome. If Arm A shows a significant improvement in outcomes or lower cost per outcome, adopt it as the new ad copy.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2688\",\"detail\":\"Final unique qualifying outcomes after reconciliation for ad_107.\"},{\"source_id\":\"secondary-report_1347\",\"detail\":\"Live mode misrouting rate for ad_107, confirmed to be <= 2% and meets the limit.\"}]",
+    "rationale": "Ad_108 is funded with $70 out of the available $140 budget. The primary metric (cost per outcome) is not yet available for Ad_107 due to zero outcomes, but its secondary metric (live mode misrouting rate) meets the limit. A proposed test will compare the current ad copy with a revised version that emphasizes the test mode feature more clearly."
+  }
+}

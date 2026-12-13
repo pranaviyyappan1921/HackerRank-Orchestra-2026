@@ -1,0 +1,133 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1862,
+        "completion_tokens": 225,
+        "duration_s": 18.083
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3959",
+            "detail": "Confirmed cost per outcome for ad_42 in California"
+          },
+          {
+            "source_id": "secondary-report_1952",
+            "detail": "Confirmed eligible fold8 return rate for ad_42 in California"
+          }
+        ],
+        "rationale": "Funding ad_42 in California with $80, as it has the lowest cost per outcome ($6.16) and meets all secondary metrics (eligible fold8 return rate <= 10%). The remaining budget of $35 will be allocated to ad_42 in Texas, where it also performs well with a lower cost per outcome ($18.32)."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2311,
+        "completion_tokens": 307,
+        "duration_s": 23.834
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_42",
+            "element": "video_duration_ms",
+            "proposed_change": "Keep the current video duration of 15019 ms.",
+            "reference": null,
+            "reason": "The current video duration is effective in driving outcomes without exceeding the secondary limit.",
+            "source_id": "ad_42"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3959",
+            "detail": "Confirmed cost_per_outcome and eligible_fold8_return_rate for ad_42 in scope_1033."
+          },
+          {
+            "source_id": "secondary-report_1952",
+            "detail": "Confirmed eligible_fold8_return_rate <= 10% for ad_42 in scope_1033."
+          }
+        ],
+        "rationale": "Ad_42 in California (scope_1033) was selected due to its lower cost_per_outcome and meeting the secondary limit of eligible_fold8_return_rate. Ad_41 is not funded as it has a higher cost_per_outcome despite meeting the secondary limit."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_42",
+            "scope": {
+              "scope_id": "scope_1033"
+            },
+            "allocation_usd": 80
+          },
+          {
+            "ad_variant_id": "ad_42",
+            "scope": {
+              "scope_id": "scope_1034"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 45,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_584",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "45",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":595}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":43,\"denominator\":688}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"spend_usd\":1007.38,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":483}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_42\",\"element\":\"video_duration_ms\",\"proposed_change\":\"Keep the current video duration of 15019 ms.\",\"reference\":null,\"reason\":\"The current video duration is effective in driving outcomes without exceeding the secondary limit.\",\"source_id\":\"ad_42\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3959\",\"detail\":\"Confirmed cost_per_outcome and eligible_fold8_return_rate for ad_42 in scope_1033.\"},{\"source_id\":\"secondary-report_1952\",\"detail\":\"Confirmed eligible_fold8_return_rate <= 10% for ad_42 in scope_1033.\"}]",
+    "rationale": "Ad_42 in California (scope_1033) was selected due to its lower cost_per_outcome and meeting the secondary limit of eligible_fold8_return_rate. Ad_41 is not funded as it has a higher cost_per_outcome despite meeting the secondary limit."
+  }
+}

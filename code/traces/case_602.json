@@ -1,0 +1,88 @@
+{
+  "case_id": "case_602",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1691,
+        "completion_tokens": 245,
+        "duration_s": 23.331
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4006",
+            "detail": "Confirmed cost per outcome of $3.49 for ad_131 in scope_1047 (Texas)."
+          },
+          {
+            "source_id": "secondary-report_1974",
+            "detail": "First sandbox publish failure rate is 4.88% for ad_131, meeting the limit of <=10%. No other ads meet this criteria within the eligible scope."
+          }
+        ],
+        "rationale": "The allocation is finalized with ad_131 from scope_1047 (Texas) as it has the lowest cost per outcome ($3.49) and meets the first sandbox publish failure rate limit of <=10%. No other ads in Texas or New York meet these criteria."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_131",
+            "scope": {
+              "scope_id": "scope_1047"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1048 (Texas) for ad_131.",
+          "Ineligible scope scope_1048 (Texas) for ad_132.",
+          "Ineligible scope scope_1049 (New York) for ad_131.",
+          "Ineligible scope scope_1049 (New York) for ad_132."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_602",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1047\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1047\"},\"spend_usd\":384.1,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":205}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1047\"},\"spend_usd\":384.1,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":584}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_4006\",\"detail\":\"Confirmed cost per outcome of $3.49 for ad_131 in scope_1047 (Texas).\"},{\"source_id\":\"secondary-report_1974\",\"detail\":\"First sandbox publish failure rate is 4.88% for ad_131, meeting the limit of <=10%. No other ads meet this criteria within the eligible scope.\"}]",
+    "rationale": "The allocation is finalized with ad_131 from scope_1047 (Texas) as it has the lowest cost per outcome ($3.49) and meets the first sandbox publish failure rate limit of <=10%. No other ads in Texas or New York meet these criteria."
+  }
+}

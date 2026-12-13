@@ -1,0 +1,171 @@
+{
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1601,
+        "completion_tokens": 308,
+        "duration_s": 21.288
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Update the call-to-action to emphasize 'Get your festive Red Bull multipack now!'",
+            "reference": "outcome-report_1280: 'Buy Now for Festive Gatherings'",
+            "reason": "The current CTA is not as compelling as it could be, and a stronger call-to-action may improve conversion rates.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1280",
+            "detail": "Confirmed cost per outcome for ad_166 in Greater London"
+          },
+          {
+            "source_id": "secondary-report_704",
+            "detail": "Stock-related cancellation rate for ad_166 in Greater London"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and metrics from the funded ads. Ad_166 has a lower cost per outcome and meets all secondary limits, making it the optimal choice. A creative edit to update the call-to-action is recommended to further enhance performance."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3016,
+        "completion_tokens": 575,
+        "duration_s": 41.948
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "ad_copy",
+            "proposed_change": "Add 'Check participating retailers for the featured multipack before the holidays.' to the beginning of the ad copy.",
+            "reference": "arm_02 in ab-test_415",
+            "reason": "The proposed change was part of the winning arm in the A/B test, which had a lower cost per outcome and a secondary rate within the limit.",
+            "source_id": "ab-test_415"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_415",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening line of ad copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+            ],
+            "finding": {
+              "arm_01": {
+                "spend_usd": 584.94,
+                "outcomes": 84,
+                "cost_per_outcome": 6.96,
+                "secondary_rate_pct": 7.29
+              },
+              "arm_02": {
+                "spend_usd": 584.94,
+                "outcomes": 138,
+                "cost_per_outcome": 4.24,
+                "secondary_rate_pct": 6.6
+              }
+            }
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_415",
+            "detail": "A/B test comparing two versions of the ad copy in Greater London."
+          },
+          {
+            "source_id": "outcome-report_1278",
+            "detail": "Outcome report for arm 01 (control) of ab-test_415."
+          },
+          {
+            "source_id": "outcome-report_1280",
+            "detail": "Outcome report for arm 02 (treatment) of ab-test_415."
+          }
+        ],
+        "rationale": "The ad 'ad_166' with the proposed creative edit was part of the winning arm in the A/B test, which had a lower cost per outcome and a secondary rate within the limit. The test confirmed that adding the opening line to the ad copy improved performance."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_166",
+            "scope": {
+              "scope_id": "scope_185"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_186 (West Midlands) for ad_68."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_415",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_185\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_185\"},\"spend_usd\":584.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":576}},{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_185\"},\"spend_usd\":584.94,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":636}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Add 'Check participating retailers for the featured multipack before the holidays.' to the beginning of the ad copy.\",\"reference\":\"arm_02 in ab-test_415\",\"reason\":\"The proposed change was part of the winning arm in the A/B test, which had a lower cost per outcome and a secondary rate within the limit.\",\"source_id\":\"ab-test_415\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_415\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend\"],\"finding\":{\"arm_01\":{\"spend_usd\":584.94,\"outcomes\":84,\"cost_per_outcome\":6.96,\"secondary_rate_pct\":7.29},\"arm_02\":{\"spend_usd\":584.94,\"outcomes\":138,\"cost_per_outcome\":4.24,\"secondary_rate_pct\":6.6}}}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_415\",\"detail\":\"A/B test comparing two versions of the ad copy in Greater London.\"},{\"source_id\":\"outcome-report_1278\",\"detail\":\"Outcome report for arm 01 (control) of ab-test_415.\"},{\"source_id\":\"outcome-report_1280\",\"detail\":\"Outcome report for arm 02 (treatment) of ab-test_415.\"}]",
+    "rationale": "The ad 'ad_166' with the proposed creative edit was part of the winning arm in the A/B test, which had a lower cost per outcome and a secondary rate within the limit. The test confirmed that adding the opening line to the ad copy improved performance."
+  }
+}

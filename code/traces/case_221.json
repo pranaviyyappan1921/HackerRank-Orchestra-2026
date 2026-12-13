@@ -1,0 +1,191 @@
+{
+  "case_id": "case_221",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1795,
+        "completion_tokens": 367,
+        "duration_s": 25.949
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_139",
+              "ad_140"
+            ],
+            "varied": "result_verification_cue",
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "copy"
+            ],
+            "estimated_cost_usd": 65,
+            "available_for_test_usd": 65,
+            "fits_budget": true,
+            "decision_rule": "lift_in_first_workflow_completion_rate",
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5026",
+            "detail": "Outcome report for ad_139"
+          },
+          {
+            "source_id": "secondary-report_2406",
+            "detail": "Secondary report for ad_139"
+          },
+          {
+            "source_id": "outcome-report_5028",
+            "detail": "Outcome report for ad_140"
+          },
+          {
+            "source_id": "secondary-report_2407",
+            "detail": "Secondary report for ad_140"
+          }
+        ],
+        "rationale": "The current allocation of $75 to ad_139 and $55 to ad_140 uses the full budget. To test if a result verification cue can improve first workflow completion, we propose an A/B test with both ads, varying only the presence of the verification cue while keeping other elements fixed."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2242,
+        "completion_tokens": 543,
+        "duration_s": 38.817
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "video_duration",
+            "proposed_change": "Increase the video duration to improve engagement and completion rates.",
+            "reference": "media/github/automate-release-notes-1123269653856922.mp4",
+            "reason": "The current videos are shorter than peers, which may reduce user attention and completion. Extending the video could help better convey the workflow steps.",
+            "source_id": "video-segment_1029248403561261"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Ad with current copy",
+              "B: Ad with 'Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.'"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer"
+            ],
+            "decision_rule": "Use the ad copy that results in a lower workflow_verification_failure_rate.",
+            "estimated_cost_usd": 130,
+            "available_for_test_usd": 130,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5026",
+            "detail": "Workflow verification failure rate for ad_139"
+          },
+          {
+            "source_id": "secondary-report_2406",
+            "detail": "Secondary metric report for ad_139"
+          },
+          {
+            "source_id": "outcome-report_5028",
+            "detail": "Workflow verification failure rate for ad_140"
+          },
+          {
+            "source_id": "secondary-report_2407",
+            "detail": "Secondary metric report for ad_140"
+          }
+        ],
+        "rationale": "Ad_139 and Ad_140 are both within their secondary limits. To further optimize, we propose a test to compare the current copy with an alternative one that may improve user engagement and completion rates. The proposed budget of $130 is sufficient for this test."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_139",
+            "scope": {
+              "scope_id": "scope_1396"
+            },
+            "allocation_usd": 75
+          },
+          {
+            "ad_variant_id": "ad_140",
+            "scope": {
+              "scope_id": "scope_1397"
+            },
+            "allocation_usd": 55
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_221",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"allocation_usd\":55}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"spend_usd\":717,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":70,\"denominator\":765}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"spend_usd\":717,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":280}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"video_duration\",\"proposed_change\":\"Increase the video duration to improve engagement and completion rates.\",\"reference\":\"media/github/automate-release-notes-1123269653856922.mp4\",\"reason\":\"The current videos are shorter than peers, which may reduce user attention and completion. Extending the video could help better convey the workflow steps.\",\"source_id\":\"case_221\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Ad with current copy\",\"B: Ad with 'Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.'\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\"],\"decision_rule\":\"Use the ad copy that results in a lower workflow_verification_failure_rate.\",\"estimated_cost_usd\":130,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_5026\",\"detail\":\"Workflow verification failure rate for ad_139\"},{\"source_id\":\"secondary-report_2406\",\"detail\":\"Secondary metric report for ad_139\"},{\"source_id\":\"outcome-report_5028\",\"detail\":\"Workflow verification failure rate for ad_140\"},{\"source_id\":\"secondary-report_2407\",\"detail\":\"Secondary metric report for ad_140\"}]",
+    "rationale": "Ad_139 and Ad_140 are both within their secondary limits. To further optimize, we propose a test to compare the current copy with an alternative one that may improve user engagement and completion rates. The proposed budget of $130 is sufficient for this test."
+  }
+}

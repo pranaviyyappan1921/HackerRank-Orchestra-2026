@@ -1,0 +1,149 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1645,
+        "completion_tokens": 347,
+        "duration_s": 27.259
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Inspire customers with a creative that highlights the convenience of mobile ordering, similar to how Dunkin’s emphasizes quick and easy transactions.",
+            "reference": "peer_ad_01 copy line: 'Order on-the-go with just one tap. Enjoy your favorite drinks in minutes.'",
+            "reason": "Dunkin’s successful engagement strategy can be adapted to emphasize the convenience of Starbucks mobile ordering, which is a key selling point for the app.",
+            "source_id": "peer_ad_01"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_13",
+            "detail": "Confirmed cost per outcome of $4.42 with a seven-day uninstall rate of 6.52% (meets limit)."
+          },
+          {
+            "source_id": "scope_1266",
+            "detail": "Eligible scope for Seattle region."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed performance of ad_13, which has a cost per outcome of $4.42 and meets the seven-day uninstall rate limit. The creative recommendation draws inspiration from Dunkin’s successful engagement strategy to emphasize convenience in mobile ordering."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2800,
+        "completion_tokens": 378,
+        "duration_s": 33.019
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Add 'Order Now' CTA to the video ad.",
+            "reference": "video-segment_2348",
+            "reason": "To increase engagement and drive first paid app orders, as seen in Dunkin’s successful delivery_2218.",
+            "source_id": "ad_17"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Starbucks ad with 'Install Now' CTA",
+              "B: Starbucks ad with 'Order Now' CTA"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Higher engagement interaction rate (funnel stage) will be considered a win."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "delivery_2218",
+            "detail": "Dunkin’s delivery_2218 used 'Order Now' CTA and achieved high engagement interaction rate (1296) among new iPhone customers checking the Starbucks Rewards offer."
+          }
+        ],
+        "rationale": "We are funding ad_13 as it meets all criteria. For creative improvement, we propose adding a 'Order Now' CTA to the video ad based on Dunkin’s successful delivery_2218. This test will compare the performance of ads with different CTAs."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_13",
+            "scope": {
+              "scope_id": "scope_1266"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1267 (Boston) for ad_12."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_377",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":598}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":780}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Add 'Order Now' CTA to the video ad.\",\"reference\":\"video-segment_2348\",\"reason\":\"To increase engagement and drive first paid app orders, as seen in Dunkin’s successful delivery_2218.\",\"source_id\":\"ad_17\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Starbucks ad with 'Install Now' CTA\",\"B: Starbucks ad with 'Order Now' CTA\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Higher engagement interaction rate (funnel stage) will be considered a win.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_377\",\"detail\":\"Objective cost_per_outcome, budget $130, cutoff 2026-06-06.\"},{\"source_id\":\"outcome-report_4655\",\"detail\":\"Outcome count for ad_13 in scope_1266.\"},{\"source_id\":\"secondary-report_2245\",\"detail\":\"Secondary metric for ad_13 in scope_1266.\"},{\"source_id\":\"outcome-report_4657\",\"detail\":\"Outcome count for ad_12 in scope_1266.\"},{\"source_id\":\"secondary-report_2246\",\"detail\":\"Secondary metric for ad_12 in scope_1266.\"}]",
+    "rationale": "We are funding ad_13 as it meets all criteria. For creative improvement, we propose adding a 'Order Now' CTA to the video ad based on Dunkin’s successful delivery_2218. This test will compare the performance of ads with different CTAs."
+  }
+}

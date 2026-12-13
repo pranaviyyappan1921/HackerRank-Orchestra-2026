@@ -1,0 +1,155 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1954,
+        "completion_tokens": 334,
+        "duration_s": 70.271
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Remove the phrase 'Once installed, you can start coding with GitHub Copilot immediately.' and replace it with 'Credit your first verified workflow to support open-source projects or get early access to new features.'",
+            "reference": "ad_203: 'Once installed, you can start coding with GitHub Copilot immediately.'",
+            "reason": "Encourages users to take action beyond installation by highlighting the benefits of completing a workflow.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5241",
+            "detail": "Final attributed outcome for the randomized placement pilot."
+          },
+          {
+            "source_id": "secondary-report_2381",
+            "detail": "Secondary report showing workflow verification failure rate."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes from the randomized placement pilot, with ad_203 having a lower cost per outcome ($6.55) and meeting all secondary metrics (workflow_verification_failure_rate <= 12%). The proposed creative edit aims to motivate users to complete their first workflow by emphasizing the benefits of doing so."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4063,
+        "completion_tokens": 421,
+        "duration_s": 103.754
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta placement",
+            "proposed_change": "Optimize CTA placement in the video to match peak click-through rate segment.",
+            "reference": "video-segment_578",
+            "reason": "The highest conversion rate was observed between 00:10.8 and 00:11.6, where the CTA is more likely to be seen by viewers.",
+            "source_id": "video-segment_578"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test-20231112",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "presentation of the automation section"
+            ],
+            "held_fixed": [
+              "eligible randomized audience, placement, delivery dates and qualifying cohort, offer and destination"
+            ],
+            "finding": "Ad 203 (B) had a lower cost per outcome but higher secondary rate compared to Ad 202 (A)."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_578",
+            "detail": "Peak CTA segment with the highest click-through rate."
+          },
+          {
+            "source_id": "ab-test-20231112",
+            "detail": "Completed A/B test comparing presentation of automation section in Ad 202 and Ad 203."
+          }
+        ],
+        "rationale": "Ad 203 was funded based on its lower cost per outcome, while both ads met their secondary limits. Future testing will focus on optimizing CTA placement to maximize conversion rates."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_203",
+            "scope": {
+              "scope_id": "scope_1377"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1378 (West Coast) for ad_141."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_627",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta placement\",\"proposed_change\":\"Optimize CTA placement in the video to match peak click-through rate segment.\",\"reference\":\"video-segment_578\",\"reason\":\"The highest conversion rate was observed between 00:10.8 and 00:11.6, where the CTA is more likely to be seen by viewers.\",\"source_id\":\"video-segment_578\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_578\",\"detail\":\"Peak CTA segment with the highest click-through rate.\"}]",
+    "rationale": "Ad 203 was funded based on its lower cost per outcome, while both ads met their secondary limits. Future testing will focus on optimizing CTA placement to maximize conversion rates."
+  }
+}

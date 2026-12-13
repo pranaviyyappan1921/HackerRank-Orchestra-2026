@@ -1,0 +1,153 @@
+{
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1864,
+        "completion_tokens": 203,
+        "duration_s": 14.996
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3577",
+            "detail": "Confirmed cost per outcome for ad_01 in New York City"
+          },
+          {
+            "source_id": "secondary-report_1771",
+            "detail": "Kit eligibility rejection rate for ad_01 in New York City"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and cost per outcome for each ad variant. Ad_01 has a lower cost per outcome ($3.56) compared to ad_05 ($4.98), making it the more efficient choice within the available budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2240,
+        "completion_tokens": 422,
+        "duration_s": 29.828
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_01",
+            "element": "copy",
+            "proposed_change": "Update the CTA to 'Request Your Free Kit Now'",
+            "reference": "outcome-report_3577",
+            "reason": "Improve call-to-action for better conversion rates",
+            "source_id": "ad_01"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_01",
+              "B: ad_05"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Select the variant with lower cost_per_outcome",
+            "estimated_cost_usd": 24,
+            "available_for_test_usd": 96,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3577",
+            "detail": "Confirmed cost_per_outcome for ad_01"
+          },
+          {
+            "source_id": "outcome-report_3579",
+            "detail": "Confirmed cost_per_outcome for ad_05"
+          }
+        ],
+        "rationale": "We fund 'ad_01' in New York City and 'ad_05' in Chicago based on their respective verified eligible kit requests. Both ads meet the secondary limit of a maximum 12% kit eligibility rejection rate. We propose updating the CTA for ad_01 to improve conversion rates, and we plan to test different CTAs between these two ads to optimize cost_per_outcome."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_01",
+            "scope": {
+              "scope_id": "scope_906"
+            },
+            "allocation_usd": 60
+          },
+          {
+            "ad_variant_id": "ad_05",
+            "scope": {
+              "scope_id": "scope_907"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 25,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_419",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":370}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":21,\"denominator\":224}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"spend_usd\":238.2,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":22,\"denominator\":226}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_01\",\"element\":\"copy\",\"proposed_change\":\"Update the CTA to 'Request Your Free Kit Now'\",\"reference\":\"outcome-report_3577\",\"reason\":\"Improve call-to-action for better conversion rates\",\"source_id\":\"ad_01\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_01\",\"B: ad_05\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Select the variant with lower cost_per_outcome\",\"estimated_cost_usd\":24,\"available_for_test_usd\":25,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3577\",\"detail\":\"Confirmed cost_per_outcome for ad_01\"},{\"source_id\":\"outcome-report_3579\",\"detail\":\"Confirmed cost_per_outcome for ad_05\"}]",
+    "rationale": "We fund 'ad_01' in New York City and 'ad_05' in Chicago based on their respective verified eligible kit requests. Both ads meet the secondary limit of a maximum 12% kit eligibility rejection rate. We propose updating the CTA for ad_01 to improve conversion rates, and we plan to test different CTAs between these two ads to optimize cost_per_outcome."
+  }
+}

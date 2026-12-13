@@ -1,0 +1,159 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1963,
+        "completion_tokens": 333,
+        "duration_s": 26.611
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Change the line 'Review your first Cursor agent change now!' to 'Experience the power of your first Cursor agent change now!'. This slight adjustment aims to emphasize the benefits and encourage immediate action.",
+            "reference": "current copy: 'Review your first Cursor agent change now!'",
+            "reason": "The current copy focuses on the task, while a more positive statement can increase engagement and conversion rates.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_29",
+            "detail": "Campaign about getting developers to review their first Cursor agent change."
+          },
+          {
+            "source_id": "outcome-report_5248",
+            "detail": "Final attributed outcome for the randomized placement pilot in Northeast."
+          },
+          {
+            "source_id": "outcome-report_5249",
+            "detail": "Final attributed outcome for the randomized placement pilot in Northeast."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes from the two ads, with ad_207 being slightly more cost-effective. The proposed creative edit aims to enhance user engagement by emphasizing the benefits of reviewing the change."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4062,
+        "completion_tokens": 521,
+        "duration_s": 44.619
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_207",
+            "element": "CTA at 0:01–0:02.1",
+            "proposed_change": "Increase CTA visibility by adding a more prominent call-to-action button or text overlay.",
+            "reference": "video-segment_601",
+            "reason": "The segment with the highest CTA click-through rate (48 clicks out of 6,616 starts) suggests that improving this area could significantly boost engagement.",
+            "source_id": "video-segment_601"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test-597",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "CTA text and placement"
+            ],
+            "held_fixed": [
+              "Audience, delivery dates, qualifying cohort, offer, destination"
+            ],
+            "finding": "Ad 207 (B) outperformed Ad 206 (A) with a lower cost per outcome and a higher secondary rate of 8.7% compared to 7.3%, indicating that the CTA at 0:01–0:02.1 is more effective."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_601",
+            "detail": "Segment with the highest CTA click-through rate (48 clicks out of 6,616 starts) at 0:01–0:02.1."
+          },
+          {
+            "source_id": "ab-test-597",
+            "detail": "Completed A/B test comparing Ad 206 and Ad 207 with varied CTA text and placement, showing better performance for Ad 207."
+          }
+        ],
+        "rationale": "Ad 207 was selected based on its lower cost per outcome and higher secondary rate. A creative recommendation is made to enhance the CTA at 0:01–0:02.1 to further improve engagement, as evidenced by the highest click-through rate in the video segments analysis."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_207",
+            "scope": {
+              "scope_id": "scope_1268"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1269 (West Coast) for ad_137."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_379",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":402}},{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":414}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_207\",\"element\":\"CTA at 0:01–0:02.1\",\"proposed_change\":\"Increase CTA visibility by adding a more prominent call-to-action button or text overlay.\",\"reference\":\"video-segment_601\",\"reason\":\"The segment with the highest CTA click-through rate (48 clicks out of 6,616 starts) suggests that improving this area could significantly boost engagement.\",\"source_id\":\"video-segment_601\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_601\",\"detail\":\"Segment with the highest CTA click-through rate (48 clicks out of 6,616 starts) at 0:01–0:02.1.\"}]",
+    "rationale": "Ad 207 was selected based on its lower cost per outcome and higher secondary rate. A creative recommendation is made to enhance the CTA at 0:01–0:02.1 to further improve engagement, as evidenced by the highest click-through rate in the video segments analysis."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1693,
+        "completion_tokens": 234,
+        "duration_s": 19.729
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3982",
+            "detail": "Confirmed cost per outcome of $3.76 for ad_139 in the Northeast region."
+          },
+          {
+            "source_id": "secondary-report_1962",
+            "detail": "Workflow verification failure rate is 10.22% (≤12%, meets limit) for ad_139."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and cost per outcome of $3.76 for ad_139 in the Northeast region, which meets the criteria with a low workflow verification failure rate of 10.22%. No other ads or tools are needed as this ad already provides the most efficient qualified delivery."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_139",
+            "scope": {
+              "scope_id": "scope_1041"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1042 (Northeast) for ad_139.",
+          "Ineligible scope scope_1042 (Northeast) for ad_140.",
+          "Ineligible scope scope_1043 (West Coast) for ad_139.",
+          "Ineligible scope scope_1043 (West Coast) for ad_140."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_593",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1041\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1041\"},\"spend_usd\":248.28,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":411}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1041\"},\"spend_usd\":248.28,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":39,\"denominator\":402}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3982\",\"detail\":\"Confirmed cost per outcome of $3.76 for ad_139 in the Northeast region.\"},{\"source_id\":\"secondary-report_1962\",\"detail\":\"Workflow verification failure rate is 10.22% (≤12%, meets limit) for ad_139.\"}]",
+    "rationale": "The allocation is based on the confirmed outcomes and cost per outcome of $3.76 for ad_139 in the Northeast region, which meets the criteria with a low workflow verification failure rate of 10.22%. No other ads or tools are needed as this ad already provides the most efficient qualified delivery."
+  }
+}

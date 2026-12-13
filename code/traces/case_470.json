@@ -1,0 +1,110 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1917,
+        "completion_tokens": 174,
+        "duration_s": 13.097
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": true,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2452",
+            "detail": "Signed review replacing the cumulative snapshot. Exclusions include duplicate order, canceled pickup, or featured drink swapped out."
+          },
+          {
+            "source_id": "secondary-report_1241",
+            "detail": "Settled historical secondary rate to check eligibility."
+          }
+        ],
+        "rationale": "Both ads (ad_102 and ad_101) have non-positive net values (-44.0 and -35.25 respectively). Therefore, neither is worth reserving."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2327,
+        "completion_tokens": 272,
+        "duration_s": 20.004
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_102",
+            "detail": "Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+          },
+          {
+            "source_id": "ad_101",
+            "detail": "Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+          }
+        ],
+        "rationale": "Both ads (ad_102 and ad_101) have non-positive net values (-44.0 and -35.25 respectively). Given that neither offers positive net value, we will leave the budget unallocated. Both ads meet their secondary limit of a paid pickup cancellation rate <= 8%. No creative edits or A/B tests are proposed based on the current evidence."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [],
+        "unallocated_budget_usd": 135,
+        "notes": [
+          "(ad_102, scope_564) non-positive net_value=-44.0.",
+          "(ad_101, scope_564) non-positive net_value=-35.25.",
+          "Ineligible scope scope_565 (Ho Chi Minh City) for ad_102."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_470",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "135",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"net_value\",\"value\":-44.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":595}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"net_value\",\"value\":-35.25,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":54,\"denominator\":873}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_102\",\"detail\":\"Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"ad_101\",\"detail\":\"Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+    "rationale": "Both ads (ad_102 and ad_101) have non-positive net values (-44.0 and -35.25 respectively). Given that neither offers positive net value, we will leave the budget unallocated. Both ads meet their secondary limit of a paid pickup cancellation rate <= 8%. No creative edits or A/B tests are proposed based on the current evidence."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 4,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1978,
+        "completion_tokens": 250,
+        "duration_s": 21.46
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4049",
+            "detail": "Confirmed cost_per_outcome=3.71 for ad_135 in scope_1058 with 80 outcomes."
+          },
+          {
+            "source_id": "outcome-report_4055",
+            "detail": "Confirmed cost_per_outcome=3.1 for ad_136 in scope_1059 with 96 outcomes."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed cost per outcome metrics from the delivered campaigns. Ad_135 in scope_1058 has a lower cost_per_outcome of $3.71 compared to ad_136 in scope_1059 at $3.1, making it the most efficient qualified delivery for first submitted reviews."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2431,
+        "completion_tokens": 433,
+        "duration_s": 34.069
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Update the CTA to 'Submit your first review'",
+            "reference": "outcome-report_4051, outcome-report_4055",
+            "reason": "Encourage users to submit reviews after passing agent changes.",
+            "source_id": "ad_136"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep current CTA",
+              "B: Change CTA to 'Submit your first review'"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer, video content"
+            ],
+            "decision_rule": "Choose the arm with lower cost_per_outcome",
+            "estimated_cost_usd": 25,
+            "available_for_test_usd": 100,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4051",
+            "detail": "First exercise test failure rate: 9.52% (meets limit)"
+          },
+          {
+            "source_id": "outcome-report_4055",
+            "detail": "First exercise test failure rate: 9.41% (meets limit)"
+          }
+        ],
+        "rationale": "We allocate $125 to ad_136 in scope_1058, as it has the lowest cost_per_outcome and meets the secondary limit of first_exercise_test_failure_rate <= 12%. We propose changing the CTA from 'Sign Up' to 'Submit your first review' to encourage users to submit reviews after passing agent changes."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_135",
+            "scope": {
+              "scope_id": "scope_1058"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_135, scope_1059) blocked by scope_cap=$0.",
+          "(ad_136, scope_1059) blocked by scope_cap=$0.",
+          "Ineligible scope scope_1060 (West Coast) for ad_135.",
+          "Ineligible scope scope_1060 (West Coast) for ad_136."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_611",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1058\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1058\"},\"spend_usd\":297.16,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":12,\"denominator\":116}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1058\"},\"spend_usd\":297.16,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":32,\"denominator\":336}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1059\"},\"spend_usd\":297.16,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":244}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1059\"},\"spend_usd\":297.16,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":32,\"denominator\":340}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Update the CTA to 'Submit your first review'\",\"reference\":\"outcome-report_4051, outcome-report_4055\",\"reason\":\"Encourage users to submit reviews after passing agent changes.\",\"source_id\":\"ad_136\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep current CTA\",\"B: Change CTA to 'Submit your first review'\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer, video content\"],\"decision_rule\":\"Choose the arm with lower cost_per_outcome\",\"estimated_cost_usd\":25,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_4051\",\"detail\":\"First exercise test failure rate: 9.52% (meets limit)\"},{\"source_id\":\"outcome-report_4055\",\"detail\":\"First exercise test failure rate: 9.41% (meets limit)\"}]",
+    "rationale": "We allocate $125 to ad_136 in scope_1058, as it has the lowest cost_per_outcome and meets the secondary limit of first_exercise_test_failure_rate <= 12%. We propose changing the CTA from 'Sign Up' to 'Submit your first review' to encourage users to submit reviews after passing agent changes."
+  }
+}

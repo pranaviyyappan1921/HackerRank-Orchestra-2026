@@ -1,0 +1,157 @@
+{
+  "case_id": "case_512",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1859,
+        "completion_tokens": 230,
+        "duration_s": 17.715
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3802",
+            "detail": "Confirmed outcomes for ad_11 in Twin Cities"
+          },
+          {
+            "source_id": "secondary-report_1879",
+            "detail": "Late gift fulfillment rate for ad_11 in Twin Cities meets limit"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and late gift fulfillment rate metrics. Ad_11 in the Twin Cities delivered 238 confirmed outcomes, which is higher than the 154 outcomes from the other ad variant. The late gift fulfillment rate for both ads meets the limit of <=6%. Therefore, we fund ad_11 with $62 in the Twin Cities and $35 in Chicago."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2267,
+        "completion_tokens": 431,
+        "duration_s": 31.96
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_11",
+            "element": "copy",
+            "proposed_change": "Replace 'Listening. Remastered.' with 'Experience the ultimate in sound quality.'",
+            "reference": "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+            "reason": "Enhance the copy to better align with the product's premium positioning.",
+            "source_id": "ad_11"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: 'Listening. Remastered.'",
+              "B: 'Experience the ultimate in sound quality.'"
+            ],
+            "varied": [
+              "copy"
+            ],
+            "held_fixed": [
+              "media_path",
+              "cta",
+              "region",
+              "lang",
+              "scope"
+            ],
+            "decision_rule": "Choose the copy that results in higher late_gift_fulfillment_rate while maintaining a minimum of 150 confirmed outcomes.",
+            "estimated_cost_usd": 28,
+            "available_for_test_usd": 97,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_09",
+            "detail": "Apple Watch Series 12 advertisement"
+          },
+          {
+            "source_id": "ad_11",
+            "detail": "AirPods Max 2 headphones advertisement"
+          }
+        ],
+        "rationale": "We fund ad_11 in the Twin Cities and Chicago markets, as it has a higher confirmed outcomes count. The late_gift_fulfillment_rate for both ads meets the limit of <=6%. We propose testing copy changes to potentially improve performance further within the budget constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_11",
+            "scope": {
+              "scope_id": "scope_980"
+            },
+            "allocation_usd": 62
+          },
+          {
+            "ad_variant_id": "ad_11",
+            "scope": {
+              "scope_id": "scope_981"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 28,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_512",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_980\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_981\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_980\"},\"spend_usd\":1310.68,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":18,\"denominator\":747}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_980\"},\"spend_usd\":1310.68,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":238,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":32,\"denominator\":864}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_981\"},\"spend_usd\":1392.58,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":112,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":28,\"denominator\":812}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_11\",\"element\":\"copy\",\"proposed_change\":\"Replace 'Listening. Remastered.' with 'Experience the ultimate in sound quality.'\",\"reference\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"reason\":\"Enhance the copy to better align with the product's premium positioning.\",\"source_id\":\"ad_11\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: 'Listening. Remastered.'\",\"B: 'Experience the ultimate in sound quality.'\"],\"varied\":[\"copy\"],\"held_fixed\":[\"media_path\",\"cta\",\"region\",\"lang\",\"scope\"],\"decision_rule\":\"Choose the copy that results in higher late_gift_fulfillment_rate while maintaining a minimum of 150 confirmed outcomes.\",\"estimated_cost_usd\":28,\"available_for_test_usd\":28,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_09\",\"detail\":\"Apple Watch Series 12 advertisement\"},{\"source_id\":\"ad_11\",\"detail\":\"AirPods Max 2 headphones advertisement\"}]",
+    "rationale": "We fund ad_11 in the Twin Cities and Chicago markets, as it has a higher confirmed outcomes count. The late_gift_fulfillment_rate for both ads meets the limit of <=6%. We propose testing copy changes to potentially improve performance further within the budget constraints."
+  }
+}

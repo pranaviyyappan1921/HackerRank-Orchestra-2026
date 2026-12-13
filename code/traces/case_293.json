@@ -1,0 +1,140 @@
+{
+  "case_id": "case_293",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 2,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1998,
+        "completion_tokens": 229,
+        "duration_s": 17.224
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": true,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "scope_291",
+            "detail": "Seattle video ad spend and outcomes"
+          },
+          {
+            "source_id": "scope_292",
+            "detail": "Boston text ad spend and outcomes"
+          }
+        ],
+        "rationale": "The verified allocation funds the Seattle video ad (ad_13) for $62, which is within its scope cap of $80 and meets the secondary limit. The Boston text ad (ad_12) in Seattle exceeds the secondary limit with a seven-day uninstall rate of 12.07%, so it is not funded. The remaining budget ($58) funds the Boston text ad for $58, which is within its scope cap and meets the secondary limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2631,
+        "completion_tokens": 305,
+        "duration_s": 23.345
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "video",
+            "proposed_change": "Highlight the 'pickup time' feature more prominently in the video ad.",
+            "reference": "video-segment_446",
+            "reason": "The peak CTA segment (00:03–00:04) had a higher click-through rate, indicating that emphasizing the pickup time could further engage users.",
+            "source_id": "video-segment_446"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_16",
+            "detail": "Signed placement clearance for the current rollout."
+          },
+          {
+            "source_id": "outcome-report_1511",
+            "detail": "Outcome report for ad_13 in Seattle."
+          },
+          {
+            "source_id": "secondary-report_825",
+            "detail": "Secondary report for ad_13 in Seattle."
+          }
+        ],
+        "rationale": "We will fund the ad_13 in Seattle, as it meets both primary and secondary limits. The creative recommendation suggests highlighting the 'pickup time' feature more prominently to further engage users based on peak CTA segment analysis."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_13",
+            "scope": {
+              "scope_id": "scope_291"
+            },
+            "allocation_usd": 62
+          },
+          {
+            "ad_variant_id": "ad_12",
+            "scope": {
+              "scope_id": "scope_292"
+            },
+            "allocation_usd": 58
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_12, scope_291) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_293",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_291\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_292\"},\"allocation_usd\":58}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_291\"},\"spend_usd\":105,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":23,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_292\"},\"spend_usd\":105,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":18,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":48}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_291\"},\"spend_usd\":105,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":30,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":7,\"denominator\":58}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"video\",\"proposed_change\":\"Highlight the 'pickup time' feature more prominently in the video ad.\",\"reference\":\"video-segment_446\",\"reason\":\"The peak CTA segment (00:03–00:04) had a higher click-through rate, indicating that emphasizing the pickup time could further engage users.\",\"source_id\":\"video-segment_446\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_16\",\"detail\":\"Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1511\",\"detail\":\"Outcome report for ad_13 in Seattle.\"},{\"source_id\":\"secondary-report_825\",\"detail\":\"Secondary report for ad_13 in Seattle.\"}]",
+    "rationale": "We will fund the ad_13 in Seattle, as it meets both primary and secondary limits. The creative recommendation suggests highlighting the 'pickup time' feature more prominently to further engage users based on peak CTA segment analysis."
+  }
+}

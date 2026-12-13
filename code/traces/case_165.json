@@ -1,0 +1,172 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1811,
+        "completion_tokens": 340,
+        "duration_s": 25.224
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_135",
+              "ad_136"
+            ],
+            "varied": "showing passing test result before demo preview",
+            "held_fixed": "audience, placement, offer",
+            "decision_rule": "lift in cost per first verified agent-change review",
+            "estimated_cost_usd": 125,
+            "available_for_test_usd": 125,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "case_165",
+            "detail": "The client has $125 left."
+          },
+          {
+            "source_id": "scope_1388",
+            "detail": "Northeast region, scope_cap: $125"
+          },
+          {
+            "source_id": "scope_1389",
+            "detail": "West Coast region, scope_cap: $125"
+          }
+        ],
+        "rationale": "The verified allocation already uses the full budget of $72 for ad_135 and $53 for ad_136. To test the second variant later, a proposed A/B comparison is recommended with an estimated cost of $125 that fits within the remaining budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2286,
+        "completion_tokens": 421,
+        "duration_s": 29.971
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Add 'before the demo preview'",
+            "reference": "00:15-00:20 in media/cursor/review-agent-work-faster-1594766782215046.mp4",
+            "reason": "To emphasize that passing tests is a prerequisite for submitting reviews, addressing the client's objective.",
+            "source_id": "ad_135"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Show 'before the demo preview' in CTA",
+              "B: Keep original ad copy"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Use the arm with lower cost_per_outcome",
+            "estimated_cost_usd": 125,
+            "available_for_test_usd": 72,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_135",
+            "detail": "Current ad copy and CTA"
+          },
+          {
+            "source_id": "ad_136",
+            "detail": "Current ad copy and CTA"
+          }
+        ],
+        "rationale": "Ad_135 is funded with $72, meeting its secondary limit. Ad_136 is not eligible for funding as it exceeds the shared cap of $125. A proposed test will address the question by comparing the impact of adding 'before the demo preview' to the CTA."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_135",
+            "scope": {
+              "scope_id": "scope_1388"
+            },
+            "allocation_usd": 72
+          },
+          {
+            "ad_variant_id": "ad_136",
+            "scope": {
+              "scope_id": "scope_1389"
+            },
+            "allocation_usd": 53
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_165",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"allocation_usd\":53}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"spend_usd\":438.06,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":46,\"denominator\":506}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"spend_usd\":438.06,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":27,\"denominator\":258}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Add 'before the demo preview'\",\"reference\":\"00:15-00:20 in media/cursor/review-agent-work-faster-1594766782215046.mp4\",\"reason\":\"To emphasize that passing tests is a prerequisite for submitting reviews, addressing the client's objective.\",\"source_id\":\"ad_135\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Show 'before the demo preview' in CTA\",\"B: Keep original ad copy\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Use the arm with lower cost_per_outcome\",\"estimated_cost_usd\":125,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_135\",\"detail\":\"Current ad copy and CTA\"},{\"source_id\":\"ad_136\",\"detail\":\"Current ad copy and CTA\"}]",
+    "rationale": "Ad_135 is funded with $72, meeting its secondary limit. Ad_136 is not eligible for funding as it exceeds the shared cap of $125. A proposed test will address the question by comparing the impact of adding 'before the demo preview' to the CTA."
+  }
+}

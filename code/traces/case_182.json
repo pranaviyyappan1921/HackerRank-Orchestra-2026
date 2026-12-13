@@ -1,0 +1,193 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1872,
+        "completion_tokens": 446,
+        "duration_s": 34.341
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_54",
+              "ad_55"
+            ],
+            "varied": "offer clarity on cost-ownership example",
+            "held_fixed": "audience, placement, offer, copy",
+            "estimated_cost_usd": 28,
+            "available_for_test_usd": 63,
+            "fits_budget": true,
+            "decision_rule": "Switch to the arm with lower cost per qualified demo if the test shows a statistically significant improvement in qualified demo attendance.",
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_12",
+            "detail": "Campaign details and success criteria"
+          },
+          {
+            "source_id": "scope_307",
+            "detail": "Scope for Northeast region"
+          },
+          {
+            "source_id": "scope_308",
+            "detail": "Scope for West Coast region"
+          },
+          {
+            "source_id": "outcome-report_1559",
+            "detail": "Outcome report for ad_54 in Northeast"
+          },
+          {
+            "source_id": "secondary-report_849",
+            "detail": "Secondary report for ad_54 in Northeast"
+          },
+          {
+            "source_id": "outcome-report_1561",
+            "detail": "Outcome report for ad_55 in West Coast"
+          },
+          {
+            "source_id": "secondary-report_850",
+            "detail": "Secondary report for ad_55 in West Coast"
+          }
+        ],
+        "rationale": "The verified allocation has already funded placements for the Northeast and West Coast regions. A comparison is proposed to test whether adding a concrete cost-ownership example makes the offer clearer, with an estimated cost of $28 per arm plus a one-time setup fee of $12. The budget supports this test, and it fits within the deadline."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2296,
+        "completion_tokens": 469,
+        "duration_s": 37.376
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Change 'Learn More' to 'Request a demo'",
+            "reference": "ad_54 ad_copy: Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+            "reason": "To align with the proposed test, this change will make the CTA more direct for users interested in a demo.",
+            "source_id": "ad_54"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_54",
+              "B: ad_55"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer, copy"
+            ],
+            "decision_rule": "Switch to the arm with a lower cost per qualified demo attendee (outcome: attended Token Spend Management demo)."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_54",
+            "detail": "Ad copy and CTA"
+          },
+          {
+            "source_id": "ad_55",
+            "detail": "Ad copy and CTA"
+          },
+          {
+            "source_id": "outcome-report_1563",
+            "detail": "Qualified demo no-show rate for ad_55 in Northeast"
+          },
+          {
+            "source_id": "secondary-report_851",
+            "detail": "Secondary metric report for ad_55"
+          }
+        ],
+        "rationale": "We propose a test comparing the current ads to see if changing the CTA from 'Learn More' to 'Request a demo' on one of them (ad_54) improves qualified demo attendee rates. The Northeast allocation will be used, and the remaining budget in the West Coast slot will fund this test. Both ads meet their secondary limits, but ad_55's limit was not met due to higher no-show rate."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_54",
+            "scope": {
+              "scope_id": "scope_307"
+            },
+            "allocation_usd": 60
+          },
+          {
+            "ad_variant_id": "ad_55",
+            "scope": {
+              "scope_id": "scope_308"
+            },
+            "allocation_usd": 73
+          }
+        ],
+        "unallocated_budget_usd": 63,
+        "notes": [
+          "(ad_55, scope_307) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_182",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_307\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_308\"},\"allocation_usd\":73}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_307\"},\"spend_usd\":102,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":52}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_308\"},\"spend_usd\":102,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":50}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_307\"},\"spend_usd\":102,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":23.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false,\"numerator\":14,\"denominator\":60}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Change 'Learn More' to 'Request a demo'\",\"reference\":\"ad_54 ad_copy: Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"reason\":\"To align with the proposed test, this change will make the CTA more direct for users interested in a demo.\",\"source_id\":\"ad_54\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_54\",\"B: ad_55\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer, copy\"],\"decision_rule\":\"Switch to the arm with a lower cost per qualified demo attendee (outcome: attended Token Spend Management demo).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_54\",\"detail\":\"Ad copy and CTA\"},{\"source_id\":\"ad_55\",\"detail\":\"Ad copy and CTA\"},{\"source_id\":\"outcome-report_1563\",\"detail\":\"Qualified demo no-show rate for ad_55 in Northeast\"},{\"source_id\":\"secondary-report_851\",\"detail\":\"Secondary metric report for ad_55\"}]",
+    "rationale": "We propose a test comparing the current ads to see if changing the CTA from 'Learn More' to 'Request a demo' on one of them (ad_54) improves qualified demo attendee rates. The Northeast allocation will be used, and the remaining budget in the West Coast slot will fund this test. Both ads meet their secondary limits, but ad_55's limit was not met due to higher no-show rate."
+  }
+}

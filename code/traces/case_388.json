@@ -1,0 +1,140 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1969,
+        "completion_tokens": 227,
+        "duration_s": 16.577
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_216",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          },
+          {
+            "source_id": "ad_217",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_216 with $120, as it has a lower cost per outcome ($5.47) compared to ad_217 ($7.38). Both ads meet their secondary metric of first_order_delivery_failure_rate <= 10%. No further testing is proposed today."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3428,
+        "completion_tokens": 384,
+        "duration_s": 30.072
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_388",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+            ],
+            "finding": "Arm 02 (ad_216) had a lower cost per outcome ($5.47 vs $7.38) and a slightly better first-order delivery failure rate (7.46% vs 7.81%). The ad copy in Arm 02 was written in English, while Arm 01 used Telugu."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_388",
+            "detail": "Completed A/B test comparing two ads with different language captions."
+          },
+          {
+            "source_id": "outcome-report_5267",
+            "detail": "Outcome report for arm 01 (ad_217) in the completed A/B test."
+          },
+          {
+            "source_id": "outcome-report_5266",
+            "detail": "Outcome report for arm 02 (ad_216) in the completed A/B test."
+          }
+        ],
+        "rationale": "Based on the completed A/B test, ad_216 with English copy had a lower cost per outcome and better secondary rate. Therefore, it is recommended to go live with this creative. No further creative edits or tests are proposed at this time."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_216",
+            "scope": {
+              "scope_id": "scope_1273"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1274 (Pune) for ad_90."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_388",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":469}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":448}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_388\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm 02 (ad_216) had a lower cost per outcome ($5.47 vs $7.38) and a slightly better first-order delivery failure rate (7.46% vs 7.81%). The ad copy in Arm 02 was written in English, while Arm 01 used Telugu.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_388\",\"detail\":\"Completed A/B test comparing two ads with different language captions.\"},{\"source_id\":\"outcome-report_5267\",\"detail\":\"Outcome report for arm 01 (ad_217) in the completed A/B test.\"},{\"source_id\":\"outcome-report_5266\",\"detail\":\"Outcome report for arm 02 (ad_216) in the completed A/B test.\"}]",
+    "rationale": "Based on the completed A/B test, ad_216 with English copy had a lower cost per outcome and better secondary rate. Therefore, it is recommended to go live with this creative. No further creative edits or tests are proposed at this time."
+  }
+}

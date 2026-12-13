@@ -1,0 +1,123 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1611,
+        "completion_tokens": 215,
+        "duration_s": 17.279
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "scope_640",
+            "detail": "Texas scope"
+          },
+          {
+            "source_id": "ad_131",
+            "detail": "Ad with confirmed cost_per_outcome and first_sandbox_publish_failure_rate within limits"
+          }
+        ],
+        "rationale": "The allocation is based on the verified evidence that ad_131 meets both the primary metric (cost_per_outcome) and secondary limit (first_sandbox_publish_failure_rate <= 10%). The total spend of $397.12 for 80 outcomes results in a cost per outcome of $4.96, which is within the budget of $120."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1972,
+        "completion_tokens": 208,
+        "duration_s": 17.005
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2712",
+            "detail": "Confirmed cost_per_outcome for ad_131"
+          },
+          {
+            "source_id": "secondary-report_1359",
+            "detail": "First sandbox publish failure rate for ad_131 meets the limit of 10%"
+          },
+          {
+            "source_id": "outcome-report_2714",
+            "detail": "Confirmed cost_per_outcome for ad_132"
+          }
+        ],
+        "rationale": "Ad_131 has a lower cost per outcome and meets the first sandbox publish failure rate limit. Ad_132 does not meet the budget allocation criteria as it exceeds the scope cap."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_131",
+            "scope": {
+              "scope_id": "scope_640"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_641 (New York) for ad_131."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_590",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_640\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_640\"},\"spend_usd\":397.12,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":210}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_640\"},\"spend_usd\":397.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":400}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2712\",\"detail\":\"Confirmed cost_per_outcome for ad_131\"},{\"source_id\":\"secondary-report_1359\",\"detail\":\"First sandbox publish failure rate for ad_131 meets the limit of 10%\"},{\"source_id\":\"outcome-report_2714\",\"detail\":\"Confirmed cost_per_outcome for ad_132\"}]",
+    "rationale": "Ad_131 has a lower cost per outcome and meets the first sandbox publish failure rate limit. Ad_132 does not meet the budget allocation criteria as it exceeds the scope cap."
+  }
+}

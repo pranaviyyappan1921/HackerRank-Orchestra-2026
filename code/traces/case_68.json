@@ -1,0 +1,145 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1657,
+        "completion_tokens": 189,
+        "duration_s": 14.412
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "scope_1092",
+            "detail": "Eligible scope for California"
+          },
+          {
+            "source_id": "delivery_1974",
+            "detail": "Reference delivery for ad_92"
+          },
+          {
+            "source_id": "outcome-report_4148",
+            "detail": "Outcome report for ad_92"
+          }
+        ],
+        "rationale": "The verified allocation uses ad_92 from scope_1092 in California, with a spend of $125 and confirmed outcomes. This block meets the criteria as it has a valid scope and does not exceed the budget or spend limits."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2837,
+        "completion_tokens": 416,
+        "duration_s": 35.13
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Add 'Return Free Until Dec 31, 2026' to the CTA for Air Monarch IV orders.",
+            "reference": "outcome-report_4155",
+            "reason": "Encourages customers to purchase and return within the return window, potentially increasing eligible Air Monarch IV returns.",
+            "source_id": "ad_92"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: New Balance promotion with up to 40% off",
+              "B: Air Monarch IV engagement target"
+            ],
+            "varied": [
+              "Engagement metric for Air Monarch IV orders"
+            ],
+            "held_fixed": [
+              "Audience, placement, offer, copy"
+            ],
+            "decision_rule": "Use the arm that achieves a higher eligible Air Monarch IV return rate within 30 days of delivery."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "delivery_1977",
+            "detail": "Used as reference for retained eligible Air Monarch IV orders and engagement target."
+          },
+          {
+            "source_id": "ad_92",
+            "detail": "Proposed creative change based on the existing ad copy."
+          }
+        ],
+        "rationale": "Ad_92 is funded due to its confirmed cost per outcome and secondary limit. Ad_93 is excluded as it does not meet the budget cap. A proposed test comparing New Balance promotion engagement with Air Monarch IV return rates will be designed, focusing on the engagement metric for Air Monarch IV orders."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_92",
+            "scope": {
+              "scope_id": "scope_1092"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1093 (New York) for ad_93."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_68",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":816}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Add 'Return Free Until Dec 31, 2026' to the CTA for Air Monarch IV orders.\",\"reference\":\"outcome-report_4155\",\"reason\":\"Encourages customers to purchase and return within the return window, potentially increasing eligible Air Monarch IV returns.\",\"source_id\":\"ad_92\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: New Balance promotion with up to 40% off\",\"B: Air Monarch IV engagement target\"],\"varied\":[\"Engagement metric for Air Monarch IV orders\"],\"held_fixed\":[\"Audience, placement, offer, copy\"],\"decision_rule\":\"Use the arm that achieves a higher eligible Air Monarch IV return rate within 30 days of delivery.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_92\",\"detail\":\"Proposed creative change based on the existing ad copy.\"}]",
+    "rationale": "Ad_92 is funded due to its confirmed cost per outcome and secondary limit. Ad_93 is excluded as it does not meet the budget cap. A proposed test comparing New Balance promotion engagement with Air Monarch IV return rates will be designed, focusing on the engagement metric for Air Monarch IV orders."
+  }
+}

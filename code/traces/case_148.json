@@ -1,0 +1,142 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1682,
+        "completion_tokens": 203,
+        "duration_s": 14.678
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_47",
+            "detail": "Confirmed cost_per_outcome=8.28 for West Coast scope with spend of $496.85 and outcomes of 60."
+          },
+          {
+            "source_id": "scope_722",
+            "detail": "Eligible scope with remaining budget cap of $60."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed ad_47 in the West Coast scope, which meets the criteria and has a remaining budget cap of $60. No additional spend can be allocated as per the verified evidence."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2056,
+        "completion_tokens": 346,
+        "duration_s": 24.438
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_46",
+              "B: ad_47"
+            ],
+            "varied": [
+              "ad copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "copy elements other than the CTA"
+            ],
+            "decision_rule": "Higher cost_per_outcome will favor B, lower cost_per_outcome will favor A",
+            "estimated_cost_usd": 120,
+            "available_for_test_usd": 60,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_46",
+            "detail": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make."
+          },
+          {
+            "source_id": "ad_47",
+            "detail": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team."
+          }
+        ],
+        "rationale": "Ad ad_47 is funded with $60, meeting its secondary limit of a failed_guide_delivery_rate <= 8%. A proposed test comparing ad copy between ad_46 and ad_47 will be conducted to determine which performs better in terms of cost_per_outcome."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_47",
+            "scope": {
+              "scope_id": "scope_722"
+            },
+            "allocation_usd": 60
+          }
+        ],
+        "unallocated_budget_usd": 60,
+        "notes": [
+          "(ad_46, scope_721) blocked by ad_limit=$0 (Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_148",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":22,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_46\",\"B: ad_47\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy elements other than the CTA\"],\"decision_rule\":\"Higher cost_per_outcome will favor B, lower cost_per_outcome will favor A\",\"estimated_cost_usd\":120,\"available_for_test_usd\":60,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_46\",\"detail\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\"},{\"source_id\":\"ad_47\",\"detail\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"}]",
+    "rationale": "Ad ad_47 is funded with $60, meeting its secondary limit of a failed_guide_delivery_rate <= 8%. A proposed test comparing ad copy between ad_46 and ad_47 will be conducted to determine which performs better in terms of cost_per_outcome."
+  }
+}

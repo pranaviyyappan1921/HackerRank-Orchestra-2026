@@ -1,0 +1,149 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1620,
+        "completion_tokens": 193,
+        "duration_s": 15.598
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1372",
+            "detail": "Confirmed cost per outcome for ad_175 in Los Angeles"
+          },
+          {
+            "source_id": "secondary-report_753",
+            "detail": "Paid pickup cancellation rate for ad_175 in Los Angeles"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and metrics from ad_175, which delivered a cost per outcome of $3.93 with a paid pickup cancellation rate of 7.41%, meeting all secondary limits."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3091,
+        "completion_tokens": 500,
+        "duration_s": 45.05
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "ad_copy",
+            "proposed_change": "Add 'Picking up one tiramisu tea? Check which drinks your shop has available.' to the beginning of the ad copy.",
+            "reference": "arm_02 in ab-test_378",
+            "reason": "This change improved cost per outcome while maintaining a low paid pickup cancellation rate, as evidenced by the A/B test results.",
+            "source_id": "ab-test_378"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_378",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+            ],
+            "finding": "The ad copy change in Arm B ('Picking up one tiramisu tea? Check which drinks your shop has available.') resulted in a lower cost per outcome (3.93) while maintaining a secondary metric of paid pickup cancellation rate at 7.41%, within the limit."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_378",
+            "detail": "Outcome and secondary metrics from A/B test comparing ad copy changes in Arm B vs Arm A"
+          },
+          {
+            "source_id": "outcome-report_1372",
+            "detail": "Detailed outcome report for Arm B of the ab-test_378"
+          },
+          {
+            "source_id": "secondary-report_753",
+            "detail": "Secondary metric report for Arm B of the ab-test_378"
+          }
+        ],
+        "rationale": "Ad_175 with the modified ad copy was allocated $135 based on its improved cost per outcome while maintaining a low paid pickup cancellation rate. No further testing is proposed as the current allocation meets the objective and secondary limit criteria."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_175",
+            "scope": {
+              "scope_id": "scope_215"
+            },
+            "allocation_usd": 135
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_216 (Orange County) for ad_101."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_378",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":530}},{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":540}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Add 'Picking up one tiramisu tea? Check which drinks your shop has available.' to the beginning of the ad copy.\",\"reference\":\"arm_02 in ab-test_378\",\"reason\":\"This change improved cost per outcome while maintaining a low paid pickup cancellation rate, as evidenced by the A/B test results.\",\"source_id\":\"ab-test_378\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_378\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend\"],\"finding\":\"The ad copy change in Arm B ('Picking up one tiramisu tea? Check which drinks your shop has available.') resulted in a lower cost per outcome (3.93) while maintaining a secondary metric of paid pickup cancellation rate at 7.41%, within the limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_378\",\"detail\":\"Outcome and secondary metrics from A/B test comparing ad copy changes in Arm B vs Arm A\"},{\"source_id\":\"outcome-report_1372\",\"detail\":\"Detailed outcome report for Arm B of the ab-test_378\"},{\"source_id\":\"secondary-report_753\",\"detail\":\"Secondary metric report for Arm B of the ab-test_378\"}]",
+    "rationale": "Ad_175 with the modified ad copy was allocated $135 based on its improved cost per outcome while maintaining a low paid pickup cancellation rate. No further testing is proposed as the current allocation meets the objective and secondary limit criteria."
+  }
+}

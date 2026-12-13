@@ -1,0 +1,85 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 7,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1793,
+        "completion_tokens": 235,
+        "duration_s": 20.891
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_21",
+            "detail": "Confirmed cost per outcome of $5.14 with a rejected eligible area claim rate of 5.0% (≤8%)."
+          },
+          {
+            "source_id": "ad_23",
+            "detail": "Confirmed cost per outcome of $5.14 with a rejected eligible area claim rate of 4.55% (≤8%)."
+          }
+        ],
+        "rationale": "Both ad_21 and ad_23 are confirmed to meet the budget and secondary metric requirements for Greater London, but only ad_21 is bookable within the given constraints as it falls under the eligible scope. The first second of the ad must show the gift promise and the Cadbury Secret Santa search line."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_21",
+            "scope": {
+              "scope_id": "scope_1181"
+            },
+            "allocation_usd": 135
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1182 (West Midlands) for ad_18."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_237",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":264}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_21\",\"detail\":\"Confirmed cost per outcome of $5.14 with a rejected eligible area claim rate of 5.0% (≤8%).\"},{\"source_id\":\"ad_23\",\"detail\":\"Confirmed cost per outcome of $5.14 with a rejected eligible area claim rate of 4.55% (≤8%).\"}]",
+    "rationale": "Both ad_21 and ad_23 are confirmed to meet the budget and secondary metric requirements for Greater London, but only ad_21 is bookable within the given constraints as it falls under the eligible scope. The first second of the ad must show the gift promise and the Cadbury Secret Santa search line."
+  }
+}

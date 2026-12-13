@@ -1,0 +1,165 @@
+{
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1863,
+        "completion_tokens": 199,
+        "duration_s": 14.68
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "scope_311",
+            "detail": "US Eastern scope with ad_58, spend=45, outcomes=26"
+          },
+          {
+            "source_id": "scope_312",
+            "detail": "US Pacific scope with ad_61, spend=64, outcomes=20"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_58 in the US Eastern scope for $45 and ad_61 in the US Pacific scope for $64. These placements meet their secondary limits and have confirmed primary metrics within budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2050,
+        "completion_tokens": 473,
+        "duration_s": 32.568
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Add 'Publish to both channels'",
+            "reference": "ad_58, ad_61",
+            "reason": "Improve clarity and encourage dual-channel publication.",
+            "source_id": "creative_recommendation_1"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_58, B: ad_61"
+            ],
+            "varied": [
+              "cta text"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "creative design"
+            ],
+            "decision_rule": "Switch to the arm with a lower two_channel_publication_failure_rate if the test shows a statistically significant improvement.",
+            "estimated_cost_usd": 129,
+            "available_for_test_usd": 45,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_58",
+            "detail": "Text-only ad with 'Schedule a test post' CTA"
+          },
+          {
+            "source_id": "ad_61",
+            "detail": "Text-only ad with enhanced CTA for dual-channel publication"
+          },
+          {
+            "source_id": "outcome-report_1571",
+            "detail": "Outcome report for ad_58, US Eastern"
+          },
+          {
+            "source_id": "outcome-report_1573",
+            "detail": "Outcome report for ad_61, US Pacific"
+          }
+        ],
+        "rationale": "We fund ads 'ad_58' and 'ad_61' in the US Eastern and US Pacific regions up to their applicable caps. The secondary limit was met for both placements. We propose an A/B test comparing the CTAs of these two ads, focusing on encouraging dual-channel publication, with a budget of $129 per arm and a deadline that supports timely analysis."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_58",
+            "scope": {
+              "scope_id": "scope_311"
+            },
+            "allocation_usd": 45
+          },
+          {
+            "ad_variant_id": "ad_61",
+            "scope": {
+              "scope_id": "scope_312"
+            },
+            "allocation_usd": 64
+          }
+        ],
+        "unallocated_budget_usd": 65,
+        "notes": [
+          "(ad_61, scope_311) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_113",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"allocation_usd\":45},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"allocation_usd\":64}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":53}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"spend_usd\":109,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":50}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":9,\"denominator\":61}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Add 'Publish to both channels'\",\"reference\":\"ad_58, ad_61\",\"reason\":\"Improve clarity and encourage dual-channel publication.\",\"source_id\":\"case_113\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_58, B: ad_61\"],\"varied\":[\"cta text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"creative design\"],\"decision_rule\":\"Switch to the arm with a lower two_channel_publication_failure_rate if the test shows a statistically significant improvement.\",\"estimated_cost_usd\":129,\"available_for_test_usd\":65,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_58\",\"detail\":\"Text-only ad with 'Schedule a test post' CTA\"},{\"source_id\":\"ad_61\",\"detail\":\"Text-only ad with enhanced CTA for dual-channel publication\"},{\"source_id\":\"outcome-report_1571\",\"detail\":\"Outcome report for ad_58, US Eastern\"},{\"source_id\":\"outcome-report_1573\",\"detail\":\"Outcome report for ad_61, US Pacific\"}]",
+    "rationale": "We fund ads 'ad_58' and 'ad_61' in the US Eastern and US Pacific regions up to their applicable caps. The secondary limit was met for both placements. We propose an A/B test comparing the CTAs of these two ads, focusing on encouraging dual-channel publication, with a budget of $129 per arm and a deadline that supports timely analysis."
+  }
+}

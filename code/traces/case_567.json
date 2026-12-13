@@ -1,0 +1,87 @@
+{
+  "case_id": "case_567",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-05",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1645,
+        "completion_tokens": 209,
+        "duration_s": 15.422
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_08",
+            "detail": "Campaign objective and success criteria"
+          },
+          {
+            "source_id": "ad_limit_443",
+            "detail": "Ad limit details for ad_37 in California"
+          },
+          {
+            "source_id": "outcome-report_3938",
+            "detail": "Outcome report for delivery_1873 in California"
+          }
+        ],
+        "rationale": "The verified allocation already funds the first completed eligible trade-in estimate for ad_37 in California, which is within the budget and meets all criteria. No additional spend can be allocated as it would exceed the $155 budget."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_37",
+            "scope": {
+              "scope_id": "scope_1025"
+            },
+            "allocation_usd": 155
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_567",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1025\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1025\"},\"spend_usd\":1049.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":783}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1026\"},\"spend_usd\":1049.22,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":855}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_08\",\"detail\":\"Campaign objective and success criteria\"},{\"source_id\":\"outcome-report_3938\",\"detail\":\"Outcome report for delivery_1873 in California\"}]",
+    "rationale": "The verified allocation already funds the first completed eligible trade-in estimate for ad_37 in California, which is within the budget and meets all criteria. No additional spend can be allocated as it would exceed the $155 budget."
+  }
+}

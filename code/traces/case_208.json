@@ -1,0 +1,144 @@
+{
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 4,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1963,
+        "completion_tokens": 206,
+        "duration_s": 17.7
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3123",
+            "detail": "Outcome report for ad_28 in Dallas–Fort Worth, scope_766"
+          },
+          {
+            "source_id": "secondary-report_1553",
+            "detail": "Secondary report for ad_28 in Dallas–Fort Worth, scope_766"
+          }
+        ],
+        "rationale": "The allocation is based on the verified outcomes and secondary metrics. Ad_28 in Dallas–Fort Worth with scope_766 has a lower cost per outcome ($5.58) compared to other eligible placements, meeting all constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2375,
+        "completion_tokens": 326,
+        "duration_s": 25.389
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_28",
+              "B: ad_29"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "region",
+              "scope",
+              "lang"
+            ],
+            "decision_rule": "Select the ad with lower cost_per_outcome while ensuring number_transfer_failure_rate <= 10%",
+            "estimated_cost_usd": 290,
+            "available_for_test_usd": 145,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_28",
+            "detail": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan."
+          },
+          {
+            "source_id": "ad_29",
+            "detail": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch."
+          }
+        ],
+        "rationale": "Based on the provided data, ad_28 has a lower cost_per_outcome and meets the secondary limit. However, to further optimize, we propose an A/B test comparing the two ads' copy to determine which one performs better while maintaining the low failure rate."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_28",
+            "scope": {
+              "scope_id": "scope_766"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_28, scope_767) blocked by scope_cap=$0.",
+          "(ad_29, scope_767) blocked by scope_cap=$0.",
+          "Ineligible scope scope_768 (Houston) for ad_28.",
+          "Ineligible scope scope_768 (Houston) for ad_29."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_208",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_766\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_766\"},\"spend_usd\":737.16,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":175}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_766\"},\"spend_usd\":737.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":345}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_767\"},\"spend_usd\":737.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":135}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_767\"},\"spend_usd\":737.16,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":522}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_28\",\"B: ad_29\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"region\",\"scope\",\"lang\"],\"decision_rule\":\"Select the ad with lower cost_per_outcome while ensuring number_transfer_failure_rate <= 10%\",\"estimated_cost_usd\":290,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_28\",\"detail\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\"},{\"source_id\":\"ad_29\",\"detail\":\"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"}]",
+    "rationale": "Based on the provided data, ad_28 has a lower cost_per_outcome and meets the secondary limit. However, to further optimize, we propose an A/B test comparing the two ads' copy to determine which one performs better while maintaining the low failure rate."
+  }
+}

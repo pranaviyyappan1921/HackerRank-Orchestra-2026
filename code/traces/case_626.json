@@ -1,0 +1,119 @@
+{
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1876,
+        "completion_tokens": 261,
+        "duration_s": 22.287
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": true,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_758",
+            "detail": "Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive."
+          },
+          {
+            "source_id": "ad-limit_760",
+            "detail": "Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive."
+          }
+        ],
+        "rationale": "Funding ad_81 from scope_649 in Atlanta yields a projected net value of $109.1, meeting substitution limits with a confirmed rate of 8.0%. Ad_82 offers lower net value ($27.0) and higher substitution risk (7.23%), thus it is not selected."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2346,
+        "completion_tokens": 203,
+        "duration_s": 19.644
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_81",
+            "detail": "Signed contribution per qualifying order is $11.60, after costs and before incentive."
+          },
+          {
+            "source_id": "ad_82",
+            "detail": "Signed contribution per qualifying order is $6.75, after costs and before incentive."
+          }
+        ],
+        "rationale": "Ad 'ad_81' yields a higher net value projection of $109.1 compared to $27 for 'ad_82'. Both ads meet the substitution rate limit of <=10%. No creative edits or tests are proposed as neither ad breaches its budget and both offer positive net value."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_81",
+            "scope": {
+              "scope_id": "scope_649"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_650 (Monterrey) for ad_81."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_626",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"net_value\",\"value\":109.1,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":800}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":27.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":664}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_81\",\"detail\":\"Signed contribution per qualifying order is $11.60, after costs and before incentive.\"},{\"source_id\":\"ad_82\",\"detail\":\"Signed contribution per qualifying order is $6.75, after costs and before incentive.\"}]",
+    "rationale": "Ad 'ad_81' yields a higher net value projection of $109.1 compared to $27 for 'ad_82'. Both ads meet the substitution rate limit of <=10%. No creative edits or tests are proposed as neither ad breaches its budget and both offer positive net value."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1637,
+        "completion_tokens": 204,
+        "duration_s": 14.948
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4295",
+            "detail": "Confirmed cost per outcome for ad_97 in Colorado"
+          },
+          {
+            "source_id": "outcome-report_4297",
+            "detail": "Confirmed cost per outcome for ad_98 in Colorado"
+          }
+        ],
+        "rationale": "Both ads (ad_97 and ad_98) have confirmed outcomes with a cost per outcome of $4.5 within the budget limit. Ad_97 is selected as it has been delivered under the eligible scope 'scope_1141' in Colorado, meeting all criteria."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1979,
+        "completion_tokens": 421,
+        "duration_s": 29.436
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_97",
+            "element": "first-order cue placement",
+            "proposed_change": "Move the first-order cue to after the app installation.",
+            "reference": null,
+            "reason": "The current ad uses wording that requires the user to place an order after installing the app, which may not align with the objective of reducing low-intent installs. Moving the first-order cue post-installation could better match the requirement and potentially improve outcomes.",
+            "source_id": "ad_97"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_97 (current version)",
+              "B: ad_98 (same creative, different delivery)"
+            ],
+            "varied": [
+              "first-order cue placement"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "copy"
+            ],
+            "decision_rule": "Use the arm with lower cost per outcome while ensuring a seven-day uninstall rate <= 10%."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4295",
+            "detail": "Confirmed cost_per_outcome and secondary limit for ad_97"
+          },
+          {
+            "source_id": "secondary-report_2101",
+            "detail": "Confirmed seven_day_uninstall_rate for ad_97"
+          }
+        ],
+        "rationale": "Both ads meet the budget and secondary limit criteria. However, to better align with the objective of reducing low-intent installs, we propose moving the first-order cue placement in ad_97 post-installation. A proposed test will compare this change against the current version."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_97",
+            "scope": {
+              "scope_id": "scope_1141"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1142 (Texas) for ad_99."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_157",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1141\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":324}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":342}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"first-order cue placement\",\"proposed_change\":\"Move the first-order cue to after the app installation.\",\"reference\":null,\"reason\":\"The current ad uses wording that requires the user to place an order after installing the app, which may not align with the objective of reducing low-intent installs. Moving the first-order cue post-installation could better match the requirement and potentially improve outcomes.\",\"source_id\":\"ad_97\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_97 (current version)\",\"B: ad_98 (same creative, different delivery)\"],\"varied\":[\"first-order cue placement\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\"],\"decision_rule\":\"Use the arm with lower cost per outcome while ensuring a seven-day uninstall rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_4295\",\"detail\":\"Confirmed cost_per_outcome and secondary limit for ad_97\"},{\"source_id\":\"secondary-report_2101\",\"detail\":\"Confirmed seven_day_uninstall_rate for ad_97\"}]",
+    "rationale": "Both ads meet the budget and secondary limit criteria. However, to better align with the objective of reducing low-intent installs, we propose moving the first-order cue placement in ad_97 post-installation. A proposed test will compare this change against the current version."
+  }
+}

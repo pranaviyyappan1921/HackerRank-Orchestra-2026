@@ -1,0 +1,26 @@
+{
+  "requests_processed": 500,
+  "models": [
+    {
+      "provider": "ollama",
+      "model": "qwen2.5:7b",
+      "calls": 838,
+      "prompt_tokens": 1733706,
+      "completion_tokens": 259239,
+      "total_tokens": 1992945,
+      "total_duration_s": 21136.28,
+      "errors": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "totals": {
+    "calls": 838,
+    "prompt_tokens": 1733706,
+    "completion_tokens": 259239,
+    "total_tokens": 1992945,
+    "avg_tokens_per_request": 3985.89,
+    "total_cost_usd": 0.0,
+    "avg_cost_per_request_usd": 0.0,
+    "total_duration_s": 21136.28
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1720,
+        "completion_tokens": 320,
+        "duration_s": 22.326
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": [
+            [
+              "ad_75",
+              "scope_406"
+            ]
+          ]
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Revise the call-to-action to emphasize urgency and value, e.g., 'Book your test drive now and save $500 on your first purchase!'",
+            "reference": null,
+            "reason": "The current ad has a zero outcome despite meeting the no-show rate limit. A revised copy may improve engagement.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1903",
+            "detail": "Final unique qualifying outcomes after reconciliation for ad_75 in Greater London."
+          },
+          {
+            "source_id": "secondary-report_1001",
+            "detail": "Dealer no-show rate and outcomes for ad_76 in Greater London."
+          }
+        ],
+        "rationale": "Ad_75 has zero outcomes despite meeting the no-show rate limit, suggesting a potential issue with copy or call-to-action. A revised creative may improve engagement. Ad_76 is currently performing better but does not have enough spend to fully utilize its budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2075,
+        "completion_tokens": 325,
+        "duration_s": 23.219
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Revise the CTA to 'Book Now' for immediate action, and update the ad copy to highlight the benefits of the Kangoo E-Tech electric van in a work context.",
+            "reference": "ad_76",
+            "reason": "The current CTA is less compelling than 'Book Now', and the ad copy could be more focused on fleet use cases.",
+            "source_id": "ad_76"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1903",
+            "detail": "Final unique qualifying outcomes after reconciliation for ad_75."
+          },
+          {
+            "source_id": "secondary-report_1001",
+            "detail": "Dealer no-show rate for ad_76, which is within the limit of 18%."
+          }
+        ],
+        "rationale": "Ad_76 meets the secondary limit with a dealer no-show rate of 15.93%, below the threshold of 18%. A follow-up creative test is proposed to revise ad copy and CTA for improved performance, as evidenced by the current ad's outcomes and secondary metric."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_76",
+            "scope": {
+              "scope_id": "scope_406"
+            },
+            "allocation_usd": 77
+          }
+        ],
+        "unallocated_budget_usd": 78,
+        "notes": [
+          "(ad_75, scope_406) primary unavailable/unconfirmed (status=unavailable).",
+          "Ineligible scope scope_407 (West Midlands) for ad_75."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_172",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":448.88,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":38,\"denominator\":244}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":533.04,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":452}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy\",\"proposed_change\":\"Revise the CTA to 'Book Now' for immediate action, and update the ad copy to highlight the benefits of the Kangoo E-Tech electric van in a work context.\",\"reference\":\"ad_76\",\"reason\":\"The current CTA is less compelling than 'Book Now', and the ad copy could be more focused on fleet use cases.\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1903\",\"detail\":\"Final unique qualifying outcomes after reconciliation for ad_75.\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"Dealer no-show rate for ad_76, which is within the limit of 18%.\"}]",
+    "rationale": "Ad_76 meets the secondary limit with a dealer no-show rate of 15.93%, below the threshold of 18%. A follow-up creative test is proposed to revise ad copy and CTA for improved performance, as evidenced by the current ad's outcomes and secondary metric."
+  }
+}

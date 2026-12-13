@@ -1,0 +1,88 @@
+{
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1686,
+        "completion_tokens": 212,
+        "duration_s": 15.223
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3748",
+            "detail": "Outcome report for ad_132 in scope_964"
+          },
+          {
+            "source_id": "secondary-report_1853",
+            "detail": "Secondary report for ad_132 in scope_964"
+          }
+        ],
+        "rationale": "The allocation is based on the verified outcomes and cost per outcome. Ad_132 has a lower cost per outcome ($3.56) compared to ad_131 ($7.13), making it the most efficient choice for the next spend in scope_964 (Texas)."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_132",
+            "scope": {
+              "scope_id": "scope_964"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_963 (Texas) for ad_131.",
+          "Ineligible scope scope_963 (Texas) for ad_132.",
+          "Ineligible scope scope_965 (New York) for ad_131.",
+          "Ineligible scope scope_965 (New York) for ad_132."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_491",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_964\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_964\"},\"spend_usd\":648.76,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":105,\"denominator\":1337}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_964\"},\"spend_usd\":648.76,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":196}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3748\",\"detail\":\"Outcome report for ad_132 in scope_964\"},{\"source_id\":\"secondary-report_1853\",\"detail\":\"Secondary report for ad_132 in scope_964\"}]",
+    "rationale": "The allocation is based on the verified outcomes and cost per outcome. Ad_132 has a lower cost per outcome ($3.56) compared to ad_131 ($7.13), making it the most efficient choice for the next spend in scope_964 (Texas)."
+  }
+}

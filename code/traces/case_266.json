@@ -1,0 +1,133 @@
+{
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1849,
+        "completion_tokens": 168,
+        "duration_s": 14.656
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3283",
+            "detail": "Outcome report for ad_54 in Northeast region, showing cost per outcome and qualified demo no-show rate."
+          }
+        ],
+        "rationale": "Funding ad_54 in the Northeast region with $65.00 as it has a lower cost per attended qualified demo (7.02) compared to other options, while meeting all secondary metrics."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2273,
+        "completion_tokens": 446,
+        "duration_s": 35.897
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_54",
+            "element": "cta",
+            "proposed_change": "Change 'Learn More' to 'Request a Demo'",
+            "reference": "ad_54",
+            "reason": "To align with the goal of driving qualified demos and improve CTA relevance.",
+            "source_id": "ad_54"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3283",
+            "detail": "Confirmed cost_per_outcome=7.02 (confirmed) and qualified_demo_no_show_rate=17.97% (confirmed, <=20%, meets_limit=True)"
+          },
+          {
+            "source_id": "outcome-report_3285",
+            "detail": "Confirmed cost_per_outcome=13.04 (confirmed) and qualified_demo_no_show_rate=15.56% (confirmed, <=20%, meets_limit=True)"
+          },
+          {
+            "source_id": "outcome-report_3287",
+            "detail": "Confirmed cost_per_outcome=24.25 (confirmed) and qualified_demo_no_show_rate=17.71% (confirmed, <=20%, meets_limit=True)"
+          }
+        ],
+        "rationale": "Ad 'ad_54' in scope 'scope_810' was funded as it has the lowest cost_per_outcome while meeting the secondary limit of qualified_demo_no_show_rate <= 20%. Ad 'ad_55' in scope 'scope_811' was not funded due to higher cost_per_outcome. A creative recommendation is made for ad 'ad_54' to change its CTA from 'Learn More' to 'Request a Demo' to better align with the goal of driving qualified demos."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_54",
+            "scope": {
+              "scope_id": "scope_810"
+            },
+            "allocation_usd": 65
+          },
+          {
+            "ad_variant_id": "ad_55",
+            "scope": {
+              "scope_id": "scope_811"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 30,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_266",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":46,\"denominator\":256}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":21,\"denominator\":135}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"spend_usd\":388,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":24.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":51,\"denominator\":288}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"cta\",\"proposed_change\":\"Change 'Learn More' to 'Request a Demo'\",\"reference\":\"ad_54\",\"reason\":\"To align with the goal of driving qualified demos and improve CTA relevance.\",\"source_id\":\"ad_54\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3283\",\"detail\":\"Confirmed cost_per_outcome=7.02 (confirmed) and qualified_demo_no_show_rate=17.97% (confirmed, <=20%, meets_limit=True)\"},{\"source_id\":\"outcome-report_3285\",\"detail\":\"Confirmed cost_per_outcome=13.04 (confirmed) and qualified_demo_no_show_rate=15.56% (confirmed, <=20%, meets_limit=True)\"},{\"source_id\":\"outcome-report_3287\",\"detail\":\"Confirmed cost_per_outcome=24.25 (confirmed) and qualified_demo_no_show_rate=17.71% (confirmed, <=20%, meets_limit=True)\"}]",
+    "rationale": "Ad 'ad_54' in scope 'scope_810' was funded as it has the lowest cost_per_outcome while meeting the secondary limit of qualified_demo_no_show_rate <= 20%. Ad 'ad_55' in scope 'scope_811' was not funded due to higher cost_per_outcome. A creative recommendation is made for ad 'ad_54' to change its CTA from 'Learn More' to 'Request a Demo' to better align with the goal of driving qualified demos."
+  }
+}

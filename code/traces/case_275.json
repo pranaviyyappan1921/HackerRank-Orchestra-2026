@@ -1,0 +1,132 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1709,
+        "completion_tokens": 204,
+        "duration_s": 15.05
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_76",
+            "detail": "Cost per outcome: $6.32 (confirmed)"
+          },
+          {
+            "source_id": "scope_257",
+            "detail": "Region: Greater London"
+          },
+          {
+            "source_id": "outcome-report_1496",
+            "detail": "One eligible business attended its booked test drive in the featured trim."
+          }
+        ],
+        "rationale": "The allocation is based on ad_76, which has a confirmed cost per outcome of $6.32 and meets the dealer no-show rate limit. The unallocated budget of $25 will be reserved for future opportunities."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3323,
+        "completion_tokens": 355,
+        "duration_s": 28.813
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "image",
+            "proposed_change": "Show a Renault Kangoo E-Tech Electric van in use, perhaps delivering goods or parked at a business location. This aligns with the successful peer ad from Ford Pro UK that features an orange Ranger Plug-in Hybrid truck.",
+            "reference": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+            "reason": "The image should reflect real-world usage scenarios to appeal to small-fleet owners and highlight the practicality of the Kangoo E-Tech Electric.",
+            "source_id": "ad_78"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1496",
+            "detail": "Confirmed cost_per_outcome and dealer_no_show_rate for ad_76."
+          },
+          {
+            "source_id": "secondary-report_817",
+            "detail": "Confirmed secondary metric of dealer_no_show_rate <= 18% for ad_76."
+          }
+        ],
+        "rationale": "Ad_76 was selected as it has the lowest cost_per_outcome and meets the secondary limit on dealer_no_show_rate. The proposed creative recommendation borrows from a successful peer ad to better resonate with small-fleet owners in Greater London."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_76",
+            "scope": {
+              "scope_id": "scope_257"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 25,
+        "notes": [
+          "(ad_75, scope_257) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_258 (West Midlands) for ad_76."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_275",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":33.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":6,\"denominator\":18}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":13.64,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":3,\"denominator\":22}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Show a Renault Kangoo E-Tech Electric van in use, perhaps delivering goods or parked at a business location. This aligns with the successful peer ad from Ford Pro UK that features an orange Ranger Plug-in Hybrid truck.\",\"reference\":\"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\",\"reason\":\"The image should reflect real-world usage scenarios to appeal to small-fleet owners and highlight the practicality of the Kangoo E-Tech Electric.\",\"source_id\":\"ad_78\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1496\",\"detail\":\"Confirmed cost_per_outcome and dealer_no_show_rate for ad_76.\"},{\"source_id\":\"secondary-report_817\",\"detail\":\"Confirmed secondary metric of dealer_no_show_rate <= 18% for ad_76.\"}]",
+    "rationale": "Ad_76 was selected as it has the lowest cost_per_outcome and meets the secondary limit on dealer_no_show_rate. The proposed creative recommendation borrows from a successful peer ad to better resonate with small-fleet owners in Greater London."
+  }
+}

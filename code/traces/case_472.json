@@ -1,0 +1,133 @@
+{
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1882,
+        "completion_tokens": 235,
+        "duration_s": 16.944
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3713",
+            "detail": "Confirmed net_value of $4230.4 for ad_51 in Northeast region with late_gift_delivery_rate=5.45% (<=8%)."
+          },
+          {
+            "source_id": "ad-limit_369",
+            "detail": "Placement approval for this variant and segment with max_usd: 62.0."
+          }
+        ],
+        "rationale": "Funding ad_51 in the Northeast scope_949 at $62 based on its confirmed net_value of $4230.4, which is higher than that of ad_50 ($2982.4). The late_gift_delivery_rate for both ads meets the limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2365,
+        "completion_tokens": 337,
+        "duration_s": 24.282
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_51",
+            "element": "video_duration_ms",
+            "proposed_change": "Increase video duration to leverage higher CTA click-through rates.",
+            "reference": "video-segment_3712",
+            "reason": "The peak CTA segment for ad_51 is at 00:09-00:18, which has a significantly higher cta_clicks_per_100_starts compared to the opening segment.",
+            "source_id": "video-segment_3712"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3713",
+            "detail": "Outcome report for ad_51 in scope_949, Northeast region."
+          },
+          {
+            "source_id": "secondary-report_1836",
+            "detail": "Secondary report for ad_51 in scope_949, Northeast region."
+          }
+        ],
+        "rationale": "Ad_51 from the Northeast region (scope_949) was selected due to its higher net value ($4230.4) and late gift delivery rate meeting the limit of <=8%. The video segment analysis suggests increasing the video duration could further optimize performance, hence the recommendation."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_51",
+            "scope": {
+              "scope_id": "scope_949"
+            },
+            "allocation_usd": 62
+          },
+          {
+            "ad_variant_id": "ad_51",
+            "scope": {
+              "scope_id": "scope_950"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 28,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_472",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"value\":2982.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":510}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"value\":4230.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":660}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"spend_usd\":588.16,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":2323.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":903}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_51\",\"element\":\"video_duration_ms\",\"proposed_change\":\"Increase video duration to leverage higher CTA click-through rates.\",\"reference\":\"video-segment_3712\",\"reason\":\"The peak CTA segment for ad_51 is at 00:09-00:18, which has a significantly higher cta_clicks_per_100_starts compared to the opening segment.\",\"source_id\":\"ad_51\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3713\",\"detail\":\"Outcome report for ad_51 in scope_949, Northeast region.\"},{\"source_id\":\"secondary-report_1836\",\"detail\":\"Secondary report for ad_51 in scope_949, Northeast region.\"}]",
+    "rationale": "Ad_51 from the Northeast region (scope_949) was selected due to its higher net value ($4230.4) and late gift delivery rate meeting the limit of <=8%. The video segment analysis suggests increasing the video duration could further optimize performance, hence the recommendation."
+  }
+}

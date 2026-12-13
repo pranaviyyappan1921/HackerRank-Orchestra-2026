@@ -1,0 +1,140 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1609,
+        "completion_tokens": 238,
+        "duration_s": 19.132
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1168",
+            "detail": "Outcome report for ad_151 in Dallas–Fort Worth"
+          },
+          {
+            "source_id": "secondary-report_646",
+            "detail": "Secondary report for ad_151 in Dallas–Fort Worth"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed primary metric of cost per outcome for ad_151, which achieved a lower cost per household with all four lines active at $4.40 compared to ad_28 ($9.15). The secondary metric of number transfer failure rate also met the limit at 8.73%. No further tools are needed as the question is about crediting a single creative edit, which is not applicable here."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3021,
+        "completion_tokens": 423,
+        "duration_s": 35.167
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_317",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening line of ad copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+            ],
+            "finding": "The ad with the opening line 'Check all four devices before you start switching your household.' (arm_02) had a lower cost per outcome ($4.4 vs $9.15) and a higher secondary rate of transfer failures (8.73% vs 8.57%). This suggests that adding an opening line can improve the effectiveness of the ad, but further analysis is needed to confirm if this single element was responsible for the improvement."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_317",
+            "detail": "Completed A/B test comparing two versions of AT&T's ad in Dallas–Fort Worth."
+          },
+          {
+            "source_id": "outcome-report_1168",
+            "detail": "Outcome report for the treatment arm (arm_02) of the A/B test."
+          },
+          {
+            "source_id": "secondary-report_646",
+            "detail": "Secondary report for the treatment arm (arm_02) of the A/B test."
+          }
+        ],
+        "rationale": "We funded ad_151, which had a lower cost per outcome and met the secondary limit. The A/B test results show that adding an opening line to the ad copy can improve its effectiveness, but further analysis is needed to confirm if this single element was responsible for the improvement."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_151",
+            "scope": {
+              "scope_id": "scope_148"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_149 (Houston) for ad_29."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_317",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":280}},{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":504}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_317\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend\"],\"finding\":\"The ad with the opening line 'Check all four devices before you start switching your household.' (arm_02) had a lower cost per outcome ($4.4 vs $9.15) and a higher secondary rate of transfer failures (8.73% vs 8.57%). This suggests that adding an opening line can improve the effectiveness of the ad, but further analysis is needed to confirm if this single element was responsible for the improvement.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_317\",\"detail\":\"Completed A/B test comparing two versions of AT&T's ad in Dallas–Fort Worth.\"},{\"source_id\":\"outcome-report_1168\",\"detail\":\"Outcome report for the treatment arm (arm_02) of the A/B test.\"},{\"source_id\":\"secondary-report_646\",\"detail\":\"Secondary report for the treatment arm (arm_02) of the A/B test.\"}]",
+    "rationale": "We funded ad_151, which had a lower cost per outcome and met the secondary limit. The A/B test results show that adding an opening line to the ad copy can improve its effectiveness, but further analysis is needed to confirm if this single element was responsible for the improvement."
+  }
+}

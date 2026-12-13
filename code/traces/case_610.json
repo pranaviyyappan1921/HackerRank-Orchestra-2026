@@ -1,0 +1,128 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1658,
+        "completion_tokens": 221,
+        "duration_s": 18.489
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_123",
+            "detail": "confirmed net_value=4185.28, coastal_collection_return_rate=5.0% (<=8%, meets_limit=True)"
+          },
+          {
+            "source_id": "ad_124",
+            "detail": "confirmed net_value=4185.28, coastal_collection_return_rate=4.84% (<=8%, meets_limit=True)"
+          }
+        ],
+        "rationale": "Both ad_123 and ad_124 meet the criteria with confirmed outcomes and return rates within limits. Ad_123 is allocated $155 as it fully utilizes the budget without exceeding any constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2072,
+        "completion_tokens": 301,
+        "duration_s": 23.439
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "sku_availability",
+            "proposed_change": "Add actual sku availability before the collection message.",
+            "reference": null,
+            "reason": "To improve conversion by addressing customer concerns about product availability.",
+            "source_id": null
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_123",
+            "detail": "The ad features a person wearing Bose Sport Open Earbuds, with an emphasis on the stylish design and availability in the Coastal Collection."
+          },
+          {
+            "source_id": "ad_124",
+            "detail": "The video showcases the Bose QuietComfort Headphones (2nd Gen) in the Coastal colorway, highlighting its design details and limited-edition status."
+          }
+        ],
+        "rationale": "Both ads meet their primary net_value goals. Ad_123 is selected as it has a slightly lower secondary limit of 4.84% for coastal_collection_return_rate compared to 5.0%. A creative recommendation is made to add actual SKU availability before the collection message to enhance customer trust and conversion."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_123",
+            "scope": {
+              "scope_id": "scope_1369"
+            },
+            "allocation_usd": 155
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1370 (Massachusetts) for ad_126."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_610",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1369\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1369\"},\"spend_usd\":518.72,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4185.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1369\"},\"spend_usd\":518.72,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4185.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":248}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"sku_availability\",\"proposed_change\":\"Add actual sku availability before the collection message.\",\"reference\":null,\"reason\":\"To improve conversion by addressing customer concerns about product availability.\",\"source_id\":null}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_123\",\"detail\":\"The ad features a person wearing Bose Sport Open Earbuds, with an emphasis on the stylish design and availability in the Coastal Collection.\"},{\"source_id\":\"ad_124\",\"detail\":\"The video showcases the Bose QuietComfort Headphones (2nd Gen) in the Coastal colorway, highlighting its design details and limited-edition status.\"}]",
+    "rationale": "Both ads meet their primary net_value goals. Ad_123 is selected as it has a slightly lower secondary limit of 4.84% for coastal_collection_return_rate compared to 5.0%. A creative recommendation is made to add actual SKU availability before the collection message to enhance customer trust and conversion."
+  }
+}

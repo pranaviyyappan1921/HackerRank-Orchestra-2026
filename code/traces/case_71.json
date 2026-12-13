@@ -1,0 +1,145 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1988,
+        "completion_tokens": 218,
+        "duration_s": 16.941
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5234",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          },
+          {
+            "source_id": "outcome-report_5235",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_201, which had a lower cost per outcome ($9.94) compared to ad_200 ($13.45). Both ads meet the secondary limit of <=10% eligible return rate and are within their respective spend caps."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4049,
+        "completion_tokens": 490,
+        "duration_s": 37.958
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_201",
+            "element": "timestamp range",
+            "proposed_change": "Focus on the peak CTA segment for better performance",
+            "reference": "video-segment_560",
+            "reason": "The peak CTA segment has a higher click-through rate per 100 starts compared to the opening segment.",
+            "source_id": "video-segment_560"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test-52345",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+            ],
+            "held_fixed": [
+              "Same eligible randomized audience, placement, delivery dates, and qualifying cohort. Offer and destination held fixed."
+            ],
+            "finding": "Ad variant 201 (arm_02) outperformed Ad variant 200 (arm_01) with a lower cost per outcome while maintaining the secondary rate limit."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_560",
+            "detail": "The peak CTA segment has a higher click-through rate per 100 starts (0.68) compared to the opening segment (0.36)."
+          },
+          {
+            "source_id": "ab-test-52345",
+            "detail": "Ad variant 201 achieved a lower cost per outcome and maintained the secondary rate limit, outperforming Ad variant 200."
+          }
+        ],
+        "rationale": "Ad variant 201 was selected for funding due to its superior performance in terms of cost per outcome and adherence to the secondary rate limit. The peak CTA segment (timestamp range: 00:34.6–00:35.8) is recommended for further optimization."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_201",
+            "scope": {
+              "scope_id": "scope_1094"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1095 (Florida) for ad_181."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_71",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":300}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":315}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"timestamp range\",\"proposed_change\":\"Focus on the peak CTA segment for better performance\",\"reference\":\"video-segment_560\",\"reason\":\"The peak CTA segment has a higher click-through rate per 100 starts compared to the opening segment.\",\"source_id\":\"video-segment_560\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_560\",\"detail\":\"The peak CTA segment has a higher click-through rate per 100 starts (0.68) compared to the opening segment (0.36).\"}]",
+    "rationale": "Ad variant 201 was selected for funding due to its superior performance in terms of cost per outcome and adherence to the secondary rate limit. The peak CTA segment (timestamp range: 00:34.6–00:35.8) is recommended for further optimization."
+  }
+}

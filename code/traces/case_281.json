@@ -1,0 +1,157 @@
+{
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1718,
+        "completion_tokens": 295,
+        "duration_s": 20.404
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Revise the call-to-action to explicitly encourage developers to submit their first agent change review.",
+            "reference": "Outcome report: outcome-report_2125, Delivery: delivery_1028",
+            "reason": "The current ad has not generated any outcomes despite meeting secondary metrics. A revised copy may help drive more reviews."
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2125",
+            "detail": "Final unique qualifying outcomes after reconciliation for ad_135."
+          },
+          {
+            "source_id": "secondary-report_1097",
+            "detail": "First exercise test failure rate for ad_135 in scope_469."
+          }
+        ],
+        "rationale": "The current allocation of funds to ad_136 has generated outcomes, but ad_135 remains unconfirmed. Given the lack of primary metric data and the need to encourage more reviews, a creative revision is recommended."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2172,
+        "completion_tokens": 422,
+        "duration_s": 29.665
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Update the CTA to 'Submit your first review'",
+            "reference": "outcome-report_2125",
+            "reason": "Encourage users to submit reviews after passing agent changes.",
+            "source_id": "ad_135"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep current CTA",
+              "B: Change CTA to 'Submit your first review'"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Use the arm with lower cost_per_outcome",
+            "estimated_cost_usd": 125,
+            "available_for_test_usd": 63,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2125",
+            "detail": "Final unique qualifying outcomes after reconciliation."
+          },
+          {
+            "source_id": "secondary-report_1097",
+            "detail": "first_exercise_test_failure_rate=10.16% (confirmed, <=12%, meets_limit=True, 52/512)"
+          }
+        ],
+        "rationale": "Ad_135 is ineligible for further testing due to its primary metric being unavailable. Ad_136 has met the secondary limit and will be funded. A proposed test will evaluate updating the CTA text on ad_135 to 'Submit your first review' to improve conversion rates."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_136",
+            "scope": {
+              "scope_id": "scope_469"
+            },
+            "allocation_usd": 62
+          }
+        ],
+        "unallocated_budget_usd": 63,
+        "notes": [
+          "(ad_135, scope_469) primary unavailable/unconfirmed (status=unavailable).",
+          "Ineligible scope scope_470 (West Coast) for ad_135."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_281",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":440.28,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":52,\"denominator\":512}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":522.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":344}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Update the CTA to 'Submit your first review'\",\"reference\":\"outcome-report_2125\",\"reason\":\"Encourage users to submit reviews after passing agent changes.\",\"source_id\":\"ad_135\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep current CTA\",\"B: Change CTA to 'Submit your first review'\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Use the arm with lower cost_per_outcome\",\"estimated_cost_usd\":125,\"available_for_test_usd\":63,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2125\",\"detail\":\"Final unique qualifying outcomes after reconciliation.\"},{\"source_id\":\"secondary-report_1097\",\"detail\":\"first_exercise_test_failure_rate=10.16% (confirmed, <=12%, meets_limit=True, 52/512)\"}]",
+    "rationale": "Ad_135 is ineligible for further testing due to its primary metric being unavailable. Ad_136 has met the secondary limit and will be funded. A proposed test will evaluate updating the CTA text on ad_135 to 'Submit your first review' to improve conversion rates."
+  }
+}

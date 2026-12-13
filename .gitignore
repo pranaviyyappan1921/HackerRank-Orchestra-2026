@@ -1,0 +1,19 @@
+# Virtual environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local environment / secrets
+.env
+.env.*
+
+# Generated submission archives, output CSV, and transcripts (per AGENTS.md & SUBMISSION.md)
+log.txt
+output.csv
+code.zip
+chat_transcript.zip
+agent-trace.zip
+agent-trace/
+submission-stage/
+code/cache/vlm_usage.json

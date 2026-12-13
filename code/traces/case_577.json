@@ -1,0 +1,129 @@
+{
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1657,
+        "completion_tokens": 227,
+        "duration_s": 17.949
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2681",
+            "detail": "Confirmed net value of $3,176.64 for ad_51 with a late gift delivery rate of 6.0% (≤8%)"
+          },
+          {
+            "source_id": "secondary-report_1345",
+            "detail": "Late gift delivery rate met the limit of 8%"
+          }
+        ],
+        "rationale": "Ad_51 was allocated $125 based on its confirmed net value of $3,176.64 and a late gift delivery rate of 6.0%, which meets the 8% cap. Ad_50 did not meet the secondary limit for late gift deliveries."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2119,
+        "completion_tokens": 314,
+        "duration_s": 24.901
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_51",
+            "element": "video_duration",
+            "proposed_change": "Increase video duration to improve engagement and CTA visibility.",
+            "reference": "video-segment_2681",
+            "reason": "The peak CTA segment in the ad_51 video has higher cta_clicks_per_100_starts compared to its opening segment, indicating that extending the video could further enhance performance.",
+            "source_id": "ad_51"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2681",
+            "detail": "Outcome report for ad_51, showing net value and late gift delivery rate."
+          },
+          {
+            "source_id": "secondary-report_1345",
+            "detail": "Secondary report for ad_51, confirming the late gift delivery rate is within the limit."
+          }
+        ],
+        "rationale": "Ad_51 was selected as it meets the secondary limit of the late gift delivery rate and has a higher net value per dollar spent. The video analysis suggests increasing the video duration could further improve performance, hence the recommendation for creative edits."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_51",
+            "scope": {
+              "scope_id": "scope_630"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_50, scope_630) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_631 (Midwest) for ad_50."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_577",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"net_value\",\"value\":4736.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":81,\"denominator\":900}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"net_value\",\"value\":3176.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":72,\"denominator\":1200}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_51\",\"element\":\"video_duration\",\"proposed_change\":\"Increase video duration to improve engagement and CTA visibility.\",\"reference\":\"video-segment_2681\",\"reason\":\"The peak CTA segment in the ad_51 video has higher cta_clicks_per_100_starts compared to its opening segment, indicating that extending the video could further enhance performance.\",\"source_id\":\"ad_51\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2681\",\"detail\":\"Outcome report for ad_51, showing net value and late gift delivery rate.\"},{\"source_id\":\"secondary-report_1345\",\"detail\":\"Secondary report for ad_51, confirming the late gift delivery rate is within the limit.\"}]",
+    "rationale": "Ad_51 was selected as it meets the secondary limit of the late gift delivery rate and has a higher net value per dollar spent. The video analysis suggests increasing the video duration could further improve performance, hence the recommendation for creative edits."
+  }
+}

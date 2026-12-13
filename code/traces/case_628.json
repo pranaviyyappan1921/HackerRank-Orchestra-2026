@@ -1,0 +1,165 @@
+{
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1893,
+        "completion_tokens": 282,
+        "duration_s": 77.038
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_81",
+              "ad_82"
+            ],
+            "varied": "ZIP availability check position",
+            "held_fixed": "audience, placement, offer, copy",
+            "estimated_cost_usd": 10,
+            "available_for_test_usd": 10,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "case_628",
+            "detail": "The client's request and evidence provided."
+          },
+          {
+            "source_id": "campaign_18",
+            "detail": "Campaign details including success criteria and budget constraints."
+          }
+        ],
+        "rationale": "The verified allocation uses ad_81 in Atlanta with $60 and ad_82 in Chicago with $90, leaving $10 unallocated. The proposed creative comparison between the ZIP availability check appearing before or after the basket example is feasible within the budget and timeline."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2642,
+        "completion_tokens": 437,
+        "duration_s": 103.18
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "ZIP availability check position",
+            "proposed_change": "Move the ZIP availability check to before the basket example in both ads.",
+            "reference": "ad_81, ad_82",
+            "reason": "To address the question of whether the ZIP availability check should appear before the basket example and potentially improve user experience and conversion rates.",
+            "source_id": "case_628"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ZIP availability check before basket example",
+              "B: ZIP availability check after basket example"
+            ],
+            "varied": [
+              "ZIP availability check position"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Lift in cost_per_outcome between arms A and B. If lift is significant, implement the winning arm across all placements."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_81",
+            "detail": "Ad copy: 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.'"
+          },
+          {
+            "source_id": "ad_82",
+            "detail": "Ad copy: 'Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.'"
+          }
+        ],
+        "rationale": "The current allocation is split between Atlanta and Chicago, with ad_81 in Atlanta receiving $60 and ad_82 in Chicago receiving $90. Ad_84 was excluded due to its secondary limit not being met. The proposed creative comparison aims to test the position of the ZIP availability check to potentially improve user experience and conversion rates."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_81",
+            "scope": {
+              "scope_id": "scope_1449"
+            },
+            "allocation_usd": 60
+          },
+          {
+            "ad_variant_id": "ad_82",
+            "scope": {
+              "scope_id": "scope_1450"
+            },
+            "allocation_usd": 90
+          }
+        ],
+        "unallocated_budget_usd": 10,
+        "notes": [
+          "(ad_84, scope_1449) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_628",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":525}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"spend_usd\":898.9,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":608}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":310,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":14.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":80,\"denominator\":535}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ZIP availability check position\",\"proposed_change\":\"Move the ZIP availability check to before the basket example in both ads.\",\"reference\":\"ad_81, ad_82\",\"reason\":\"To address the question of whether the ZIP availability check should appear before the basket example and potentially improve user experience and conversion rates.\",\"source_id\":\"case_628\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ZIP availability check before basket example\",\"B: ZIP availability check after basket example\"],\"varied\":[\"ZIP availability check position\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Lift in cost_per_outcome between arms A and B. If lift is significant, implement the winning arm across all placements.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_81\",\"detail\":\"Ad copy: 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.'\"},{\"source_id\":\"ad_82\",\"detail\":\"Ad copy: 'Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.'\"}]",
+    "rationale": "The current allocation is split between Atlanta and Chicago, with ad_81 in Atlanta receiving $60 and ad_82 in Chicago receiving $90. Ad_84 was excluded due to its secondary limit not being met. The proposed creative comparison aims to test the position of the ZIP availability check to potentially improve user experience and conversion rates."
+  }
+}

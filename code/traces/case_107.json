@@ -1,0 +1,144 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1721,
+        "completion_tokens": 207,
+        "duration_s": 15.241
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1204",
+            "detail": "Outcome report for ad_156"
+          },
+          {
+            "source_id": "secondary-report_665",
+            "detail": "Secondary report for ad_156"
+          }
+        ],
+        "rationale": "Ad 'ad_156' from scope 'scope_160' in California delivered 168 outcomes at a cost per outcome of $3.47, with an eligible Fold8 return rate of 8.55%, meeting the limit of <=10%. This ad is funded within the budget and meets all criteria."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3574,
+        "completion_tokens": 396,
+        "duration_s": 31.649
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_107",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+            ],
+            "finding": "Arm 02 (ad_156) had a lower cost per outcome but a higher secondary rate of eligible fold8 return. Arm 01 (ad_41) had a higher cost per outcome but met the secondary limit."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_107",
+            "detail": "Completed A/B test analysis for ad copy variations."
+          },
+          {
+            "source_id": "outcome-report_1202",
+            "detail": "Outcome report for arm 01 (ad_41)."
+          },
+          {
+            "source_id": "secondary-report_664",
+            "detail": "Secondary report for arm 01 (ad_41)."
+          },
+          {
+            "source_id": "outcome-report_1204",
+            "detail": "Outcome report for arm 02 (ad_156) - delivery 574."
+          }
+        ],
+        "rationale": "Ad 156, part of the second treatment in the A/B test, achieved a lower cost per outcome and a higher secondary rate. While ad 41 met the secondary limit, its higher cost per outcome makes it less efficient for this budget allocation."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_156",
+            "scope": {
+              "scope_id": "scope_160"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_161 (Texas) for ad_42."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_107",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":552}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":936}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 02 (ad_156) had a lower cost per outcome but a higher secondary rate of eligible fold8 return. Arm 01 (ad_41) had a higher cost per outcome but met the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_107\",\"detail\":\"Completed A/B test analysis for ad copy variations.\"},{\"source_id\":\"outcome-report_1202\",\"detail\":\"Outcome report for arm 01 (ad_41).\"},{\"source_id\":\"secondary-report_664\",\"detail\":\"Secondary report for arm 01 (ad_41).\"},{\"source_id\":\"outcome-report_1204\",\"detail\":\"Outcome report for arm 02 (ad_156) - delivery 574.\"}]",
+    "rationale": "Ad 156, part of the second treatment in the A/B test, achieved a lower cost per outcome and a higher secondary rate. While ad 41 met the secondary limit, its higher cost per outcome makes it less efficient for this budget allocation."
+  }
+}

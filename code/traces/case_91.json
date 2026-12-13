@@ -1,0 +1,191 @@
+{
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1861,
+        "completion_tokens": 369,
+        "duration_s": 28.436
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_58",
+              "ad_61"
+            ],
+            "varied": "workspace prompt text",
+            "held_fixed": "audience, placement, offer, copy",
+            "decision_rule": "switch to the arm with lower cost per outcome if both meet the $24 media spend requirement and have at least 30 outcomes each.",
+            "estimated_cost_usd": 51,
+            "available_for_test_usd": 27,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_13",
+            "detail": "Campaign details and success criteria"
+          },
+          {
+            "source_id": "outcome-report_1577",
+            "detail": "Outcome report for ad_58, scope_313"
+          },
+          {
+            "source_id": "outcome-report_1579",
+            "detail": "Outcome report for ad_61, scope_314"
+          },
+          {
+            "source_id": "outcome-report_1581",
+            "detail": "Outcome report for ad_61, scope_313"
+          }
+        ],
+        "rationale": "The verified allocation has funded ads from the US Eastern and Pacific regions. An A/B test comparing text-only workspace prompts is proposed to determine which performs better in terms of cost per outcome while meeting the $24 media spend requirement per arm."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2049,
+        "completion_tokens": 478,
+        "duration_s": 36.792
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Add 'Publish to both channels'",
+            "reference": "ad_58, ad_61",
+            "reason": "Improve clarity and encourage dual-channel publication.",
+            "source_id": "creative_recommendation_91"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_58, B: ad_61"
+            ],
+            "varied": [
+              "cta text"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "creative design"
+            ],
+            "decision_rule": "Switch to the arm with a lower cost per outcome while maintaining two-channel publication success rate.",
+            "estimated_cost_usd": 27,
+            "available_for_test_usd": 147,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_58",
+            "detail": "Text-only ad with 'Schedule a test post' CTA."
+          },
+          {
+            "source_id": "ad_61",
+            "detail": "Text-only ad with enhanced CTA for dual-channel publication."
+          },
+          {
+            "source_id": "outcome-report_1577",
+            "detail": "Confirmed outcomes and cost per outcome for ad_58."
+          },
+          {
+            "source_id": "outcome-report_1579",
+            "detail": "Confirmed outcomes and cost per outcome for ad_61."
+          },
+          {
+            "source_id": "ad-limit_49",
+            "detail": "Signed placement clearance for the current rollout."
+          }
+        ],
+        "rationale": "We fund ads from US Eastern (ad_58) and US Pacific (ad_61), as they meet their secondary limits. The proposed A/B test will compare the effectiveness of adding 'Publish to both channels' in the CTA, ensuring it does not exceed the budget or deadline."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_58",
+            "scope": {
+              "scope_id": "scope_313"
+            },
+            "allocation_usd": 83
+          },
+          {
+            "ad_variant_id": "ad_61",
+            "scope": {
+              "scope_id": "scope_314"
+            },
+            "allocation_usd": 64
+          }
+        ],
+        "unallocated_budget_usd": 27,
+        "notes": [
+          "(ad_61, scope_313) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_91",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"allocation_usd\":83},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"allocation_usd\":64}]",
+    "unallocated_budget_usd": "27",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":53}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"spend_usd\":109,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":50}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":9,\"denominator\":61}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Add 'Publish to both channels'\",\"reference\":\"ad_58, ad_61\",\"reason\":\"Improve clarity and encourage dual-channel publication.\",\"source_id\":\"case_91\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_58, B: ad_61\"],\"varied\":[\"cta text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"creative design\"],\"decision_rule\":\"Switch to the arm with a lower cost per outcome while maintaining two-channel publication success rate.\",\"estimated_cost_usd\":27,\"available_for_test_usd\":27,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_58\",\"detail\":\"Text-only ad with 'Schedule a test post' CTA.\"},{\"source_id\":\"ad_61\",\"detail\":\"Text-only ad with enhanced CTA for dual-channel publication.\"},{\"source_id\":\"outcome-report_1577\",\"detail\":\"Confirmed outcomes and cost per outcome for ad_58.\"},{\"source_id\":\"outcome-report_1579\",\"detail\":\"Confirmed outcomes and cost per outcome for ad_61.\"},{\"source_id\":\"ad-limit_49\",\"detail\":\"Signed placement clearance for the current rollout.\"}]",
+    "rationale": "We fund ads from US Eastern (ad_58) and US Pacific (ad_61), as they meet their secondary limits. The proposed A/B test will compare the effectiveness of adding 'Publish to both channels' in the CTA, ensuring it does not exceed the budget or deadline."
+  }
+}

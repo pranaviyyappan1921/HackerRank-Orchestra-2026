@@ -1,0 +1,88 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1694,
+        "completion_tokens": 244,
+        "duration_s": 21.229
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3517",
+            "detail": "Confirmed outcomes and cost per outcome for ad_118 in scope_886"
+          },
+          {
+            "source_id": "secondary-report_1742",
+            "detail": "Eligible soundgear clips return rate for ad_118 in scope_886"
+          }
+        ],
+        "rationale": "The allocation is based on the verified outcomes and cost per outcome. Ad_118 in scope_886 delivered 209 outcomes with a cost per outcome of $4.69, meeting the secondary metric of an eligible soundgear clips return rate of 6.0%, which is within the limit of 10%. This ad offers the most efficient qualified delivery for retained Soundgear Clips orders."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_118",
+            "scope": {
+              "scope_id": "scope_886"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_885 (California) for ad_117.",
+          "Ineligible scope scope_885 (California) for ad_118.",
+          "Ineligible scope scope_887 (Florida) for ad_117.",
+          "Ineligible scope scope_887 (Florida) for ad_118."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_372",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":407}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":550}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3517\",\"detail\":\"Confirmed outcomes and cost per outcome for ad_118 in scope_886\"},{\"source_id\":\"secondary-report_1742\",\"detail\":\"Eligible soundgear clips return rate for ad_118 in scope_886\"}]",
+    "rationale": "The allocation is based on the verified outcomes and cost per outcome. Ad_118 in scope_886 delivered 209 outcomes with a cost per outcome of $4.69, meeting the secondary metric of an eligible soundgear clips return rate of 6.0%, which is within the limit of 10%. This ad offers the most efficient qualified delivery for retained Soundgear Clips orders."
+  }
+}

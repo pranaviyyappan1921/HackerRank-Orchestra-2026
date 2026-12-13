@@ -1,0 +1,156 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1869,
+        "completion_tokens": 202,
+        "duration_s": 17.073
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3248",
+            "detail": "Confirmed cost per outcome for ad_86 in Hyderabad"
+          },
+          {
+            "source_id": "secondary-report_1614",
+            "detail": "First order delivery failure rate within limit for ad_86 in Hyderabad"
+          }
+        ],
+        "rationale": "Funding ad_86 in Hyderabad with $60 as it has the lowest cost per outcome ($4.08) and meets all secondary metrics, including a first-order delivery failure rate of 7.14% (within the limit of <=10%)."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2250,
+        "completion_tokens": 460,
+        "duration_s": 37.271
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_86",
+            "element": "copy",
+            "proposed_change": "Update the ad copy to emphasize home delivery options and first-order offers more clearly.",
+            "reference": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+            "reason": "The current copy is less effective in conveying the key benefits of home delivery and first-order offers, which are important for driving conversions.",
+            "source_id": "ad_86"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_85",
+              "B: ad_86"
+            ],
+            "varied": [
+              "copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "media_path"
+            ],
+            "decision_rule": "Select the ad with lower cost per outcome while ensuring first_order_delivery_failure_rate <= 10%."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_86",
+            "detail": "First app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+          },
+          {
+            "source_id": "secondary-report_1614",
+            "detail": "first_order_delivery_failure_rate=7.14% (confirmed, <=10%, meets_limit=True)"
+          },
+          {
+            "source_id": "outcome-report_3250",
+            "detail": "cost_per_outcome=5.71 (confirmed)"
+          }
+        ],
+        "rationale": "Ad 'ad_86' from scope 'scope_800' in Hyderabad is funded with $60 as it meets the secondary limit and has a lower cost per outcome compared to 'ad_85'. A proposed test will compare these two creatives, focusing on copy changes while keeping other elements consistent."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_86",
+            "scope": {
+              "scope_id": "scope_800"
+            },
+            "allocation_usd": 60
+          },
+          {
+            "ad_variant_id": "ad_86",
+            "scope": {
+              "scope_id": "scope_801"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 25,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_256",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_800\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_800\"},\"spend_usd\":1027.56,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":120,\"denominator\":1680}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_800\"},\"spend_usd\":1027.56,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":156,\"denominator\":2040}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":1091.88,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":972}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_86\",\"element\":\"copy\",\"proposed_change\":\"Update the ad copy to emphasize home delivery options and first-order offers more clearly.\",\"reference\":\"media/flipkart/pet-accessory-first-order-4829636330599991.jpg\",\"reason\":\"The current copy is less effective in conveying the key benefits of home delivery and first-order offers, which are important for driving conversions.\",\"source_id\":\"ad_86\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_85\",\"B: ad_86\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"media_path\"],\"decision_rule\":\"Select the ad with lower cost per outcome while ensuring first_order_delivery_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_86\",\"detail\":\"First app order counts after an attributed ad click if the order is paid, delivered, and eligible.\"},{\"source_id\":\"secondary-report_1614\",\"detail\":\"first_order_delivery_failure_rate=7.14% (confirmed, <=10%, meets_limit=True)\"},{\"source_id\":\"outcome-report_3250\",\"detail\":\"cost_per_outcome=5.71 (confirmed)\"}]",
+    "rationale": "Ad 'ad_86' from scope 'scope_800' in Hyderabad is funded with $60 as it meets the secondary limit and has a lower cost per outcome compared to 'ad_85'. A proposed test will compare these two creatives, focusing on copy changes while keeping other elements consistent."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1594,
+        "completion_tokens": 166,
+        "duration_s": 15.684
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1390",
+            "detail": "Confirmed cost per outcome of $4.4 for ad_178 in US Eastern region."
+          }
+        ],
+        "rationale": "The verified allocation funds ad_178 with a confirmed cost per outcome of $4.4, which is the lowest observed cost among the candidates and aligns with the objective to minimize cost per completed test checkout."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3067,
+        "completion_tokens": 461,
+        "duration_s": 42.579
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Change the CTA from 'Learn More' to 'Sign Up'",
+            "reference": "ab-test_80 arm_02",
+            "reason": "The A/B test showed that changing the CTA to 'Sign Up' improved cost per outcome while maintaining a low misrouting rate.",
+            "source_id": "ab-test_80"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_80",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "cta text"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend"
+            ],
+            "finding": "The ad with the CTA 'Sign Up' (arm 02) had a lower cost per outcome ($4.4 vs $8.81) while maintaining a low misrouting rate (0.95% vs 0.99%). This supports changing the CTA to 'Sign Up'."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_80",
+            "detail": "The A/B test comparing different CTAs on the same ad showed that 'Sign Up' outperformed 'Learn More' in terms of cost per outcome and misrouting rate."
+          }
+        ],
+        "rationale": "We funded the ad with the CTA 'Sign Up' (ad_178) as it had a lower cost per outcome ($4.4 vs $8.81) while maintaining a low misrouting rate (0.95% vs 0.99%). The A/B test results support this change, and we will repeat the improved creative in future placements."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_178",
+            "scope": {
+              "scope_id": "scope_221"
+            },
+            "allocation_usd": 140
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_222 (US Pacific) for ad_108."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_80",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_221\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_221\"},\"spend_usd\":369.9,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.99,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":3,\"denominator\":303}},{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_221\"},\"spend_usd\":369.9,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":3,\"denominator\":315}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Change the CTA from 'Learn More' to 'Sign Up'\",\"reference\":\"ab-test_80 arm_02\",\"reason\":\"The A/B test showed that changing the CTA to 'Sign Up' improved cost per outcome while maintaining a low misrouting rate.\",\"source_id\":\"ab-test_80\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_80\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"cta text\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend\"],\"finding\":\"The ad with the CTA 'Sign Up' (arm 02) had a lower cost per outcome ($4.4 vs $8.81) while maintaining a low misrouting rate (0.95% vs 0.99%). This supports changing the CTA to 'Sign Up'.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_80\",\"detail\":\"The A/B test comparing different CTAs on the same ad showed that 'Sign Up' outperformed 'Learn More' in terms of cost per outcome and misrouting rate.\"}]",
+    "rationale": "We funded the ad with the CTA 'Sign Up' (ad_178) as it had a lower cost per outcome ($4.4 vs $8.81) while maintaining a low misrouting rate (0.95% vs 0.99%). The A/B test results support this change, and we will repeat the improved creative in future placements."
+  }
+}

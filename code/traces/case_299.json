@@ -1,0 +1,148 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1618,
+        "completion_tokens": 215,
+        "duration_s": 17.107
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2155",
+            "detail": "Confirmed cost per outcome for ad_135 in Northeast region"
+          },
+          {
+            "source_id": "secondary-report_1111",
+            "detail": "First exercise test failure rate for ad_135 in Northeast region meets the limit of 12%"
+          }
+        ],
+        "rationale": "Ad_135 from scope_478 (Northeast) has a confirmed cost per outcome of $4.47 and a first exercise test failure rate of 12%, meeting all criteria. Ad_136 does not meet the cost per outcome target as effectively."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2072,
+        "completion_tokens": 391,
+        "duration_s": 30.539
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "CTA",
+            "proposed_change": "Update the CTA to 'Submit your first review'",
+            "reference": "outcome-report_2157",
+            "reason": "Encourages users to submit reviews after passing the exercise tests.",
+            "source_id": "ad_136"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep current CTA",
+              "B: Update to 'Submit your first review'"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Choose the arm with lower cost per outcome",
+            "estimated_cost_usd": 125,
+            "available_for_test_usd": 125,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2157",
+            "detail": "Outcomes and cost per outcome for ad_136"
+          },
+          {
+            "source_id": "secondary-report_1112",
+            "detail": "First exercise test failure rate for ad_136"
+          }
+        ],
+        "rationale": "Ad_135 is ineligible due to the West Coast scope. Ad_136 meets both primary and secondary limits, with a slightly higher cost per outcome but lower first exercise test failure rate. A proposed CTA change is suggested to further optimize for outcomes."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_135",
+            "scope": {
+              "scope_id": "scope_478"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_479 (West Coast) for ad_135."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_299",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":12.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":54,\"denominator\":450}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":49,\"denominator\":490}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Update the CTA to 'Submit your first review'\",\"reference\":\"outcome-report_2157\",\"reason\":\"Encourages users to submit reviews after passing the exercise tests.\",\"source_id\":\"ad_136\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep current CTA\",\"B: Update to 'Submit your first review'\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Choose the arm with lower cost per outcome\",\"estimated_cost_usd\":125,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2157\",\"detail\":\"Outcomes and cost per outcome for ad_136\"},{\"source_id\":\"secondary-report_1112\",\"detail\":\"First exercise test failure rate for ad_136\"}]",
+    "rationale": "Ad_135 is ineligible due to the West Coast scope. Ad_136 meets both primary and secondary limits, with a slightly higher cost per outcome but lower first exercise test failure rate. A proposed CTA change is suggested to further optimize for outcomes."
+  }
+}

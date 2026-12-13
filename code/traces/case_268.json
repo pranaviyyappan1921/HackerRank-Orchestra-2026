@@ -1,0 +1,170 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1950,
+        "completion_tokens": 419,
+        "duration_s": 30.331
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Add a call to action for users to credit the first verified completed workflow.",
+            "reference": "Outcome report: outcome-report_5238, Delivery: delivery_2122",
+            "reason": "Encourages immediate action and accountability among developers.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_203",
+              "ad_204"
+            ],
+            "varied": "CTA copy",
+            "held_fixed": "audience, placement, offer, destination",
+            "decision_rule": "Higher cost per outcome with a lower workflow verification failure rate wins.",
+            "estimated_cost_usd": 65,
+            "available_for_test_usd": 65,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5238",
+            "detail": "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qual"
+          },
+          {
+            "source_id": "secondary-report_2170",
+            "detail": "Secondary report showing workflow verification failure rate"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes from the randomized placement pilot, with ad_203 outperforming ad_202 in cost per outcome while meeting the secondary metric of a low workflow verification failure rate. A follow-up test will focus on varying the CTA copy to further optimize performance."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4059,
+        "completion_tokens": 421,
+        "duration_s": 34.592
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_203",
+            "element": "timestamp range of CTA",
+            "proposed_change": "Focus on the peak CTA segment for better performance",
+            "reference": "video-segment_569",
+            "reason": "The peak CTA segment has a higher click-through rate (86%) compared to the opening segment.",
+            "source_id": "video-segment_569"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test-202-vs-203",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "presentation of the ad"
+            ],
+            "held_fixed": [
+              "eligible randomized audience, placement, delivery dates and qualifying cohort, offer and destination"
+            ],
+            "finding": "Ad variant 203 performed better with a lower cost per outcome (CPO) and higher click-through rate in the peak CTA segment."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_569",
+            "detail": "Peak CTA segment from ad variant 203 with a high click-through rate of 86%"
+          },
+          {
+            "source_id": "ab-test-202-vs-203",
+            "detail": "Completed A/B test comparing ad variants 202 and 203"
+          }
+        ],
+        "rationale": "Ad variant 203 was funded based on its lower cost per outcome (CPO) and higher click-through rate in the peak CTA segment. The secondary limit for both ads was met, ensuring a successful allocation."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_203",
+            "scope": {
+              "scope_id": "scope_1196"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1197 (West Coast) for ad_141."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_268",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"timestamp range of CTA\",\"proposed_change\":\"Focus on the peak CTA segment for better performance\",\"reference\":\"video-segment_569\",\"reason\":\"The peak CTA segment has a higher click-through rate (86%) compared to the opening segment.\",\"source_id\":\"video-segment_569\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_569\",\"detail\":\"Peak CTA segment from ad variant 203 with a high click-through rate of 86%\"}]",
+    "rationale": "Ad variant 203 was funded based on its lower cost per outcome (CPO) and higher click-through rate in the peak CTA segment. The secondary limit for both ads was met, ensuring a successful allocation."
+  }
+}

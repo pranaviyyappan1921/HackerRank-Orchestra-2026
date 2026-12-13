@@ -1,0 +1,149 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1722,
+        "completion_tokens": 206,
+        "duration_s": 18.285
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1472",
+            "detail": "Confirmed cost_per_outcome for ad_187 in Northeast region"
+          },
+          {
+            "source_id": "secondary-report_806",
+            "detail": "Confirmed workflow_verification_failure_rate for ad_187 in Northeast region"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes from delivery_708 and delivery_709, where ad_187 achieved a cost_per_outcome of $3.55 with a verified completion rate of 9.8%, meeting the criteria for the Northeast region."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3657,
+        "completion_tokens": 549,
+        "duration_s": 49.595
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "opening line",
+            "proposed_change": "Add 'Verify the assigned workflow result before finishing the exercise.' to the opening line.",
+            "reference": "ab-test_355 arm_02 ad_copy",
+            "reason": "This change improved secondary metric (workflow_verification_failure_rate) without significantly impacting primary cost_per_outcome. It provides a clear instruction that may help users ensure they complete the workflow correctly, potentially reducing errors and improving outcomes.",
+            "source_id": "ab-test_355"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_355",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening line"
+            ],
+            "held_fixed": [
+              "offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+            ],
+            "finding": "The ad with the added 'Verify the assigned workflow result before finishing the exercise.' in the opening line (arm_02) had a lower secondary rate of 10.48% compared to arm_01's 10.87%, meeting the objective of reducing workflow_verification_failure_rate."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_355",
+            "detail": "Visual analysis and outcome metrics from the completed A/B test comparing opening lines with and without additional instructions."
+          },
+          {
+            "source_id": "outcome-report_1470",
+            "detail": "Outcome report for arm_01 (ad_139) showing cost_per_outcome and secondary rate."
+          },
+          {
+            "source_id": "secondary-report_806",
+            "detail": "Secondary metric report for arm_02 (ad_187) showing workflow_verification_failure_rate improvement."
+          }
+        ],
+        "rationale": "The ad with the added 'Verify the assigned workflow result before finishing the exercise.' in the opening line had a lower secondary rate of 10.48% compared to the original version, meeting the objective of reducing workflow_verification_failure_rate without significantly impacting cost_per_outcome. Therefore, this change is recommended for future ads."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_187",
+            "scope": {
+              "scope_id": "scope_248"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_249 (West Coast) for ad_140."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_355",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":276}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":525}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"opening line\",\"proposed_change\":\"Add 'Verify the assigned workflow result before finishing the exercise.' to the opening line.\",\"reference\":\"ab-test_355 arm_02 ad_copy\",\"reason\":\"This change improved secondary metric (workflow_verification_failure_rate) without significantly impacting primary cost_per_outcome. It provides a clear instruction that may help users ensure they complete the workflow correctly, potentially reducing errors and improving outcomes.\",\"source_id\":\"ab-test_355\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_355\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"The ad with the added 'Verify the assigned workflow result before finishing the exercise.' in the opening line (arm_02) had a lower secondary rate of 10.48% compared to arm_01's 10.87%, meeting the objective of reducing workflow_verification_failure_rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_355\",\"detail\":\"Visual analysis and outcome metrics from the completed A/B test comparing opening lines with and without additional instructions.\"},{\"source_id\":\"outcome-report_1470\",\"detail\":\"Outcome report for arm_01 (ad_139) showing cost_per_outcome and secondary rate.\"},{\"source_id\":\"secondary-report_806\",\"detail\":\"Secondary metric report for arm_02 (ad_187) showing workflow_verification_failure_rate improvement.\"}]",
+    "rationale": "The ad with the added 'Verify the assigned workflow result before finishing the exercise.' in the opening line had a lower secondary rate of 10.48% compared to the original version, meeting the objective of reducing workflow_verification_failure_rate without significantly impacting cost_per_outcome. Therefore, this change is recommended for future ads."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1856,
+        "completion_tokens": 205,
+        "duration_s": 15.254
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3600",
+            "detail": "Confirmed cost per outcome for ad_67 in Greater London"
+          },
+          {
+            "source_id": "outcome-report_3604",
+            "detail": "Confirmed cost per outcome for ad_68 in West Midlands"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and costs from the provided evidence. Ad_67 in Greater London has a lower cost per outcome (confirmed at $4.8) compared to ad_68 ($11.67), making it the more efficient choice within the budget constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2285,
+        "completion_tokens": 360,
+        "duration_s": 25.838
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_67",
+            "element": "video_duration_ms",
+            "proposed_change": null,
+            "reference": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+            "reason": "The ad with the shorter video duration (ad_67) had a lower cost per outcome and met the stock-related cancellation rate limit.",
+            "source_id": "ad_67"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3600",
+            "detail": "Confirmed cost_per_outcome=4.8 for ad_67 in Greater London, meeting the stock-related cancellation rate limit of <=8%."
+          },
+          {
+            "source_id": "secondary-report_1782",
+            "detail": "Confirmed stock_related_cancellation_rate=4.65% for ad_67 in Greater London, meeting the limit and allowing funding."
+          }
+        ],
+        "rationale": "Ad 'ad_67' was selected as it had a lower cost per outcome (4.8) compared to 'ad_68', while both met the stock-related cancellation rate limit of <=8%. The allocation in Greater London for 'ad_67' is funded, and no additional testing or creative changes are proposed at this time."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_913"
+            },
+            "allocation_usd": 72
+          },
+          {
+            "ad_variant_id": "ad_68",
+            "scope": {
+              "scope_id": "scope_914"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 38,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_430",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "38",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":602}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":550}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"spend_usd\":1143.38,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":39,\"denominator\":663}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"video_duration_ms\",\"proposed_change\":null,\"reference\":\"media/red-bull/festive-plans-1-1141689365129194.mp4\",\"reason\":\"The ad with the shorter video duration (ad_67) had a lower cost per outcome and met the stock-related cancellation rate limit.\",\"source_id\":\"ad_67\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3600\",\"detail\":\"Confirmed cost_per_outcome=4.8 for ad_67 in Greater London, meeting the stock-related cancellation rate limit of <=8%.\"},{\"source_id\":\"secondary-report_1782\",\"detail\":\"Confirmed stock_related_cancellation_rate=4.65% for ad_67 in Greater London, meeting the limit and allowing funding.\"}]",
+    "rationale": "Ad 'ad_67' was selected as it had a lower cost per outcome (4.8) compared to 'ad_68', while both met the stock-related cancellation rate limit of <=8%. The allocation in Greater London for 'ad_67' is funded, and no additional testing or creative changes are proposed at this time."
+  }
+}

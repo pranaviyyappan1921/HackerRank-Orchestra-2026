@@ -1,0 +1,166 @@
+{
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1881,
+        "completion_tokens": 212,
+        "duration_s": 16.262
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1298",
+            "detail": "Confirmed outcomes and cost per outcome for ad_71 in Nashik."
+          },
+          {
+            "source_id": "secondary-report_714",
+            "detail": "Invalid campaign code rate for ad_71 in Nashik meets the limit."
+          }
+        ],
+        "rationale": "Funding ad_71 from scope_191 (Nashik) with a spend of $150, as it has the lower cost per outcome ($7.34) and valid invalid campaign code rate (9.17%). The Nashik region is eligible for this booking."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3604,
+        "completion_tokens": 560,
+        "duration_s": 45.887
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_52",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "caption"
+            ],
+            "held_fixed": [
+              "offer and CTA, same media and original body copy, same market, channel and delivery dates."
+            ],
+            "finding": {
+              "arm_01": {
+                "ad_id": "ad_71",
+                "spend_usd": 352.23,
+                "outcomes": 48,
+                "cost_per_outcome": 7.34,
+                "invalid_campaign_code_rate_pct": 9.17,
+                "secondary_counts": "30/327"
+              },
+              "arm_02": {
+                "ad_id": "ad_167",
+                "spend_usd": 211.32,
+                "outcomes": 24,
+                "cost_per_outcome": 8.8,
+                "invalid_campaign_code_rate_pct": 8.33,
+                "secondary_counts": "15/180"
+              }
+            }
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_52",
+            "detail": "Completed A/B test comparing two versions of the Nashik campaign ad."
+          },
+          {
+            "source_id": "outcome-report_1298",
+            "detail": "Outcome report for arm_01 (ad_71)."
+          },
+          {
+            "source_id": "secondary-report_714",
+            "detail": "Secondary report for arm_01 (ad_71) showing invalid campaign code rate."
+          },
+          {
+            "source_id": "outcome-report_1300",
+            "detail": "Outcome report for arm_02 (ad_167)."
+          },
+          {
+            "source_id": "secondary-report_715",
+            "detail": "Secondary report for arm_02 (ad_167) showing invalid campaign code rate."
+          }
+        ],
+        "rationale": "The ad with the shorter caption (arm_02, ad_167) had a slightly lower secondary limit of 8.33% compared to 9.17% for arm_01 (ad_71). However, both ads met their respective cost per outcome targets and were within budget constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_191"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_193 (Nashik) for ad_167.",
+          "Ineligible scope scope_192 (Parbhani) for ad_72."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_52",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_191\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_191\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":327}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_191\"},\"spend_usd\":211.32,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":15,\"denominator\":180}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_52\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption\"],\"held_fixed\":[\"offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"finding\":{\"arm_01\":{\"ad_id\":\"ad_71\",\"spend_usd\":352.23,\"outcomes\":48,\"cost_per_outcome\":7.34,\"invalid_campaign_code_rate_pct\":9.17,\"secondary_counts\":\"30/327\"},\"arm_02\":{\"ad_id\":\"ad_167\",\"spend_usd\":211.32,\"outcomes\":24,\"cost_per_outcome\":8.8,\"invalid_campaign_code_rate_pct\":8.33,\"secondary_counts\":\"15/180\"}}}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_52\",\"detail\":\"Completed A/B test comparing two versions of the Nashik campaign ad.\"},{\"source_id\":\"outcome-report_1298\",\"detail\":\"Outcome report for arm_01 (ad_71).\"},{\"source_id\":\"secondary-report_714\",\"detail\":\"Secondary report for arm_01 (ad_71) showing invalid campaign code rate.\"},{\"source_id\":\"outcome-report_1300\",\"detail\":\"Outcome report for arm_02 (ad_167).\"},{\"source_id\":\"secondary-report_715\",\"detail\":\"Secondary report for arm_02 (ad_167) showing invalid campaign code rate.\"}]",
+    "rationale": "The ad with the shorter caption (arm_02, ad_167) had a slightly lower secondary limit of 8.33% compared to 9.17% for arm_01 (ad_71). However, both ads met their respective cost per outcome targets and were within budget constraints."
+  }
+}

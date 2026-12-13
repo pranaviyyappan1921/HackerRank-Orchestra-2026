@@ -1,0 +1,141 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1614,
+        "completion_tokens": 191,
+        "duration_s": 15.452
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1314",
+            "detail": "Confirmed cost per outcome for ad_169 in Greater London, Greater London scope."
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and cost per outcome metric. Ad_169 delivered 156 attended test drives at a lower cost per outcome ($4.71) compared to ad_75 ($10.2). The West Midlands scope was deemed ineligible, leaving Greater London as the only eligible region for this budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2953,
+        "completion_tokens": 511,
+        "duration_s": 40.453
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Change the CTA from 'Learn More' to 'See Details'",
+            "reference": "ab-test_184 arm_02 ad_copy: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive. Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'",
+            "reason": "The CTA change in Arm B led to a significant reduction in cost per outcome and maintained a low dealer no-show rate.",
+            "source_id": "ab-test_184"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_184",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "cta"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend"
+            ],
+            "finding": "The CTA change from 'Learn More' to 'See Details' in Arm B resulted in a lower cost per outcome (4.71 vs 10.2) while maintaining a dealer no-show rate of 17.36% (≤18%). This supports the claim that the single creative edit improved attended test drives."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1314",
+            "detail": "Outcome report for Arm B, showing cost per outcome and outcomes"
+          },
+          {
+            "source_id": "secondary-report_722",
+            "detail": "Secondary report for Arm B, showing dealer no-show rate"
+          }
+        ],
+        "rationale": "We allocated the budget to ad_169 as it demonstrated a lower cost per outcome and maintained an acceptable dealer no-show rate. The creative recommendation suggests changing the CTA from 'Learn More' to 'See Details', which was tested in Arm B of the A/B test and resulted in improved performance."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_169",
+            "scope": {
+              "scope_id": "scope_196"
+            },
+            "allocation_usd": 155
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_197 (West Midlands) for ad_76."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_184",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":80,\"denominator\":480}},{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.36,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":105,\"denominator\":605}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Change the CTA from 'Learn More' to 'See Details'\",\"reference\":\"ab-test_184 arm_02 ad_copy: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive. Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'\",\"reason\":\"The CTA change in Arm B led to a significant reduction in cost per outcome and maintained a low dealer no-show rate.\",\"source_id\":\"ab-test_184\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_184\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"cta\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, total arm spend\"],\"finding\":\"The CTA change from 'Learn More' to 'See Details' in Arm B resulted in a lower cost per outcome (4.71 vs 10.2) while maintaining a dealer no-show rate of 17.36% (≤18%). This supports the claim that the single creative edit improved attended test drives.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1314\",\"detail\":\"Outcome report for Arm B, showing cost per outcome and outcomes\"},{\"source_id\":\"secondary-report_722\",\"detail\":\"Secondary report for Arm B, showing dealer no-show rate\"}]",
+    "rationale": "We allocated the budget to ad_169 as it demonstrated a lower cost per outcome and maintained an acceptable dealer no-show rate. The creative recommendation suggests changing the CTA from 'Learn More' to 'See Details', which was tested in Arm B of the A/B test and resulted in improved performance."
+  }
+}

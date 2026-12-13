@@ -1,0 +1,149 @@
+{
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1863,
+        "completion_tokens": 198,
+        "duration_s": 14.571
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3828",
+            "detail": "Confirmed cost per outcome for ad_97 in Colorado"
+          },
+          {
+            "source_id": "ad-limit_407",
+            "detail": "Placement approval and budget limit for ad_97"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes from the performance deck, with ad_97 in Colorado delivering a lower cost per outcome (5.87) compared to ad_98 in Texas (17.46). The scope limits and unallocated budget are respected."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2226,
+        "completion_tokens": 448,
+        "duration_s": 31.123
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_97",
+            "element": "copy",
+            "proposed_change": "Update the CTA to 'Place Your First App Order Now'",
+            "reference": "outcome-report_3828, secondary-report_1891",
+            "reason": "The ad copy is more direct and aligns with the objective of driving first app orders.",
+            "source_id": "ad_97"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3826",
+            "detail": "Confirmed cost per outcome for ad_98 in Colorado."
+          },
+          {
+            "source_id": "secondary-report_1890",
+            "detail": "Confirmed seven-day uninstall rate for ad_98 in Colorado."
+          },
+          {
+            "source_id": "outcome-report_3828",
+            "detail": "Confirmed cost per outcome for ad_97 in Colorado."
+          },
+          {
+            "source_id": "secondary-report_1891",
+            "detail": "Confirmed seven-day uninstall rate for ad_97 in Colorado."
+          },
+          {
+            "source_id": "outcome-report_3830",
+            "detail": "Confirmed cost per outcome for ad_98 in Texas."
+          },
+          {
+            "source_id": "secondary-report_1892",
+            "detail": "Confirmed seven-day uninstall rate for ad_98 in Texas."
+          }
+        ],
+        "rationale": "Ad_97 in Colorado was selected as it has a lower cost per outcome and meets the secondary limit of a seven-day uninstall rate. Ad_98 in Texas, while having a higher cost per outcome, also meets its secondary limit but within a smaller scope cap. No A/B test is proposed at this time."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_97",
+            "scope": {
+              "scope_id": "scope_990"
+            },
+            "allocation_usd": 65
+          },
+          {
+            "ad_variant_id": "ad_98",
+            "scope": {
+              "scope_id": "scope_991"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 30,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_526",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":834}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":561}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"spend_usd\":960.41,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":22,\"denominator\":352}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"copy\",\"proposed_change\":\"Update the CTA to 'Place Your First App Order Now'\",\"reference\":\"outcome-report_3828, secondary-report_1891\",\"reason\":\"The ad copy is more direct and aligns with the objective of driving first app orders.\",\"source_id\":\"ad_97\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3826\",\"detail\":\"Confirmed cost per outcome for ad_98 in Colorado.\"},{\"source_id\":\"secondary-report_1890\",\"detail\":\"Confirmed seven-day uninstall rate for ad_98 in Colorado.\"},{\"source_id\":\"outcome-report_3828\",\"detail\":\"Confirmed cost per outcome for ad_97 in Colorado.\"},{\"source_id\":\"secondary-report_1891\",\"detail\":\"Confirmed seven-day uninstall rate for ad_97 in Colorado.\"},{\"source_id\":\"outcome-report_3830\",\"detail\":\"Confirmed cost per outcome for ad_98 in Texas.\"},{\"source_id\":\"secondary-report_1892\",\"detail\":\"Confirmed seven-day uninstall rate for ad_98 in Texas.\"}]",
+    "rationale": "Ad_97 in Colorado was selected as it has a lower cost per outcome and meets the secondary limit of a seven-day uninstall rate. Ad_98 in Texas, while having a higher cost per outcome, also meets its secondary limit but within a smaller scope cap. No A/B test is proposed at this time."
+  }
+}

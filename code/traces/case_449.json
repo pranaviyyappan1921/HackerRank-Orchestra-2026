@@ -1,0 +1,150 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1744,
+        "completion_tokens": 212,
+        "duration_s": 15.37
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1342",
+            "detail": "Confirmed cost per outcome for ad_92 in scope_206"
+          },
+          {
+            "source_id": "outcome-report_1344",
+            "detail": "Confirmed cost per outcome for ad_173 in scope_206"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_173, which has a lower cost per outcome ($5.32) and meets the return rate limit (9.17%). Ad_92's higher cost per outcome ($9.83) does not support it being chosen for this campaign."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3257,
+        "completion_tokens": 562,
+        "duration_s": 41.976
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Add 'Check available Air Monarch IV sizes before ordering.' to the first sentence.",
+            "reference": "ab-test_449 arm_02 ad_copy",
+            "reason": "This change improved secondary return rate while maintaining a lower cost per outcome, even though it slightly increased CPO.",
+            "source_id": "ab-test_449"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_449",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "The incumbent retains the original first sentence.",
+              "The caption adds ‘Check available Air Monarch IV sizes before ordering.’ before the original first sentence."
+            ],
+            "held_fixed": [
+              "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+            ],
+            "finding": "Arm 02 (ad_173) with the added caption had a lower cost per outcome ($5.32 vs $9.83) and a similar secondary return rate (9.17% vs 9.35%), supporting the proposed change to include the size check message."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_449",
+            "detail": "Completed A/B test comparing original and modified copy for Nike Air Monarch IV advertisement in California."
+          },
+          {
+            "source_id": "outcome-report_1342",
+            "detail": "Outcome report for arm 01 (ad_92) of the A/B test, showing cost per outcome and secondary return rate."
+          },
+          {
+            "source_id": "secondary-report_737",
+            "detail": "Secondary returns review for arm 01 (ad_92), confirming the limit on eligible Air Monarch IV return rate was met."
+          }
+        ],
+        "rationale": "Ad 173 with the added 'Check available Air Monarch IV sizes before ordering.' message performed better in terms of cost per outcome while maintaining a similar secondary return rate. This change will be implemented to reduce potential returns and improve overall performance within the given budget constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_173",
+            "scope": {
+              "scope_id": "scope_206"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_207 (New York) for ad_93."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_449",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}},{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":545}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy\",\"proposed_change\":\"Add 'Check available Air Monarch IV sizes before ordering.' to the first sentence.\",\"reference\":\"ab-test_449 arm_02 ad_copy\",\"reason\":\"This change improved secondary return rate while maintaining a lower cost per outcome, even though it slightly increased CPO.\",\"source_id\":\"ab-test_449\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_449\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\",\"The caption adds ‘Check available Air Monarch IV sizes before ordering.’ before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 02 (ad_173) with the added caption had a lower cost per outcome ($5.32 vs $9.83) and a similar secondary return rate (9.17% vs 9.35%), supporting the proposed change to include the size check message.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_449\",\"detail\":\"Completed A/B test comparing original and modified copy for Nike Air Monarch IV advertisement in California.\"},{\"source_id\":\"outcome-report_1342\",\"detail\":\"Outcome report for arm 01 (ad_92) of the A/B test, showing cost per outcome and secondary return rate.\"},{\"source_id\":\"secondary-report_737\",\"detail\":\"Secondary returns review for arm 01 (ad_92), confirming the limit on eligible Air Monarch IV return rate was met.\"}]",
+    "rationale": "Ad 173 with the added 'Check available Air Monarch IV sizes before ordering.' message performed better in terms of cost per outcome while maintaining a similar secondary return rate. This change will be implemented to reduce potential returns and improve overall performance within the given budget constraints."
+  }
+}

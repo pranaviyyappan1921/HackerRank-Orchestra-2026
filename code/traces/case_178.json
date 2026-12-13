@@ -1,0 +1,131 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 4,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1941,
+        "completion_tokens": 217,
+        "duration_s": 16.085
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3057",
+            "detail": "Confirmed outcomes and cost per outcome for ad_47 in scope_744 (Northeast)."
+          },
+          {
+            "source_id": "secondary-report_1522",
+            "detail": "Failed guide delivery rate for the same period, meeting limit."
+          }
+        ],
+        "rationale": "The allocation is based on verified outcomes and cost per outcome. Ad_47 in scope_744 (Northeast) delivered 36 unique confirmed AI factory guide downloads at a lower cost per outcome ($8.90) compared to other eligible placements, while meeting the failed guide delivery rate limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2294,
+        "completion_tokens": 320,
+        "duration_s": 24.569
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_46",
+            "element": "CTA",
+            "proposed_change": "Change 'Learn more' to 'Download now'",
+            "reference": "outcome-report_3055",
+            "reason": "To encourage direct downloads and improve cost per outcome.",
+            "source_id": "ad_46"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_3055",
+            "detail": "Confirmed delivery of AI factory guide with the lowest cost_per_outcome and meets failed_guide_delivery_rate limit."
+          },
+          {
+            "source_id": "secondary-report_1521",
+            "detail": "Failed_guide_delivery_rate for ad_46 is 4.76%, which is within the acceptable limit of <=8%."
+          }
+        ],
+        "rationale": "Ad 'ad_46' from scope 'scope_744' in the Northeast region with an English language targeting has the lowest cost_per_outcome and meets the failed_guide_delivery_rate secondary limit. Therefore, it is allocated $120 for unique confirmed AI factory guide downloads. No other ads are eligible due to their higher costs or unallocated budgets."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_46",
+            "scope": {
+              "scope_id": "scope_744"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_46, scope_745) blocked by scope_cap=$0.",
+          "(ad_47, scope_745) blocked by scope_cap=$0.",
+          "Ineligible scope scope_746 (West Coast) for ad_46.",
+          "Ineligible scope scope_746 (West Coast) for ad_47."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_178",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":252}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":192}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":568}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":429}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"CTA\",\"proposed_change\":\"Change 'Learn more' to 'Download now'\",\"reference\":\"outcome-report_3055\",\"reason\":\"To encourage direct downloads and improve cost per outcome.\",\"source_id\":\"ad_46\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3055\",\"detail\":\"Confirmed delivery of AI factory guide with the lowest cost_per_outcome and meets failed_guide_delivery_rate limit.\"},{\"source_id\":\"secondary-report_1521\",\"detail\":\"Failed_guide_delivery_rate for ad_46 is 4.76%, which is within the acceptable limit of <=8%.\"}]",
+    "rationale": "Ad 'ad_46' from scope 'scope_744' in the Northeast region with an English language targeting has the lowest cost_per_outcome and meets the failed_guide_delivery_rate secondary limit. Therefore, it is allocated $120 for unique confirmed AI factory guide downloads. No other ads are eligible due to their higher costs or unallocated budgets."
+  }
+}

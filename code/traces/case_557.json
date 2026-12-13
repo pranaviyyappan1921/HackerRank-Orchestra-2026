@@ -1,0 +1,85 @@
+{
+  "case_id": "case_557",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1727,
+        "completion_tokens": 214,
+        "duration_s": 15.524
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_431",
+            "detail": "Ad limit for ad_51 in scope_1018 is $62.0, leaving $63 unallocated."
+          },
+          {
+            "source_id": "scope_1018",
+            "detail": "Scope cap for ad_51 in Midwest region is $125."
+          }
+        ],
+        "rationale": "The allocation of $62 to ad_51 (scope_1018) fully utilizes the available budget while respecting the ad limit. The remaining unallocated budget of $63 cannot be used for additional spend as it exceeds the scope cap."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_51",
+            "scope": {
+              "scope_id": "scope_1018"
+            },
+            "allocation_usd": 62
+          }
+        ],
+        "unallocated_budget_usd": 63,
+        "notes": [
+          "(ad_50, scope_1017) blocked by ad_limit=$0 (Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_557",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1018\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1017\"},\"spend_usd\":1175.07,\"qualifying_outcomes\":286,\"primary\":{\"name\":\"net_value\",\"value\":6260.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":675}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1018\"},\"spend_usd\":1175.07,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":4232.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":31,\"denominator\":558}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_431\",\"detail\":\"Ad limit for ad_51 in scope_1018 is $62.0, leaving $63 unallocated.\"},{\"source_id\":\"scope_1018\",\"detail\":\"Scope cap for ad_51 in Midwest region is $125.\"}]",
+    "rationale": "The allocation of $62 to ad_51 (scope_1018) fully utilizes the available budget while respecting the ad limit. The remaining unallocated budget of $63 cannot be used for additional spend as it exceeds the scope cap."
+  }
+}

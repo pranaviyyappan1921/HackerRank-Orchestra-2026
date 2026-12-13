@@ -1,0 +1,120 @@
+{
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1627,
+        "completion_tokens": 194,
+        "duration_s": 16.496
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "ad_68",
+            "detail": "cost_per_outcome=3.19 (confirmed)"
+          },
+          {
+            "source_id": "secondary-report_1162",
+            "detail": "stock_related_cancellation_rate=6.0% (confirmed, <=8%, meets_limit=True)"
+          }
+        ],
+        "rationale": "Ad 'ad_68' was selected as it has a lower cost per outcome ($3.19) and meets the stock-related cancellation rate limit (6.0%), compared to 'ad_67'."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2035,
+        "completion_tokens": 192,
+        "duration_s": 16.834
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2272",
+            "detail": "Confirmed cost_per_outcome and stock_related_cancellation_rate for ad_68."
+          },
+          {
+            "source_id": "secondary-report_1162",
+            "detail": "Confirmed stock_related_cancellation_rate limit for ad_68."
+          }
+        ],
+        "rationale": "Ad_68 was selected as it has a lower cost_per_outcome and meets the secondary limit of stock-related cancellation rate at 6.0%, which is below the 8% cap. Ad_67 did not meet the secondary limit, thus was excluded."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_68",
+            "scope": {
+              "scope_id": "scope_511"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_67, scope_511) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_512 (West Midlands) for ad_67."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_360",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_511\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_511\"},\"spend_usd\":786.76,\"qualifying_outcomes\":312,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":72,\"denominator\":800}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_511\"},\"spend_usd\":786.76,\"qualifying_outcomes\":247,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":39,\"denominator\":650}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2272\",\"detail\":\"Confirmed cost_per_outcome and stock_related_cancellation_rate for ad_68.\"},{\"source_id\":\"secondary-report_1162\",\"detail\":\"Confirmed stock_related_cancellation_rate limit for ad_68.\"}]",
+    "rationale": "Ad_68 was selected as it has a lower cost_per_outcome and meets the secondary limit of stock-related cancellation rate at 6.0%, which is below the 8% cap. Ad_67 did not meet the secondary limit, thus was excluded."
+  }
+}

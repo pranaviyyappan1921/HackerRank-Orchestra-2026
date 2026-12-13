@@ -1,0 +1,138 @@
+{
+  "case_id": "case_481",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1597,
+        "completion_tokens": 208,
+        "duration_s": 14.813
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2475",
+            "detail": "Confirmed cost per outcome for ad_107 in scope_572"
+          },
+          {
+            "source_id": "secondary-report_1253",
+            "detail": "Live mode misrouting rate for ad_107 in scope_572 meets the 2% limit"
+          }
+        ],
+        "rationale": "Ad_107 from scope_572 has a confirmed cost per outcome of $3.73 and a live mode misrouting rate of 2.0%, meeting all criteria within the budget of $140."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2008,
+        "completion_tokens": 323,
+        "duration_s": 22.781
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_107",
+              "B: ad_108"
+            ],
+            "varied": [
+              "ad_copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "cta"
+            ],
+            "decision_rule": "Higher cost_per_outcome will be chosen if the difference is statistically significant at 95% confidence level."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_107",
+            "detail": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout."
+          },
+          {
+            "source_id": "ad_108",
+            "detail": "Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode."
+          }
+        ],
+        "rationale": "Ad_107 is funded at $140, meeting the client's objective of optimizing for first completed assigned test-mode checkouts while capping the live-mode misrouting rate at 2%. Ad_108 will be proposed for an A/B test to determine if it outperforms ad_107 in cost_per_outcome."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_107",
+            "scope": {
+              "scope_id": "scope_572"
+            },
+            "allocation_usd": 140
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_573 (US Pacific) for ad_107."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_481",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_572\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_572\"},\"spend_usd\":283.2,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":2.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":7,\"denominator\":350}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_572\"},\"spend_usd\":283.2,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":400}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_107\",\"B: ad_108\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"cta\"],\"decision_rule\":\"Higher cost_per_outcome will be chosen if the difference is statistically significant at 95% confidence level.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_107\",\"detail\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\"},{\"source_id\":\"ad_108\",\"detail\":\"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\"}]",
+    "rationale": "Ad_107 is funded at $140, meeting the client's objective of optimizing for first completed assigned test-mode checkouts while capping the live-mode misrouting rate at 2%. Ad_108 will be proposed for an A/B test to determine if it outperforms ad_107 in cost_per_outcome."
+  }
+}

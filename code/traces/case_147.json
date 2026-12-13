@@ -1,0 +1,147 @@
+{
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1627,
+        "completion_tokens": 281,
+        "duration_s": 19.538
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1850",
+            "detail": "Confirmed outcomes and cost per outcome for ad_55 in scope_391 (Northeast)."
+          },
+          {
+            "source_id": "secondary-report_979",
+            "detail": "Qualified demo no-show rate for ad_55 in scope_391 (Northeast) is 18.0%, meeting the limit of <=20%. "
+          },
+          {
+            "source_id": "delivery_910",
+            "detail": "Delivery details for ad_55 in scope_391 (Northeast)."
+          }
+        ],
+        "rationale": "Ad_55 in scope_391 (Northeast) was allocated $130 based on its confirmed cost per outcome of $5.49 and a qualified demo no-show rate of 18.0%, which meets the limit of <=20%. Ad_54 was excluded due to an unmet secondary limit."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2030,
+        "completion_tokens": 341,
+        "duration_s": 24.026
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_54",
+              "B: ad_55"
+            ],
+            "varied": [
+              "CTA copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer",
+              "media path"
+            ],
+            "decision_rule": "Select the ad with lower qualified demo no-show rate and cost per outcome",
+            "estimated_cost_usd": 130,
+            "available_for_test_usd": 130,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1848",
+            "detail": "Confirmed cost per outcome and qualified demo no-show rate for ad_54"
+          },
+          {
+            "source_id": "outcome-report_1850",
+            "detail": "Confirmed cost per outcome and qualified demo no-show rate for ad_55"
+          }
+        ],
+        "rationale": "Ad_55 meets the secondary limit with a lower qualified demo no-show rate of 18.0%, compared to 21.0% for ad_54. Given the budget constraint, we propose an A/B test between these two creatives to determine which one performs better in terms of cost per outcome and qualified demo no-show rate."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_55",
+            "scope": {
+              "scope_id": "scope_391"
+            },
+            "allocation_usd": 130
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "(ad_54, scope_391) secondary limit not met (status=confirmed, meets=False).",
+          "Ineligible scope scope_392 (West Coast) for ad_54."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_147",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":21.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false,\"numerator\":42,\"denominator\":200}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":18,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_54\",\"B: ad_55\"],\"varied\":[\"CTA copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"media path\"],\"decision_rule\":\"Select the ad with lower qualified demo no-show rate and cost per outcome\",\"estimated_cost_usd\":130,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1848\",\"detail\":\"Confirmed cost per outcome and qualified demo no-show rate for ad_54\"},{\"source_id\":\"outcome-report_1850\",\"detail\":\"Confirmed cost per outcome and qualified demo no-show rate for ad_55\"}]",
+    "rationale": "Ad_55 meets the secondary limit with a lower qualified demo no-show rate of 18.0%, compared to 21.0% for ad_54. Given the budget constraint, we propose an A/B test between these two creatives to determine which one performs better in terms of cost per outcome and qualified demo no-show rate."
+  }
+}

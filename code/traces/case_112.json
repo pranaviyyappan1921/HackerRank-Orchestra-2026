@@ -1,0 +1,158 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1612,
+        "completion_tokens": 315,
+        "duration_s": 21.672
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Highlight the urgency of completing the first order to avoid any potential delivery failure.",
+            "reference": "outcome-report_1338, secondary-report_735",
+            "reason": "The ad with a lower cost per outcome (ad_172) had a slightly higher first-order delivery failure rate compared to its competitor. Enhancing the copy could help reduce this rate while maintaining or improving performance.",
+            "source_id": "creative_recommendations_json"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1338",
+            "detail": "Confirmed cost per outcome for ad_172 in Hyderabad"
+          },
+          {
+            "source_id": "secondary-report_735",
+            "detail": "First-order delivery failure rate for ad_172 in Hyderabad"
+          }
+        ],
+        "rationale": "The allocation is based on the verified performance of ad_172, which had a lower cost per outcome and met all secondary metrics. A creative edit to highlight urgency could help reduce first-order delivery failures while maintaining or improving performance."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2899,
+        "completion_tokens": 532,
+        "duration_s": 38.716
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "cta",
+            "proposed_change": "Change the CTA from 'Shop Now' to 'Learn More'",
+            "reference": "arm_02 ad_copy: Check delivery for your PIN code before browsing the first-order offer.\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+            "reason": "The A/B test showed a significant improvement in cost per outcome when changing the CTA from 'Shop Now' to 'Learn More'. This change could be applied to other similar ads for potential gains.",
+            "source_id": "ab-test_112"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_112",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "CTA text"
+            ],
+            "held_fixed": [
+              "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy"
+            ],
+            "finding": "The ad with the CTA 'Learn More' (arm_02) performed better in terms of cost per outcome and first order delivery failure rate compared to the control ad with 'Shop Now' (arm_01). This supports a single creative element change as the primary driver."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_112",
+            "detail": "Outcome and secondary metrics comparison between two arms of an A/B test"
+          },
+          {
+            "source_id": "outcome-report_1338",
+            "detail": "Detailed outcomes report for arm_02 (ad_172)"
+          },
+          {
+            "source_id": "secondary-report_735",
+            "detail": "Secondary metrics report for arm_02 (ad_172)"
+          }
+        ],
+        "rationale": "We funded ad_172 with the CTA 'Learn More' based on the A/B test results, which showed a significant improvement in cost per outcome and first order delivery failure rate. The secondary limit was met, and no other factors varied between the arms."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_172",
+            "scope": {
+              "scope_id": "scope_204"
+            },
+            "allocation_usd": 120
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_205 (Pune) for ad_86."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_112",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":605}},{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":904}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Change the CTA from 'Shop Now' to 'Learn More'\",\"reference\":\"arm_02 ad_copy: Check delivery for your PIN code before browsing the first-order offer.\\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"reason\":\"The A/B test showed a significant improvement in cost per outcome when changing the CTA from 'Shop Now' to 'Learn More'. This change could be applied to other similar ads for potential gains.\",\"source_id\":\"ab-test_112\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_112\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy\"],\"finding\":\"The ad with the CTA 'Learn More' (arm_02) performed better in terms of cost per outcome and first order delivery failure rate compared to the control ad with 'Shop Now' (arm_01). This supports a single creative element change as the primary driver.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_112\",\"detail\":\"Outcome and secondary metrics comparison between two arms of an A/B test\"},{\"source_id\":\"outcome-report_1338\",\"detail\":\"Detailed outcomes report for arm_02 (ad_172)\"},{\"source_id\":\"secondary-report_735\",\"detail\":\"Secondary metrics report for arm_02 (ad_172)\"}]",
+    "rationale": "We funded ad_172 with the CTA 'Learn More' based on the A/B test results, which showed a significant improvement in cost per outcome and first order delivery failure rate. The secondary limit was met, and no other factors varied between the arms."
+  }
+}

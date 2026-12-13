@@ -1,0 +1,159 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1617,
+        "completion_tokens": 214,
+        "duration_s": 15.188
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_1408",
+            "detail": "Confirmed cost per outcome for ad_181 in California"
+          },
+          {
+            "source_id": "secondary-report_771",
+            "detail": "Confirmed eligible soundgear clips return rate for ad_181 in California"
+          }
+        ],
+        "rationale": "The allocation is based on the confirmed outcomes and metrics from the outcome-report_1408 and secondary-report_771. Ad_181 has a lower cost per outcome ($5.87) and meets the return rate limit, making it the optimal choice for applying the proposed creative edit before the next flight."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 3140,
+        "completion_tokens": 559,
+        "duration_s": 41.432
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_479",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "opening line of ad copy"
+            ],
+            "held_fixed": [
+              "audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+            ],
+            "finding": {
+              "ad_117": {
+                "cost_per_outcome": 10.28,
+                "eligible_soundgear_clips_return_rate": 9.32,
+                "secondary_counts": "44/472"
+              },
+              "ad_181": {
+                "cost_per_outcome": 5.87,
+                "eligible_soundgear_clips_return_rate": 8.74,
+                "secondary_counts": "54/618"
+              }
+            }
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ab-test_479",
+            "detail": "Completed A/B test comparing two versions of the ad copy in California."
+          },
+          {
+            "source_id": "outcome-report_1406",
+            "detail": "Outcome report for arm_01 (ad_117) with 108 outcomes and $1,109.88 spend."
+          },
+          {
+            "source_id": "secondary-report_770",
+            "detail": "Secondary report for arm_01 (ad_117) showing a return rate of 9.32% within the return window."
+          },
+          {
+            "source_id": "outcome-report_1408",
+            "detail": "Outcome report for arm_02 (ad_181) with 189 outcomes and $1,109.88 spend."
+          },
+          {
+            "source_id": "secondary-report_771",
+            "detail": "Secondary report for arm_02 (ad_181) showing a return rate of 8.74% within the return window."
+          }
+        ],
+        "rationale": "Based on the A/B test results, ad_181 performed better with a lower cost per outcome and a slightly higher eligible Soundgear Clips return rate. Therefore, we will apply the proposed creative edit from arm_02 (ad_181) to California before the next flight."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_181",
+            "scope": {
+              "scope_id": "scope_227"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_228 (Florida) for ad_118."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_479",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":472}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":618}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_479\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend\"],\"finding\":{\"ad_117\":{\"cost_per_outcome\":10.28,\"eligible_soundgear_clips_return_rate\":9.32,\"secondary_counts\":\"44/472\"},\"ad_181\":{\"cost_per_outcome\":5.87,\"eligible_soundgear_clips_return_rate\":8.74,\"secondary_counts\":\"54/618\"}}}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_479\",\"detail\":\"Completed A/B test comparing two versions of the ad copy in California.\"},{\"source_id\":\"outcome-report_1406\",\"detail\":\"Outcome report for arm_01 (ad_117) with 108 outcomes and $1,109.88 spend.\"},{\"source_id\":\"secondary-report_770\",\"detail\":\"Secondary report for arm_01 (ad_117) showing a return rate of 9.32% within the return window.\"},{\"source_id\":\"outcome-report_1408\",\"detail\":\"Outcome report for arm_02 (ad_181) with 189 outcomes and $1,109.88 spend.\"},{\"source_id\":\"secondary-report_771\",\"detail\":\"Secondary report for arm_02 (ad_181) showing a return rate of 8.74% within the return window.\"}]",
+    "rationale": "Based on the A/B test results, ad_181 performed better with a lower cost per outcome and a slightly higher eligible Soundgear Clips return rate. Therefore, we will apply the proposed creative edit from arm_02 (ad_181) to California before the next flight."
+  }
+}

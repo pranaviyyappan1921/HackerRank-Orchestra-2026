@@ -1,0 +1,168 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1806,
+        "completion_tokens": 293,
+        "duration_s": 22.634
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_131",
+              "ad_132"
+            ],
+            "varied": "draft-to-publish step placement",
+            "held_fixed": "audience, offer, copy",
+            "decision_rule": "lift in cost per outcome",
+            "estimated_cost_usd": 60,
+            "available_for_test_usd": 60,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "case_207",
+            "detail": "The client has $120 left."
+          },
+          {
+            "source_id": "ad-limit_514",
+            "detail": "Current signed spend clearance for this placement."
+          }
+        ],
+        "rationale": "Verified allocation of $70 to ad_131 and $50 to ad_132, totaling $120. A proposed test comparing the draft-to-publish step placement is recommended as it addresses the creative question within budget and deadline constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2188,
+        "completion_tokens": 439,
+        "duration_s": 34.661
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "draft-to-publish step",
+            "proposed_change": "Move the draft-to-publish step before the high-level benefit in the ad copy.",
+            "reference": "case_207",
+            "reason": "To potentially improve first sandbox publish success rate by addressing the question of whether the order of information affects the outcome.",
+            "source_id": "ab-test_139"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Keep draft-to-publish step after high-level benefit",
+              "B: Move draft-to-publish step before high-level benefit"
+            ],
+            "varied": [
+              "Order of information in ad copy"
+            ],
+            "held_fixed": [
+              "Audience, placement, offer, media path"
+            ],
+            "decision_rule": "Use the arm with lower cost_per_outcome",
+            "estimated_cost_usd": 120,
+            "available_for_test_usd": 70,
+            "fits_budget": true,
+            "fits_deadline": false
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_5022",
+            "detail": "First sandbox publish failure rate for ad_131"
+          },
+          {
+            "source_id": "outcome-report_5024",
+            "detail": "First sandbox publish failure rate for ad_132"
+          }
+        ],
+        "rationale": "Ad_131 and Ad_132 are allocated $70 and $50 respectively, meeting their secondary limits. A proposed test is suggested to address the question of whether moving the draft-to-publish step affects first sandbox publish success rate, with a budget of $120. The deadline for using the test result does not fit within the remaining time frame."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_131",
+            "scope": {
+              "scope_id": "scope_1394"
+            },
+            "allocation_usd": 70
+          },
+          {
+            "ad_variant_id": "ad_132",
+            "scope": {
+              "scope_id": "scope_1395"
+            },
+            "allocation_usd": 50
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_207",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"spend_usd\":733.8,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":360}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"spend_usd\":733.8,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":432}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"draft-to-publish step\",\"proposed_change\":\"Move the draft-to-publish step before the high-level benefit in the ad copy.\",\"reference\":\"case_207\",\"reason\":\"To potentially improve first sandbox publish success rate by addressing the question of whether the order of information affects the outcome.\",\"source_id\":\"case_207\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Keep draft-to-publish step after high-level benefit\",\"B: Move draft-to-publish step before high-level benefit\"],\"varied\":[\"Order of information in ad copy\"],\"held_fixed\":[\"Audience, placement, offer, media path\"],\"decision_rule\":\"Use the arm with lower cost_per_outcome\",\"estimated_cost_usd\":120,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_5022\",\"detail\":\"First sandbox publish failure rate for ad_131\"},{\"source_id\":\"outcome-report_5024\",\"detail\":\"First sandbox publish failure rate for ad_132\"}]",
+    "rationale": "Ad_131 and Ad_132 are allocated $70 and $50 respectively, meeting their secondary limits. A proposed test is suggested to address the question of whether moving the draft-to-publish step affects first sandbox publish success rate, with a budget of $120. The deadline for using the test result does not fit within the remaining time frame."
+  }
+}

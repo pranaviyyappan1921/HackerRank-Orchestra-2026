@@ -1,0 +1,167 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1858,
+        "completion_tokens": 264,
+        "duration_s": 18.871
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2984",
+            "detail": "Confirmed outcomes for ad_09 in Twin Cities"
+          },
+          {
+            "source_id": "secondary-report_1486",
+            "detail": "Late gift fulfillment rate for ad_09 in Twin Cities meets limit"
+          },
+          {
+            "source_id": "outcome-report_2986",
+            "detail": "Confirmed outcomes for ad_11 in Twin Cities (Twin Cities scope only)"
+          },
+          {
+            "source_id": "secondary-report_1487",
+            "detail": "Late gift fulfillment rate for ad_11 in Twin Cities (Twin Cities scope only)"
+          }
+        ],
+        "rationale": "The verified allocation funds ad_09 with $62 in the Twin Cities, as it achieved 187 confirmed outcomes and a late gift fulfillment rate of 2.41%, meeting all criteria within the budget."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2266,
+        "completion_tokens": 441,
+        "duration_s": 31.389
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_09",
+            "element": "copy",
+            "proposed_change": "Emphasize the heart rate sensing technology in the ad copy.",
+            "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+            "reason": "The late gift fulfillment rate is within the limit, and this creative performed better with more confirmed outcomes.",
+            "source_id": "ad_09"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: ad_09",
+              "B: ad_11"
+            ],
+            "varied": [
+              "copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer"
+            ],
+            "decision_rule": "Select the creative with higher confirmed outcomes.",
+            "estimated_cost_usd": 28,
+            "available_for_test_usd": 97,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_2984",
+            "detail": "Confirmed outcomes for ad_09"
+          },
+          {
+            "source_id": "secondary-report_1486",
+            "detail": "Late gift fulfillment rate for ad_09"
+          },
+          {
+            "source_id": "outcome-report_2988",
+            "detail": "Confirmed outcomes for ad_11 in Chicago"
+          }
+        ],
+        "rationale": "Ad_09 was funded as it had more confirmed outcomes and a late gift fulfillment rate within the limit. A proposed test comparing copy elements between ad_09 and ad_11 is suggested to further optimize performance."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_09",
+            "scope": {
+              "scope_id": "scope_725"
+            },
+            "allocation_usd": 62
+          },
+          {
+            "ad_variant_id": "ad_11",
+            "scope": {
+              "scope_id": "scope_726"
+            },
+            "allocation_usd": 35
+          }
+        ],
+        "unallocated_budget_usd": 28,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_156",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_725\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_726\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_725\"},\"spend_usd\":1090.65,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":187,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":22,\"denominator\":913}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_725\"},\"spend_usd\":1090.65,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":121,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":52,\"denominator\":1404}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_726\"},\"spend_usd\":1158.85,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":88,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":22,\"denominator\":638}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"copy\",\"proposed_change\":\"Emphasize the heart rate sensing technology in the ad copy.\",\"reference\":\"media/target/apple-watch-series-12-1413050974101019.jpg\",\"reason\":\"The late gift fulfillment rate is within the limit, and this creative performed better with more confirmed outcomes.\",\"source_id\":\"ad_09\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: ad_09\",\"B: ad_11\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\"],\"decision_rule\":\"Select the creative with higher confirmed outcomes.\",\"estimated_cost_usd\":28,\"available_for_test_usd\":28,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2984\",\"detail\":\"Confirmed outcomes for ad_09\"},{\"source_id\":\"secondary-report_1486\",\"detail\":\"Late gift fulfillment rate for ad_09\"},{\"source_id\":\"outcome-report_2988\",\"detail\":\"Confirmed outcomes for ad_11 in Chicago\"}]",
+    "rationale": "Ad_09 was funded as it had more confirmed outcomes and a late gift fulfillment rate within the limit. A proposed test comparing copy elements between ad_09 and ad_11 is suggested to further optimize performance."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 3,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 2
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1875,
+        "completion_tokens": 428,
+        "duration_s": 32.022
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_75",
+              "ad_76"
+            ],
+            "varied": "booking cue",
+            "held_fixed": "audience, placement, offer, copy",
+            "decision_rule": "switch to the arm with lower cost per outcome if both arms meet the minimum spend requirement of $28 per arm.",
+            "estimated_cost_usd": 57,
+            "available_for_test_usd": 57,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "campaign_17",
+            "detail": "Campaign details and success criteria"
+          },
+          {
+            "source_id": "scope_315",
+            "detail": "Scope for Greater London region"
+          },
+          {
+            "source_id": "scope_316",
+            "detail": "Scope for West Midlands region"
+          },
+          {
+            "source_id": "delivery_792",
+            "detail": "Delivery details for ad_75 in Greater London"
+          },
+          {
+            "source_id": "delivery_794",
+            "detail": "Delivery details for ad_76 in Greater London"
+          },
+          {
+            "source_id": "outcome-report_1583",
+            "detail": "Outcome report for ad_75 in Greater London"
+          },
+          {
+            "source_id": "outcome-report_1587",
+            "detail": "Outcome report for ad_76 in Greater London"
+          }
+        ],
+        "rationale": "The verified allocation funds the approved rollout placements in Greater London and West Midlands up to their applicable caps. The remaining budget of $57 is allocated to a proposed A/B test comparing a clearer booking cue between existing ads, ensuring both arms meet the minimum spend requirement."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2256,
+        "completion_tokens": 406,
+        "duration_s": 31.003
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "booking cue",
+            "proposed_change": "Add a clearer booking cue to the ad copy, such as 'Book Now' or 'Schedule Your Test Drive'.",
+            "reference": null,
+            "reason": "To improve the clarity of the call-to-action and encourage immediate action from small-fleet buyers.",
+            "source_id": null
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Book Now",
+              "B: Learn More"
+            ],
+            "varied": [
+              "booking cue"
+            ],
+            "held_fixed": [
+              "audience, placement, offer"
+            ],
+            "decision_rule": "Choose the arm with a lower cost per outcome while ensuring the dealer no-show rate does not exceed 18%."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_75",
+            "detail": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive."
+          },
+          {
+            "source_id": "ad_76",
+            "detail": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday."
+          }
+        ],
+        "rationale": "Ad _75 is funded in Greater London up to its cap, while Ad _76 is funded in West Midlands. Ad _76's secondary limit was not met, so it remains unfunded. A proposed test comparing 'Book Now' and 'Learn More' booking cues will be designed to improve conversion rates within the budget constraints."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_75",
+            "scope": {
+              "scope_id": "scope_315"
+            },
+            "allocation_usd": 69
+          },
+          {
+            "ad_variant_id": "ad_76",
+            "scope": {
+              "scope_id": "scope_316"
+            },
+            "allocation_usd": 78
+          }
+        ],
+        "unallocated_budget_usd": 57,
+        "notes": [
+          "(ad_76, scope_315) secondary limit not met (status=confirmed, meets=False)."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_592",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": "57",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":8,\"denominator\":50}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"spend_usd\":104,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":7,\"denominator\":46}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":12,\"denominator\":58}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"booking cue\",\"proposed_change\":\"Add a clearer booking cue to the ad copy, such as 'Book Now' or 'Schedule Your Test Drive'.\",\"reference\":null,\"reason\":\"To improve the clarity of the call-to-action and encourage immediate action from small-fleet buyers.\",\"source_id\":null}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Book Now\",\"B: Learn More\"],\"varied\":[\"booking cue\"],\"held_fixed\":[\"audience, placement, offer\"],\"decision_rule\":\"Choose the arm with a lower cost per outcome while ensuring the dealer no-show rate does not exceed 18%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_75\",\"detail\":\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"},{\"source_id\":\"ad_76\",\"detail\":\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\"}]",
+    "rationale": "Ad _75 is funded in Greater London up to its cap, while Ad _76 is funded in West Midlands. Ad _76's secondary limit was not met, so it remains unfunded. A proposed test comparing 'Book Now' and 'Learn More' booking cues will be designed to improve conversion rates within the budget constraints."
+  }
+}

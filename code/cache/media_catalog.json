@@ -1,0 +1,1479 @@
+{
+  "media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.3",
+      "00:04",
+      "00:05.2",
+      "00:07.5",
+      "00:09.2"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00.3 - 00:02.4\n**Scene:** A woman enters a house through the front door.\n**Text/Caption:** None.\n\n#### 00:02.4 - 00:05.2\n**Scene:** The woman is now inside her home, holding an Amazon Grocery bag and looking at it with a surprised expression.\n**Text/Caption:** \"Low prices, every day.\"\n**CTA:** Click to shop\n\n#### 00:05.2 - 00:07.5\n**Scene:** A hand holds up the Amazon Grocery app on a smartphone screen.\n**Text/Caption:** None.\n\n#### 00:07.5 - 00:09.2\n**Scene:** The same woman is now sitting at a table with her family, all smiling and enjoying a meal together.\n**Text/Caption:** \"Low prices, every day.\"\n**CTA:** Click to shop\n\n### Summary of Visible Text/CTAs:\n- **Amazon Grocery Bag:** \"Low prices, every day.\"\n- **Amazon Grocery App:** \"Click to shop\" (appears on smartphone screen)\n\nThe video ad focuses on showcasing the convenience and affordability of Amazon Grocery by showing a family enjoying their meal at home.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1256,
+      "completion_tokens": 279,
+      "duration_s": 22.748
+    },
+    "ad_ids": [
+      "ad_81",
+      "ad_83",
+      "ad_170",
+      "ad_221"
+    ]
+  },
+  "media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.3",
+      "00:03.8",
+      "00:05.2",
+      "00:07.5",
+      "00:09.2"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00.3 - 00:02.8\n**Opening Scene:**\n- **00:00.3:** A woman is seen walking into a house.\n- **00:01.3:** She enters the kitchen, where she picks up an Amazon Grocery bag from the floor.\n\n#### 00:02.8 - 00:05.2\n**Amazon Grocery Bag and App Display:**\n- **00:02.8:** The woman places the Amazon Grocery bag on the floor.\n- **00:03.8:** She picks up a smartphone displaying an Amazon Grocery app screen with the text \"Low prices, every day.\"\n- **00:05.2:** The phone is held in front of her face.\n\n#### 00:05.2 - 00:07.5\n**Scene Change:**\n- **00:05.2:** The scene transitions to a different setting.\n- **00:06.8:** Three people are sitting at a table in what appears to be a kitchen or dining area.\n\n#### 00:07.5 - 00:09.2\n**Product Demonstration and UI/UX:**\n- **00:07.5:** One person is holding a glass of green juice.\n- **00:08.3:** Another person is holding a smartphone displaying an Amazon Grocery app screen with the text \"Low prices, every day.\"\n- **00:09.2:** The phone is held in front of them.\n\n### Visible Text/Captions/CTAs\n1. **Amazon Grocery Bag:**\n   - **Text:** \"amazon grocery\"\n   - **Language:** English\n\n2. **Amazon Grocery App Screen:**\n   - **Text:** \"Low prices, every day.\"\n   - **Language:** English\n\n3. **Smartphone Displaying Amazon Grocery App:**\n   - **Text:** \"amazon grocery\"\n   - **Language:** English",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1258,
+      "completion_tokens": 437,
+      "duration_s": 11.536
+    },
+    "ad_ids": [
+      "ad_82",
+      "ad_84",
+      "ad_220"
+    ]
+  },
+  "media/amul/nashik-scooping-parlour-1931441694681199.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for Amul Ice Cream Parlour. It features a modern interior with orange chairs and tables, creating a cozy atmosphere. The background includes promotional banners advertising various ice cream flavors.\n\n**Visible Text:**\n- Amul\n- Real Milk. Real Ice Cream.\n- Your favourite flavours, now closer to you.\n- Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO Waluj Mahanagar, Sambhajinagar, Maharashtra - 431136\n\n**Language:** The text is in English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 119,
+      "duration_s": 4.806
+    },
+    "ad_ids": [
+      "ad_74",
+      "ad_71",
+      "ad_167",
+      "ad_188"
+    ]
+  },
+  "media/amul/parbhani-parlour-1705825387657865.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for an Amul Parlor, a store that sells Amul products. The main product being advertised is Amul milk and other dairy products. There are two people visible inside the parlor, likely employees or staff members.\n\nAll visible on-screen text includes:\n- \"ALL OF AMUL.\"\n- \"ALL IN ONE PLACE.\"\n- \"Amul Parlor Now Open at\"\n- \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\"\n\nThe language of the text is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 118,
+      "duration_s": 4.704
+    },
+    "ad_ids": [
+      "ad_73",
+      "ad_72"
+    ]
+  },
+  "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The image shows a close-up of an ear adorned with a pair of earrings featuring multiple small, sparkling stones arranged in a star-like pattern. The background is blurred, focusing attention on the earrings and the hand holding them.\n\nAll visible text: \"ANKER\" appears at the top left corner of the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1148,
+      "completion_tokens": 63,
+      "duration_s": 3.61
+    },
+    "ad_ids": [
+      "ad_119"
+    ]
+  },
+  "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product in the image is a pair of earphones held by a person. The text \"The Anker\" is prominently displayed over the image.\n\nAll visible on-screen text: \"The Anker\"\n\nNo prices, offers, badges, or CTAs are present in the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1148,
+      "completion_tokens": 59,
+      "duration_s": 3.531
+    },
+    "ad_ids": [
+      "ad_122"
+    ]
+  },
+  "media/apple/android-trade-in-1059952120380116.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a single product: an iPhone 13 Pro Max. The phone is displayed against a white background with a black case. There are no visible texts, prices, offers, badges, or CTAs in the image.\n\nThe language used in the image is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 57,
+      "duration_s": 3.202
+    },
+    "ad_ids": [
+      "ad_37",
+      "ad_39",
+      "ad_154",
+      "ad_155",
+      "ad_214"
+    ]
+  },
+  "media/apple/iphone-trade-in-1446205074020714.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a white iPhone with a sleek design, showcasing its triple-camera setup and front camera. The phone is displayed against a plain background, emphasizing its modern aesthetic. There are no visible texts, prices, offers, badges, or CTAs in the image. The language of any text shown is not present as there is none.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 68,
+      "duration_s": 3.438
+    },
+    "ad_ids": [
+      "ad_40",
+      "ad_38",
+      "ad_215"
+    ]
+  },
+  "media/att/bring-your-phone-still-1448495016928983.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for AT&T's unlimited service plan starting at $25 per month for four lines. The main product is a smartphone, and there are four phones displayed: one white, one yellow, one orange, and one teal. People are holding these smartphones, showcasing them to the viewer.\n\n**Visible text in the image:**\n- Learn how to get\n- AT&T unlimited starting at\n- $25 mo per line for 4 lines\n- AT&T may temporarily slow data speeds if the network is busy.\n- Taxes & fees extra. Terms & restrictions apply.\n\nThe language of the text is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 127,
+      "duration_s": 5.049
+    },
+    "ad_ids": [
+      "ad_28",
+      "ad_31",
+      "ad_151",
+      "ad_152"
+    ]
+  },
+  "media/att/bring-your-phone-video-1001434886017838.mp4": {
+    "media_type": "video",
+    "duration_ms": 12005,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.6",
+      "00:02.7",
+      "00:04.6",
+      "00:07.5",
+      "00:09.5"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00.3 - 00:02.7\n**Opening Scene:**\n- The video opens with a blue background featuring the AT&T logo at the top left corner.\n- The text \"Same phones. New plan.\" is prominently displayed in white and teal colors across the center of the screen.\n\n#### 00:04.6 - 00:07.5\n**Product Demonstration:**\n- A close-up shot of a hand holding multiple smartphones appears on the left side of the screen.\n- The text \"Learn how to get AT&T unlimited starting at $25 per line for 4 lines\" is displayed below the phones, with the AT&T logo next to it.\n\n#### 00:09.5 - 12.0\n**Product Demonstration (Continued):**\n- A close-up shot of a hand holding two smartphones appears on the right side of the screen.\n- The text \"Learn how to get AT&T unlimited starting at $25 per line for 4 lines\" is displayed below the phones, with the AT&T logo next to it.\n\n### All Visible On-Screen Text/Captions/CTAs and Their Language\n\n**00:00.3 - 00:02.7**\n- **Text:** \"Same phones. New plan.\"\n- **Language:** English\n- **Position:** Center of the screen\n\n**00:04.6 - 00:07.5**\n- **Text:** \"Learn how to get AT&T unlimited starting at $25 per line for 4 lines\"\n- **Language:** English\n- **Position:** Below the phones on the left side of the screen\n\n**00:09.5 - 12.0**\n- **Text:** \"Learn how to get AT&T unlimited starting at $25 per line for 4 lines\"\n- **Language:** English\n- **Position:** Below the phones on the right side of the screen",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1258,
+      "completion_tokens": 425,
+      "duration_s": 11.328
+    },
+    "ad_ids": [
+      "ad_30",
+      "ad_29",
+      "ad_196",
+      "ad_197"
+    ]
+  },
+  "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:01.9",
+      "00:02",
+      "00:04.5",
+      "00:07.5"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:02:\n**Scene:** The video opens with a vibrant display of the Calico Critters toy set, showcasing various animal figures in front of colorful houses.\n\n**Text/Captions/CTAs:**\n1. **\"Calico Critters®\" - Text Overlay (Top Left)**\n   - This text appears at 00:00-00:02 to introduce the brand and product.\n   \n#### 00:03:\n**Scene:** The video transitions from a static display of toy figures in front of houses to an animated sequence.\n\n**Text/Captions/CTAs:**\n1. **\"Calico Critters®\" - Text Overlay (Top Left)**\n   - This text remains at the top left throughout this segment.\n   \n#### 00:04-00:07:\n**Scene:** The video shows children interacting with a Calico Critter toy set, highlighting its interactive and playful features.\n\n**Text/Captions/CTAs:**\n1. **\"Calico Critters®\" - Text Overlay (Top Left)**\n   - This text remains at the top left throughout this segment.\n   \n#### 00:08-00:25:\n**Scene:** The video continues to show children playing with different parts of the Calico Critter toy set, emphasizing its detailed and engaging nature.\n\n**Text/Captions/CTAs:**\n1. **\"Calico Critters®\" -",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1236,
+      "completion_tokens": 320,
+      "duration_s": 15.558
+    },
+    "ad_ids": [
+      "ad_52",
+      "ad_50",
+      "ad_159"
+    ]
+  },
+  "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a Garmin Fenix smartwatch prominently displayed against a blue background with yellow accents. The watch is showcased on an orange stand and has various fitness metrics visible on its screen.\n\n**Visible Text:**\n- Save $250\n\nNo specific product count, people or actions are depicted in the image beyond showcasing the smartwatch.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 69,
+      "duration_s": 9.784
+    },
+    "ad_ids": [
+      "ad_10"
+    ]
+  },
+  "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+    "media_type": "video",
+    "duration_ms": 13141,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:00.8",
+      "00:03.6",
+      "00:04.5",
+      "00:06.6"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:02:\n**Scene:** The video opens with a close-up of the Bose QuietComfort Headphones in \"Coastal\" colorway, highlighting its design details such as the ear cups and headband. \n\n---\n\n#### 00:03.6 - 00:04.5:\n**Text/Captions/CTAs:** \n- **Bose**\n- **Soak up epic sound**\n\nThe text \"Coastal Limited Edition Collection\" is visible on-screen.\n\n---\n\n#### 00:04.5 - 00:06.6:\n**Scene:** The video transitions to a woman wearing the Bose QuietComfort Headphones in \"Coastal.\" She adjusts her headphones and poses confidently, showcasing their design and comfort features.\n- **Text/Captions/CTAs:** \n- **Bose**\n- **QuietComfort Headphones (2nd Gen)**\n\n---\n\n### Summary of Visible Text\n1. 00:03.6 - 00:04.5:\n   - \"Soak up epic sound\"\n   \n2. 00:04.5 - 00:06.6:\n   - **Bose**\n   - **QuietComfort Headphones (2nd Gen)**\n\n---\n\n### Summary of Visible UI/App Screens, Selectors, Prices/Offers\n1. The video does not display any specific UI/app screens or selectors.\n2. There are no prices or offers visible",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1258,
+      "completion_tokens": 320,
+      "duration_s": 16.198
+    },
+    "ad_ids": [
+      "ad_124",
+      "ad_126"
+    ]
+  },
+  "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a person wearing Bose Sport Open Earbuds. The main product is highlighted with \"Flex a cool hue\" and \"Bose Sport Open Earbuds.\" There are no prices visible, but there's an emphasis on the stylish design of the earphones.\n\n**Visible text:**\n- Flex a cool hue\n- BOSE\n- Sport Open Earbuds",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 77,
+      "duration_s": 10.718
+    },
+    "ad_ids": [
+      "ad_123",
+      "ad_125",
+      "ad_182"
+    ]
+  },
+  "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:01.4",
+      "00:02",
+      "00:04.5",
+      "00:07.5"
+    ],
+    "summary": "(1) At the beginning of the video at 00:00-00:02:\n   - The scene opens to a festive setting featuring purple lighting, Christmas trees, and holiday decorations.\n   \n(2) Where product demos appear with exact timestamps:\n\n   - **Timestamp:** 00:07.5\n     - A man in a purple sweater is shown holding up two gift boxes while speaking directly to the camera.\n\n**Visible text/captions/CTAs at each timestamp:**\n\n- **Timestamp:** 00:3, 00:4.5, and 00:1.4:\n   - The screen displays \"Cadbury Secret Santa Postal Service\" with a purple background.\n   \n- **Timestamp:** 00:2\n   - A man in a purple sweater is shown holding up two gift boxes while speaking directly to the camera.\n\n**Text/Captions/CTAs at each timestamp (in English):**\n\n1. **00:3, 00:4.5, and 00:1.4:** \n    - \"Cadbury Secret Santa Postal Service\"\n    \n2. **00:7.5**\n    - A man in a purple sweater is shown holding up two gift boxes while speaking directly to the camera.\n    - The text on screen reads:\n      ```\n      Cadbury Secret\n      Santa Postal Service\n      \n      Send a free gift secretly.\n      \n      ```\n\n3. **00:2** \n   - Another frame shows another man in a purple sweater,",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 320,
+      "duration_s": 15.687
+    },
+    "ad_ids": [
+      "ad_22"
+    ]
+  },
+  "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+    "media_type": "video",
+    "duration_ms": 6059,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:01.8",
+      "00:02.6",
+      "00:03.6",
+      "00:05.1"
+    ],
+    "summary": "(1) At the beginning of the video at 00:00-00:02:\n   - The scene opens to a festive setting featuring Christmas decorations, including lights and garlands.\n   \n(2) Where product demos appear with exact timestamps:\n\n   - **At timestamp 00:03.6:** A person is seen holding up a sign that reads \"Send a free gift secretly.\"\n     - This appears on the right side of the screen.\n\n- The same individual holds another similar sign at different times, reinforcing the offer.\n  \n(3) All visible text/captions/CTAs and their language:\n\n   - **Cadbury Secret Santa Postal Service**\n       - Displayed prominently in purple banners across multiple frames throughout the video. \n   \n   - \"Send a free gift secretly\"\n     - This is shown on signs held by individuals at various timestamps.\n     \n- The phrase “Postal Service” appears repeatedly, emphasizing that this service involves sending gifts through postal channels.\n\nThe overall theme of the ad revolves around encouraging viewers to participate in Cadbury's Secret Santa initiative and send out surprise holiday gifts.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1227,
+      "completion_tokens": 229,
+      "duration_s": 13.851
+    },
+    "ad_ids": [
+      "ad_21",
+      "ad_18",
+      "ad_19",
+      "ad_148",
+      "ad_147"
+    ]
+  },
+  "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+    "media_type": "video",
+    "duration_ms": 10005,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.6",
+      "00:01.5",
+      "00:02.6",
+      "00:04.3",
+      "00:05"
+    ],
+    "summary": "(1) The video opens at 00:00-00:02 showing a purple background adorned with white snowflakes falling gently from the top left corner, creating an enchanting winter atmosphere.\n\n(2) At timestamps of 00:06 and beyond (specifically between 00:15 to 00:43), there are no product demos or UI/app screens visible. The frames show a consistent purple background with white snowflakes falling gently, featuring the text \"Send a free gift secretly to someone special\" repeated multiple times.\n\n(3) All visible on-screen texts and captions/CTAs in this video segment include:\n- At 00:15 onwards (specifically between 00:26 - 00:43): \n    - The text \"Send a free gift secretly to someone special.\"\n  \nThe language used throughout the frames is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 191,
+      "duration_s": 12.924
+    },
+    "ad_ids": [
+      "ad_23"
+    ]
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a milk tea drink from Chagee called \"TeaRamiou Da Hong Pao Milk Tea with Cap.\" The main product is presented as layered and creamy, described by the phrase \"layered, creamy, indulgent\" on the left side of the image.\n\nKey elements in the text include:\n- Layered, creamy, indulgent\n- Silky cap & cocoa dusting\n- Da Hong Pao tea base\n\nThe background setting includes a polaroid-style photo frame with an orange and brown color scheme. The overall language is casual and descriptive to highlight the drink's qualities.\n\nThere are no prices or offers visible in this image; it focuses solely on describing the product features.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 144,
+      "duration_s": 13.13
+    },
+    "ad_ids": [
+      "ad_102",
+      "ad_175",
+      "ad_176"
+    ]
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-02.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-03.jpg": {
+    "media_type": "carousel",
+    "slide_count": 3,
+    "summary": "The advertisement features three different types of milk tea from a brand called Chagee:\n\n1. **Product/Subject**: Three images showcasing various milk teas.\n2. **Visible Text**:\n   - \"Chagee\"\n   - \"Tea Ramian Da Hong Pao Milk Tea with Cap\" (left image)\n   - \"Premium Base Matcha Latte with Cap\" (middle image, two cups shown side by side)\n   - \"Tea Ramian Da Hong Pao Milk Tea\" (right image)\n\n3. **Language**: The text is in English.\n\nThe background setting includes a simple design with white and light brown tones to highlight the milk teas effectively.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1166,
+      "completion_tokens": 138,
+      "duration_s": 12.451
+    },
+    "ad_ids": [
+      "ad_104",
+      "ad_103"
+    ]
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a \"Tea'ramisu Matcha Latte\" from Chagee. It showcases two versions: one without and another with a lid cap. The background is dark brown to highlight the green color of the drink, emphasizing its creamy texture.\n\n**Visible text in the image:** \n- CHAGEE\n- Tea’ramisu Matcha Latte (earthly, creamy, smooth)\n- Tiramisu base\n- Matcha tea base\n- Milky cap\n- Chagee\n- Te'a'ramisu Matcha Latte with Cap\n\nThe language of all text shown in the image is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 130,
+      "duration_s": 28.291
+    },
+    "ad_ids": [
+      "ad_101"
+    ]
+  },
+  "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg\nmedia/chagee/tiramisu-teas-2-1891550318706123-02.jpg\nmedia/chagee/tiramisu-teas-2-1891550318706123-03.jpg": {
+    "media_type": "carousel",
+    "slide_count": 3,
+    "summary": "The advertisement features three different types of milk tea from a brand called \"Chagee.\" The main products are:\n\n1. **Tea Ramen Da Hong Pao Milk Tea with Cap**: This is presented as having a creamy base and layered, indulgent flavors.\n2. **Tea Ramen Matcha Latte with Cap**: It showcases a premium matcha latte with a lily cap on top of the green tea layer.\n3. **Tea Ramen Da Hong Pao Milk Tea**: Similar to the first product but without any additional layers or caps.\n\nThe text in the advertisement is written in English, and it includes descriptions such as \"layered,\" \"indulgent,\" \"creamy base & lily cap\" for each type of milk tea. The background setting appears to be a simple white surface with some decorative elements around the images.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1166,
+      "completion_tokens": 176,
+      "duration_s": 20.414
+    },
+    "ad_ids": [
+      "ad_106"
+    ]
+  },
+  "media/cursor/demo-first-review-1533986461599660.mp4": {
+    "media_type": "video",
+    "duration_ms": 26368,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:01.5",
+      "00:02.4",
+      "00:04",
+      "00:07"
+    ],
+    "summary": "### Scene-by-scene description of the video ad:\n\n#### 00:00 - 00:02:\n- **Scene:** The video opens in a modern office setting with a man sitting at a desk, facing away from the camera.\n  \n**Text/Captions/CTAs:**\n- None visible.\n\n---\n\n### Scene-by-scene description (from 00:03 to end):\n\n#### 00:02.4 - 00:07:\n- **Scene:** The man remains seated at his desk, facing the camera.\n  \n**Text/Captions/CTAs:**\n- None visible.\n\n---\n\n### Summary of all timestamps and scenes:\n\n1. **Opening (00:00 - 00:02):**\n   - A modern office setting with a man sitting at a desk, looking away from the camera.\n\n2. **Product Demo or UI/App Screen (00:03 onwards):**\n   - The scene remains consistent throughout this part of the video.\n   \n**Text/Captions/CTAs:** \n- None visible on-screen text/captions/CTAs during these timestamps.\n\nThis description covers all scenes and timings as requested.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1254,
+      "completion_tokens": 250,
+      "duration_s": 27.028
+    },
+    "ad_ids": [
+      "ad_136",
+      "ad_137",
+      "ad_207"
+    ]
+  },
+  "media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+    "media_type": "video",
+    "duration_ms": 27861,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:01.5",
+      "00:02.4",
+      "00:03.5",
+      "00:05.2"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00 - 00:01:\n- **Scene**: A man is sitting at a desk in an office setting.\n- **Action**: He looks up from his computer screen, appearing to be engaged with something on the screen.\n\n**Text/Captions/CTAs:** None visible\n\n#### 00:02 - 00:03:\n- **Scene Change**: The scene transitions to a different man sitting at another desk in what appears to be an office or meeting room.\n- **Action**: He is looking up and seems engaged with something on the screen.\n\n**Text/Captions/CTAs:** None visible\n\n#### 00:04 - 00:15:\n- **Scene Change**: The scene transitions again, showing a different man in what looks like an office or meeting room.\n- **Action**: He is looking up and appears to be engaged with something on the screen.\n\n**Text/Captions/CTAs:** None visible\n\n#### 00:24 - 00:35:\n- **Scene Change**: The scene transitions once more, showing a different man in what looks like an office or meeting room.\n- **Action**: He is looking up and seems engaged with something on the screen.\n\n**Text/Captions/CTAs:** None visible\n\n#### 00:42 - 00:53:\n- **Scene Change**: The scene transitions again, showing a different man in what looks like an office or meeting room",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1228,
+      "completion_tokens": 320,
+      "duration_s": 26.664
+    },
+    "ad_ids": [
+      "ad_138",
+      "ad_135",
+      "ad_186",
+      "ad_185",
+      "ad_206"
+    ]
+  },
+  "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+    "media_type": "video",
+    "duration_ms": 49633,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:02.4",
+      "00:04.5",
+      "00:24.8"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 1. Opening of the Video at 0:00-0:02:\nThe video opens with a close-up shot of an iPhone case, highlighting its design features such as texture and color. The camera slowly pans around to show different angles of the phone case.\n\n**Text/Captions/CTAs:** None visible in this segment\n\n#### 2. Product Demos at Various Timestamps:\n\n- **0:02 - 0:15**: \n   - A close-up shot shows a hand placing an iPhone into its protective case.\n   - The camera slowly pans around the phone and case, emphasizing their design details.\n\n**Text/Captions/CTAs:** None visible in this segment\n\n#### 3. UI/App Screens at Timestamps:\n\n- **0:15 - 0:24**: \n   - A screen capture of a smartphone app is shown.\n     - The interface includes text and icons, but specific details are not clear.\n\n**Text/Captions/CTAs:** None visible in this segment\n\n#### 4. Product Demos at Timestamps:\n\n- **0:35 - 1:29**: \n   - A close-up shot of the iPhone case is shown.\n     - The camera slowly pans around to show different angles and features, such as texture details.\n\n**Text/Captions/CTAs:** None visible in this segment\n\n#### 5. UI/App Screens at Timestamps:\n\n- **1:29 - 3:04**:",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 320,
+      "duration_s": 18.86
+    },
+    "ad_ids": [
+      "ad_32",
+      "ad_35"
+    ]
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg": {
+    "media_type": "carousel",
+    "slide_count": 8,
+    "summary": "The advertisement showcases a stackable leatherette case for smartphones. There are three different colors available: blue, red, and black. The background is white with minimal design elements.\n\n**Text visible on-screen:** \n- \"Stack Leatherette\"\n- \"Always In Control\" (with subtext)\n- \"Intuitive Camera Control For Effortless Interaction\"\n\nThe text in the image appears to be English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1166,
+      "completion_tokens": 82,
+      "duration_s": 15.35
+    },
+    "ad_ids": [
+      "ad_36",
+      "ad_33",
+      "ad_153"
+    ]
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a red smartphone case designed to fit an iPhone with multiple camera lenses. The person holding it appears to be showcasing its design and functionality.\n\nThere are no visible texts, prices, offers, badges, or CTAs on this advertisement creative slide. \n\nNo specific language can be determined from the image as there are no text elements present in English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 73,
+      "duration_s": 14.079
+    },
+    "ad_ids": [
+      "ad_34"
+    ]
+  },
+  "media/draftkings/battle-royale-app-1697032385453118.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement introduces a new product called \"BATTLE ROYALE.\" The main visual elements include an orange crown logo and bold white letters spelling out \"BATTLE ROYALE\" against a dark background with snake-like patterns.\n\nKey details visible on-screen are:\n- INTRODUCING BATTLE ROYALE\n- DRAFTKINGS NFL\n\nThe text also includes information about gambling problems, including contact numbers for help (1 800 GAMBLER or 973 6-HOPEYOU). The background is dark with snake-like patterns.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 116,
+      "duration_s": 14.212
+    },
+    "ad_ids": [
+      "ad_66",
+      "ad_63",
+      "ad_165",
+      "ad_164"
+    ]
+  },
+  "media/draftkings/football-season-app-1321092556798997.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for a fantasy football contest by DraftKings NFL. It highlights that one player won $50,000 with just one $3 lineup and encourages others to play for big weekly prizes.\n\n**Visible Text:**\n- THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\n- Could your lineup be next? Play for BIG weekly prizes.\n- Winning group for NFL Map Action contest\n\nThe background features a football field with the DraftKings logo and an image of a player's fantasy points. The text is in English.\n\n**CTA:**\nPlay for BIG weekly prizes",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 127,
+      "duration_s": 13.711
+    },
+    "ad_ids": [
+      "ad_65",
+      "ad_64"
+    ]
+  },
+  "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main subject is a person holding two items: a croissant sandwich wrapped in Dunkin' paper and an iced coffee drink with a straw from Dunkin'. The background appears to be indoors, possibly near a door or entrance.\n\nAll visible on-screen text includes:\n- \"trying Dunkin's\"\n- \"$6 Meal Deal\"\n\nThe language of the text is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1152,
+      "completion_tokens": 76,
+      "duration_s": 12.885
+    },
+    "ad_ids": [
+      "ad_17"
+    ]
+  },
+  "media/flipkart/apparel-first-order-2747340085716616.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a black Nike polo shirt worn by an individual with short hair. The person has their hands in their pockets and stands against a plain white background.\n\nALL visible on-screen text: None\n\nThe language of all text displayed appears to be English, but specific words or phrases are not discernible from the image alone without further context.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 70,
+      "duration_s": 12.696
+    },
+    "ad_ids": [
+      "ad_85",
+      "ad_87",
+      "ad_89",
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217"
+    ]
+  },
+  "media/flipkart/pet-accessory-first-order-4829636330599991.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a red balance disc with gray dots arranged around its perimeter for stability. The disc has a white rim and appears to be designed for use on an exercise ball.\n\nThere are no visible texts, prices, offers, badges, or CTAs present in this advertisement creative. \n\nThe language of the text shown in the image cannot be determined as there is none displayed.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1196,
+      "completion_tokens": 77,
+      "duration_s": 12.89
+    },
+    "ad_ids": [
+      "ad_86",
+      "ad_90"
+    ]
+  },
+  "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features an electric van with its back doors open, revealing a charging station inside. Two people are standing next to it, seemingly preparing for a charge.\n\n**Visible Text:**\n- \"CLOCK IN, FULLY CHARGED\"\n- \"Discover more today\"\n- ALL-ELECTRIC FORD E-TRANSIT CUSTOM\n- READY SET Ford\n\nThe language of the text is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 82,
+      "duration_s": 13.434
+    },
+    "ad_ids": [
+      "ad_78"
+    ]
+  },
+  "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features an orange Ford Ranger Plug-in Hybrid truck parked on a wet road with mountains in the background.\n\nVisible text includes:\n- \"DO MORE. BOOK A 72HR TEST DRIVE.\"\n- \"FORD RANGER PLUG-IN HYBRID\"\n- \"READY SET Ford\"\n\nThe language of the text is English, and it promotes a test drive offer for the Ford Ranger Plug-in Hybrid truck.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 84,
+      "duration_s": 13.837
+    },
+    "ad_ids": [
+      "ad_77"
+    ]
+  },
+  "media/github/automate-release-notes-1123269653856922.mp4": {
+    "media_type": "video",
+    "duration_ms": 11968,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.6",
+      "00:03.3",
+      "00:04.5",
+      "00:09",
+      "00:10.2"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:01:\n**Scene:** The video opens showing a computer screen displaying the CORTIOT APP interface.\n**Action:** A cursor clicks to open an automation section within the app.\n\n---\n\n#### 00:02-00:04.5\n**Frame 3 (00:02):**\n**Text/Caption/CTA:** \"Put repetitive work on auto-repeat.\"\n  \n**Scene:** The screen shows a dropdown menu with options like 'New automation', and the user clicks to open it.\n\n---\n\n#### 00:06-00:10.2\n**Frame 4 (00:05):**\n**Text/Caption/CTA:** \"Put repetitive work on auto-repeat.\"\n  \n**Scene:** The screen displays a new automation setup page with fields for 'Trigger', 'Time of day', and other options, where the user inputs their specific details.\n\n---\n\n### Summary\n- **Opening Scene (00:00):**\n  - Computer screen displaying CORTIOT APP.\n  - Cursor clicks to open an automation section within the app.\n\n- **First Automation Setup (00:02-00:04.5):**\n  - Text/Caption/CTA: \"Put repetitive work on auto-repeat.\"\n  \n- **Automation Details Input (00:06-00:10.2):**\n  - New automation setup page with fields for 'Trigger', 'Time of",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1256,
+      "completion_tokens": 320,
+      "duration_s": 18.282
+    },
+    "ad_ids": [
+      "ad_142",
+      "ad_139",
+      "ad_187",
+      "ad_202",
+      "ad_203"
+    ]
+  },
+  "media/github/one-patch-every-repo-1029248403561261.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:01.5",
+      "00:02",
+      "00:04.5",
+      "00:07.5"
+    ],
+    "summary": "Sure! Here is a detailed description of the scene-by-scene for each frame in your video storyboard contact sheet:\n\n### Frame 00:00-00:02:\n**Scene:** The video opens with an introductory title card that reads \"A single change, scaled across.\" This text appears on screen and fades out.\n\n**Text/Captions/CTAs:**\n- **Language:** English\n- No specific CTAs or prices are visible in this frame.\n  \n### Frame 00:02:\n**Scene:** The video transitions to a product demo. A close-up of the product is shown, highlighting its features and benefits.\n\n**Text/Captions/CTAs:**\n- **Language:** English\n- No specific CTAs or prices are visible in this frame.\n  \n### Frame 00:04.5:\n**Scene:** The video shows a user interacting with an app on their device. A UI screen is displayed, showing various options and settings.\n\n**Text/Captions/CTAs:**\n- **Language:** English\n- No specific CTAs or prices are visible in this frame.\n  \n### Frame 00:07.5:\n**Scene:** The video continues with a user navigating through the app's interface to demonstrate its functionality. A UI screen is shown, highlighting different features and settings.\n\n**Text/Captions/CTAs:**\n- **Language:** English\n- No specific CTAs or prices are visible in this frame.\n  \n### Summary:\n1. **00:00-00:",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 320,
+      "duration_s": 18.407
+    },
+    "ad_ids": [
+      "ad_141",
+      "ad_140"
+    ]
+  },
+  "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a festive holiday drink called \"Mint.\" There are three glasses filled with this mint-flavored beverage, each topped with chocolate shavings and sprinkles. The background is light blue with Christmas decorations such as baubles, ribbons, and a red flower arrangement.\n\nAll visible text in the image reads: **\"Mint\"**",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1148,
+      "completion_tokens": 72,
+      "duration_s": 12.848
+    },
+    "ad_ids": [
+      "ad_105"
+    ]
+  },
+  "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The image shows a close-up view of an Apple Watch with its screen displaying \"You're glowing\" at 10:01 AM. The background is blurred and appears to be indoors with warm lighting, possibly on someone's wrist or arm.\n\nAll visible text:\n- You're glowing\n\nNo prices, offers, badges, or CTAs are present in the image.\nThe language of any text shown is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 85,
+      "duration_s": 15.548
+    },
+    "ad_ids": [
+      "ad_44"
+    ]
+  },
+  "media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+    "media_type": "video",
+    "duration_ms": 15017,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.3",
+      "00:01.6",
+      "00:02.5",
+      "00:02.8",
+      "00:04.5"
+    ],
+    "summary": "### Scene-by-scene description of the 15-second video ad:\n\n#### Frame at Timestamp: **00:00-00:02**\n**Scene:** The video opens with a woman in a yellow crop top standing on an urban train or subway car, holding her phone. She appears to be engaged in some activity related to makeup application.\n\n---\n\n### Scene 1 (Timestamps: 00:03 - 00:04)\n- **Action:** The woman is shown applying lipstick with precision and care.\n  \n**Text/Captions/CTAs:** None\n\n#### Frame at Timestamp: **00:02.5**\n**Scene:** A close-up of the woman's hand as she applies makeup, focusing on her fingers.\n\n---\n\n### Scene 2 (Timestamps: 00:04 - 00:13)\n- **Action:** The camera zooms out to show a wider view of the train car. Several other passengers are visible in the background.\n  \n**Text/Captions/CTAs:** None\n\n#### Frame at Timestamp: **00:02.8**\n**Scene:** A close-up shot emphasizing her makeup application process, highlighting the product's features and benefits.\n\n---\n\n### Scene 3 (Timestamps: 00:14 - 00:16)\n- **Action:** The woman continues to apply lipstick while looking at herself in a mirror or another reflective surface.\n  \n**Text/Captions/CTAs:** None\n\n#### Frame at Timestamp: **0",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1258,
+      "completion_tokens": 320,
+      "duration_s": 20.72
+    },
+    "ad_ids": [
+      "ad_130",
+      "ad_127",
+      "ad_183",
+      "ad_208"
+    ]
+  },
+  "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+    "media_type": "video",
+    "duration_ms": 6057,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.3",
+      "00:01.6",
+      "00:02.5",
+      "00:03",
+      "00:03.5"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:01:\n**Scene:** The video opens with a close-up shot of a hand holding a Hershey's chocolate bar labeled \"Salted Caramel Cream.\" The background is blurred, focusing attention on the product.\n\n---\n\n#### 00:02\n**Scene:** The camera zooms out to reveal three women standing in front of each other. They are all wearing black outfits and have their arms raised triumphantly as if celebrating something exciting or successful.\n  \n--- \n\n### Text/Captions/CTAs\n\n1. **Timestamp: 00:03**\n   - **Text:** \"HERSHEY'S\"\n     - **Language:** English\n2. **Timestamp: 00:04-00:05**\n   - **Text:** \"Salted Caramel Cream\"\n     - **Language:** English\n\n---\n\n### Summary of Visible Elements and Actions:\n\n1. The video begins with a close-up shot focusing on the Hershey's chocolate bar labeled \"Salted Caramel Cream.\"\n2. As the camera zooms out, three women are revealed standing in front of each other.\n3. They raise their arms triumphantly as if celebrating something exciting or successful.\n\nThis sequence highlights the product and its appeal through a dynamic visual storytelling approach.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1255,
+      "completion_tokens": 276,
+      "duration_s": 18.489
+    },
+    "ad_ids": [
+      "ad_128",
+      "ad_129",
+      "ad_209"
+    ]
+  },
+  "media/ikea/free-kit-family-context-1336231831609815.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a woman holding an anchor tool with her child playing nearby. The main product is furniture anchors designed to keep homes safer by preventing heavy objects from falling and causing injuries.\n\n**Text on Screen:**\n- \"Anchoring furniture keeps homes safer\"\n\nThere are no prices, offers, badges, or CTAs visible in the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 70,
+      "duration_s": 14.581
+    },
+    "ad_ids": [
+      "ad_02",
+      "ad_01",
+      "ad_143",
+      "ad_144",
+      "ad_213"
+    ]
+  },
+  "media/ikea/wall-anchoring-dresser-1642332730796213.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a white dresser with multiple drawers containing various items such as stuffed animals, toys, and decorative objects.\n\nPeople: There are two people visible - one standing next to the dresser pointing at it and another person partially obscured by the first individual's hand gesture.\nBackground Setting: The background appears to be an indoor setting with neutral colors.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 70,
+      "duration_s": 14.684
+    },
+    "ad_ids": [
+      "ad_04"
+    ]
+  },
+  "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a white dresser with multiple drawers containing various items such as stuffed animals, toys, and decorative objects.\n\nPeople are pointing at the dresser to demonstrate its stability after being anchored securely on the floor using safety straps or anchors.\n\nText visible: \"Anchoring furniture keeps homes safer\" in bold letters.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 64,
+      "duration_s": 14.841
+    },
+    "ad_ids": [
+      "ad_03"
+    ]
+  },
+  "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a woman standing next to an open dresser with various items inside each drawer. The drawers contain stuffed animals and other miscellaneous objects.\n\nThere is no visible text on the dressers themselves that provides information about prices, offers, or CTAs. \n\nNo specific language can be determined from this image as it appears to be in English based on recognizable words used for product descriptions.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 77,
+      "duration_s": 12.655
+    },
+    "ad_ids": [
+      "ad_05",
+      "ad_212"
+    ]
+  },
+  "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+    "media_type": "video",
+    "duration_ms": 43071,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:02.7",
+      "00:04.5",
+      "00:21.5"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00 - 00:04.5 seconds:\n**Scene:** A woman is walking through an airport terminal.\n- **Text/Caption:** \"Being a\"\n  \nThe scene cuts to the same woman running in place, still wearing her black t-shirt and jeans.\n\n---\n\n### Scene at 00:21.5 - Present:\n\n#### 00:21.5 seconds:\n**Scene:** The video transitions from an airport terminal to inside a car.\n- **Text/Caption/CTA:** \"Being a\"\n\nThe interior of the car is shown, with a focus on the dashboard and steering wheel.\n\n---\n\n### Summary\n\nThis storyboard contact sheet describes a 43.1-second video ad that opens in an airport terminal where a woman walks through while wearing her black t-shirt and jeans. The scene then cuts to her running in place within the same environment before transitioning into the interior of a car, showing its dashboard and steering wheel.\n\nThe text \"Being a\" appears prominently throughout these scenes as part of the video's branding or narrative element.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 230,
+      "duration_s": 19.821
+    },
+    "ad_ids": [
+      "ad_121",
+      "ad_117",
+      "ad_181"
+    ]
+  },
+  "media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+    "media_type": "video",
+    "duration_ms": 53939,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01",
+      "00:02.5",
+      "00:04.5",
+      "00:32",
+      "00:33.8"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00 - 00:01:\n- **Scene:** A woman is walking outside in a park-like setting, holding her phone.\n  \n**Text/Caption:** \"Signed up for a 5K with my running club... accidentally joined training camp.\"\n\n#### 00:02 - 00:04.5:\n- **Scene:** The same woman continues to walk and talk on the phone while walking in an urban area, passing by trees and buildings.\n  \n**Text/Caption:** \"Signed up for a 5K with my running club... accidentally joined training camp.\"\n\n#### 00:32 - 00:4.8:\n- **Scene:** The woman is now at home or near her house, holding two phones in one hand while talking on the other.\n  \n**Text/Caption:** \"Signed up for a 5K with my running club... accidentally joined training camp.\"\n\n#### 00:32 - 00:4.8:\n- **Scene:** The woman is now outside again, walking her dog and smiling at someone off-screen.\n\n### Summary of Visible Text/Captions\n1. \"Signed up for a 5K with my running club... accidentally joined training camp.\"\n   - Timestamps: 00:02, 00:32\n\nThis summary covers the entire video ad based on the provided frames and timestamps.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1224,
+      "completion_tokens": 302,
+      "duration_s": 20.799
+    },
+    "ad_ids": [
+      "ad_118",
+      "ad_120",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "media/lindt/christmas-gifts-delivered-1155160400293009.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a festive Christmas scene with a small decorated tree surrounded by wrapped presents. The main product is Lindt chocolate gifts delivered to your door.\n\nAll visible on-screen text includes:\n- \"Lindt\"\n- \"Chocolate Gifts Delivered to your Door\"\n\nThere are no prices, offers, badges, or CTAs in the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 70,
+      "duration_s": 14.561
+    },
+    "ad_ids": [
+      "ad_20"
+    ]
+  },
+  "media/linkedin/designed-to-work-1117316390974202.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a person lying down with their legs extended over an office chair that has been cut open to reveal its inner workings. The background is minimalistic and modern.\n\n**Visible Text:**\n- Cut the bull$pend.\n- LinkedIn\n\nThere are no prices, offers, badges, or CTAs in this image; it focuses solely on the text message \"Cut the bull$pend\" with a LinkedIn logo below it.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 87,
+      "duration_s": 15.423
+    },
+    "ad_ids": [
+      "ad_133",
+      "ad_131",
+      "ad_184"
+    ]
+  },
+  "media/linkedin/views-without-conversions-1132163459198338.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a woman sitting at an office table with a coffee mug and a small wooden puzzle game. The main product is LinkedIn, as indicated by the logo on her shirt.\n\nVisible text includes: \"Cut the bull$pend.\" followed by \"LinkedIn\" below it.\n\nThe language of the visible text in this image appears to be English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 70,
+      "duration_s": 15.09
+    },
+    "ad_ids": [
+      "ad_132",
+      "ad_134"
+    ]
+  },
+  "media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.3",
+      "00:02.7",
+      "00:04.4",
+      "00:07.1",
+      "00:09"
+    ],
+    "summary": "### Scene-by-scene Description\n\n#### 00:00-00:01:\n**Scene:** The video opens showing a group chat in progress.\n\n**Text/Caption:** \n```\nStill sorting shifts in the group chat?\nCreate a shared shift schedule with attendance and leave.\n```\n\n---\n\n#### 00:02\n**Transition/Effect:** A quick cut to an app interface, likely Lovable's scheduling tool. \n\n**UI/App Screens:**\n- **Top Section (Lovable App):**\n    - Header text reads \"Still sorting shifts in the group chat?\"\n    \n- **Middle Section (App Interface):**\n    - Chat messages from team members.\n        ```\n        Anyone take my Thu close?\n        \n        Running 10 late\n        \n        Off Fri-Mon? \n        ```\n\n**Text/Caption:**\n```\nCreate a shared shift schedule with attendance and leave\n```\n\n---\n\n#### 00:04.5-00:07:\n**Scene:** The app interface continues to show the scheduling process.\n\n**UI/App Screens:**\n- **Top Section (Lovable App):**\n    - Header text reads \"Still sorting shifts in the group chat?\"\n    \n- **Middle Section (App Interface):**\n    - Chat messages from team members.\n        ```\n        Anyone take my Thu close?\n        \n        Running 10 late\n        \n        Off Fri-Mon? \n        ```\n\n**Text/Caption:**\n```\nCreate a shared shift schedule with attendance and leave\n```\n\n---\n\n#### 00:07",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1256,
+      "completion_tokens": 320,
+      "duration_s": 20.593
+    },
+    "ad_ids": [
+      "ad_116",
+      "ad_113",
+      "ad_114",
+      "ad_179",
+      "ad_180",
+      "ad_199",
+      "ad_198"
+    ]
+  },
+  "media/meesho/first-order-offer-953573607005202.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a children's outfit consisting of an embroidered red top with yellow floral patterns paired with a white skirt adorned with gold and red trimmings. The set includes two accessories: one matching necklace and another decorative pillow.\n\nAll visible on-screen text, prices, offers, badges, or CTAs are not present in the image provided; it only shows the outfit without any additional information such as pricing details or promotional content.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1152,
+      "completion_tokens": 87,
+      "duration_s": 15.304
+    },
+    "ad_ids": [
+      "ad_91"
+    ]
+  },
+  "media/meesho/returning-shopper-offer-1452758810354364.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product subject is a set of balloons with two colors: gold and purple. There are five balloons total.\n\nAll visible text includes \"s-1068914G\" which appears to be an identifier or code for this item, but no prices, offers, badges, or CTAs can be seen in the image itself. The language of any text shown is not specified as it seems like a generic product listing without additional context.\n\nThe background setting does not provide specific details about its environment; however, there are some blurred elements that might suggest an indoor setting with neutral colors and possibly other objects out of focus behind or around these balloons.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1201,
+      "completion_tokens": 133,
+      "duration_s": 16.207
+    },
+    "ad_ids": [
+      "ad_88"
+    ]
+  },
+  "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a promotional offer from New Balance for select styles with up to 40% off available online and at participating stores between November 19, 2026, and December 28, 2026.\n\n**Visible Text:**\n- Up to 40% off select styles\n- Offer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply.\n- Can't be applied to previous purchases or purchase of gift cards and cannot be redeemed for cash or used in combination with any other offer.\n\n**Language:** The text is written in English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 144,
+      "duration_s": 16.233
+    },
+    "ad_ids": [
+      "ad_95"
+    ]
+  },
+  "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a single pair of white Nike Air Max Monarch IV sneakers with navy blue accents. The shoe is displayed against a plain background and prominently displays the \"Air\" logo on the side. There are no visible prices, offers, badges, or CTAs in this image.\n\nAll text: AIR",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 62,
+      "duration_s": 14.364
+    },
+    "ad_ids": [
+      "ad_94",
+      "ad_92",
+      "ad_173",
+      "ad_219"
+    ]
+  },
+  "media/nike/air-monarch-work-3422506447952881.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is a pair of black Nike M2K Tekno sneakers with an all-black design featuring the iconic Nike logo and swoosh. The background setting appears to be plain white.\n\nALL visible on-screen text: None\n\nPrices, offers, badges, or CTAs are not present in this image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 63,
+      "duration_s": 14.563
+    },
+    "ad_ids": [
+      "ad_96",
+      "ad_93",
+      "ad_218"
+    ]
+  },
+  "media/nvidia/ai-factory-build-1713723466935127.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a woman interacting with an advanced server rack system. She is seen adjusting components within the cabinet, which appears to be part of a high-tech data center setup.\n\nThere are no visible texts on this specific slide that provide prices or offers; it focuses solely on showcasing the product and its functionality in use by a user.\n\nThe language used for any text shown in the image seems to be English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 82,
+      "duration_s": 15.241
+    },
+    "ad_ids": [
+      "ad_49",
+      "ad_46",
+      "ad_158",
+      "ad_157"
+    ]
+  },
+  "media/nvidia/ai-factory-roi-1124811817134233.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a server room with multiple rows of servers lined up along the walls. The main product is not explicitly mentioned but can be inferred to be related to data storage and processing due to the presence of numerous server racks.\n\nThere are no visible texts, prices, offers, badges, or CTAs in this image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 65,
+      "duration_s": 14.311
+    },
+    "ad_ids": [
+      "ad_47",
+      "ad_48"
+    ]
+  },
+  "media/postman/api-platform-finserv-guide-4126846444292440.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for Postman's platform engineering tips to help manage API sprawl effectively.\n\nKey elements:\n- The main product/subject: Platform Engineering Tips by Postman.\n- Text mentions \"A faster way to tame API sprawl.\"\n- It provides guidance on managing a growing API footprint using the platform.\n- A call-to-action (CTA) button encourages readers to read more about it, labeled as \"Read the guide.\"\n\nThe background is minimalistic with an orange gradient and some icons representing APIs.\n\nAll visible text includes:\n1. Postman logo\n2. \"Platform Engineering tips for a growing API footprint.\"\n3. CTA: Read the guide\n\nLanguage used in this advertisement appears to be English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 145,
+      "duration_s": 15.105
+    },
+    "ad_ids": [
+      "ad_25",
+      "ad_26",
+      "ad_210"
+    ]
+  },
+  "media/postman/api-platform-guide-908447204974668.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for Postman's guide titled \"API Platform Engineering: From API Sprawl to Governed by Default.\" The main product being advertised is a platform engineering tip aimed at managing growing API footprints efficiently.\n\nKey elements visible on-screen include:\n- **Postman logo** in the top left corner.\n- Text that reads, \"A faster way to tame API sprawl.\"\n- A subtitle stating: \"Platform engineering tips for a growing API footprint.\"\n\nThe main content is an image of a guide cover with icons representing different aspects such as security and analytics. The text on this section says:\n\"Read the guide\"\n\nThere are no prices or offers visible in the advertisement, but there's a clear call-to-action button labeled: \"Read the guide.\"",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 153,
+      "duration_s": 14.559
+    },
+    "ad_ids": [
+      "ad_27",
+      "ad_24",
+      "ad_150",
+      "ad_149",
+      "ad_211"
+    ]
+  },
+  "media/puma/app-early-access-1829335934289583.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features two individuals wearing Puma clothing items against a backdrop that includes posters with African designs. The main product is clearly displayed as part of an advertising campaign for Puma's latest collection.\n\nThere are no visible texts, prices, offers, badges, or CTAs on this particular ad image; it focuses solely on the visual presentation of the products and their designers' styles within a specific setting that emphasizes cultural elements through posters.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1196,
+      "completion_tokens": 87,
+      "duration_s": 16.942
+    },
+    "ad_ids": [
+      "ad_100",
+      "ad_97",
+      "ad_174"
+    ]
+  },
+  "media/puma/app-exclusive-drops-1080446293931056.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a woman holding a smartphone with Puma branding prominently displayed on it. She is wearing a black and white tracksuit jacket with the Puma logo visible. The background has purple lighting effects, giving an energetic feel to the scene.\n\nThere are no specific texts or prices mentioned in this image; all text appears as part of the product design elements (e.g., \"PUMA\" on her clothing).",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 85,
+      "duration_s": 23.537
+    },
+    "ad_ids": [
+      "ad_99",
+      "ad_98"
+    ]
+  },
+  "media/ramp/ai-cost-ownership-2699190287187759.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for Ramp AI costs with a focus on clearer ownership over spending by team, project, or key where available.\n\nKey elements:\n- The main product/subject: \"Ramp\" and its associated AI services.\n- Specific mention of Opus 4.6 as an example service that has been used this week.\n- Total spend for the week is $884K on Opus 4.6, with a breakdown showing usage details.\n\nThe background setting appears to be digital or online, likely displayed in a user interface where spending data can be viewed and managed by teams or projects within an organization using AI services from Ramp.\n\nAll visible text includes:\n- \"AI costs.\"\n- \"Clearer ownership.\"\n- \"See spend by team, project or key where available.\"\n- \"$884K spent this week\"\n- \"Claude Opus 4.6\" with a bar indicating usage.\n- Total tokens consumed: $598,400\n- Additional text mentioning the specific version of Opus used.\n\nThe language is primarily in English and includes technical terms related to AI services and spending management within an organization's context.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 236,
+      "duration_s": 17.827
+    },
+    "ad_ids": [
+      "ad_54",
+      "ad_56",
+      "ad_161",
+      "ad_160"
+    ]
+  },
+  "media/ramp/ai-spend-visibility-29895819873336825.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for a service that tracks AI spend by provider and model. It shows an overview with specific details such as \"AI token spend\" amounting to $106K at a price per million tokens of $9.51, totaling 2.46B output tokens.\n\n**Text in the image:**\n- **Title:** AI spend changed.\n- **Subtitle:** Know why.\n- **Main Text:** Trace changes by provider and model.\n- **Details Section:**\n  - \"AI token spend\"\n    - Overview\n      - $108K →\n        - Price per million tokens:\n          - $9.51\n\n**Language of the text in English (English).**\n\nThe background is a gradient from dark to light green, providing contrast for readability and visual appeal.\n\nThis advertisement aims to inform users about AI spending trends by provider and model through detailed analytics provided by the service being advertised.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 190,
+      "duration_s": 20.071
+    },
+    "ad_ids": [
+      "ad_57",
+      "ad_55"
+    ]
+  },
+  "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+    "media_type": "video",
+    "duration_ms": 6016,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:03",
+      "00:03.5",
+      "00:04.5"
+    ],
+    "summary": "### Scene-by-Scene Description of the Video Ad\n\n#### 00:00 - 00:02:\n**Scene:** The video opens with a festive scene featuring animated reindeer characters dressed in holiday attire, including Santa hats and Christmas sweaters. They are dancing joyfully to music, creating an energetic and lively atmosphere.\n\n- **Text/Captions/CTAs:** None visible on-screen at this timestamp.\n  \n#### 00:02 - 00:03:\n**Scene:** The reindeer continue their festive dance routine as the camera zooms in slightly. One of them is holding a can of Red Bull, suggesting that it might be part of the product being advertised.\n\n- **Text/Captions/CTAs:** None visible on-screen at this timestamp.\n  \n#### 00:03 - 00:04:\n**Scene:** The camera focuses more closely on one reindeer character. It is now holding a can of Red Bull, and its expression appears to be that of surprise or excitement.\n\n- **Text/Captions/CTAs:** None visible on-screen at this timestamp.\n  \n#### 00:03 - 00:04:\n**Scene:** The camera shifts slightly again. Now the reindeer is lying down with a can of Red Bull in its mouth, and it looks as if it has just taken a sip.\n\n- **Text/Captions/CTAs:** None visible on-screen at this timestamp.\n  \n#### 00:04 - 00:05",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1223,
+      "completion_tokens": 320,
+      "duration_s": 19.519
+    },
+    "ad_ids": [
+      "ad_67",
+      "ad_69",
+      "ad_166"
+    ]
+  },
+  "media/red-bull/festive-plans-2-4732549503647523.mp4": {
+    "media_type": "video",
+    "duration_ms": 6016,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:03",
+      "00:03.5",
+      "00:04.5"
+    ],
+    "summary": "### Scene-by-Scene Description of the Video Ad\n\n#### 00:00 - 00:02:\n**Scene:** The video opens with a festive scene featuring reindeer characters dressed in Christmas hats, dancing joyfully on stage.\n\n- **Text/Captions/CTAs:** None visible at this timestamp.\n  \n---\n\n### Scene-by-Scene Description\n\n#### 00:03 - 00:04.5:\n**Scene:** The video transitions to a close-up of the reindeer characters as they continue their festive dance, now with more emphasis on their movements and expressions.\n\n- **Text/Captions/CTAs:** None visible at this timestamp.\n  \n---\n\n### Scene-by-Scene Description\n\n#### 00:04.5 - 00:06:\n**Scene:** The video shifts to a close-up of the reindeer characters as they continue their dance, now with more emphasis on their movements and expressions.\n\n- **Text/Captions/CTAs:** None visible at this timestamp.\n  \n---\n\n### Scene-by-Scene Description\n\n#### 00:07 - 00:12:\n**Scene:** The video transitions to a close-up of the reindeer characters as they continue their dance, now with more emphasis on their movements and expressions.\n\n- **Text/Captions/CTAs:** None visible at this timestamp.\n  \n---\n\n### Scene-by-Scene Description\n\n#### 00:13 - 00:24:\n**Scene:** The video transitions to a close-up of",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1253,
+      "completion_tokens": 320,
+      "duration_s": 18.246
+    },
+    "ad_ids": [
+      "ad_70",
+      "ad_68"
+    ]
+  },
+  "media/renault/discover-kangoo-28046608111677272.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a white Renault Kangoo Van positioned against a gradient gray background with subtle lighting effects to highlight its sleek design and modern appearance.\n\nAll visible text on-screen includes:\n- \"RENAULT KANGOO VAN\"\n- The car model name, \"Kangoo Van,\" is prominently displayed in the center of the image.\n- A small Renault logo at the bottom right corner.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 79,
+      "duration_s": 17.181
+    },
+    "ad_ids": [
+      "ad_79",
+      "ad_75",
+      "ad_168",
+      "ad_169"
+    ]
+  },
+  "media/renault/kangoo-electric-test-drive-958576530566999.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a white Renault Kangoo E-Tech Electric van parked outside a building with blue walls under clear skies.\n\n**Visible Text:**\n- RENAULT KANGOO\n- E-TECH ELECTRIC\n\nThere are no prices, offers, badges, or CTAs visible in the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 63,
+      "duration_s": 15.092
+    },
+    "ad_ids": [
+      "ad_76",
+      "ad_80"
+    ]
+  },
+  "media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:03.8",
+      "00:04.5",
+      "00:07.5"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:02:\n**Scene:** The video opens in a modern office setting where two individuals are seated across from each other, engaged in conversation.\n\n---\n\n#### 00:03.8 - 00:04.5\n**Scene:** The scene transitions to the same setup with both individuals still conversing and gesturing towards their phones or tablets.\n- **Text/Captions/CTAs:** None visible on-screen at these timestamps.\n\n---\n\n#### 00:07.5\n**Scene:** A new individual joins in, sitting next to one of the original two people who are now holding a tablet device with an app open and gesturing towards it as they continue their conversation.\n- **Text/Captions/CTAs:** None visible on-screen at this timestamp.\n\n---\n\n### Summary:\n1. The video opens in a modern office setting where two individuals are seated across from each other, engaged in conversation.\n2. At 0:38 to 4:5 seconds into the video, both original participants continue their discussion with gestures towards tablets or phones they might be using for product demonstrations and app screens.\n3. By 7:5 seconds, a new individual joins them at one of the tables while continuing the conversation.\n\n### Additional Notes:\n- The timestamps provided are based on the sequence in which frames were captured from the video ad storyboard contact sheet.\n- There is no visible text or captions/click-to-trade CTAs present during these specific time points.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1256,
+      "completion_tokens": 319,
+      "duration_s": 25.806
+    },
+    "ad_ids": [
+      "ad_41",
+      "ad_43",
+      "ad_156"
+    ]
+  },
+  "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+    "media_type": "video",
+    "duration_ms": 15019,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.9",
+      "00:02.1",
+      "00:04.5",
+      "00:08.1",
+      "00:10"
+    ],
+    "summary": "### Scene-by-scene description of the video ad:\n\n#### 00:00-00:02:\n**Scene:** A woman is sitting in a cozy living room, holding her phone.\n**Text/Caption:** \"SAMSUNG presents\"\n  \n---\n\n#### 00:04.5 - 00:10:\n**Product Demo and UI/Screen Capture:**\nThe video shows the Samsung Galaxy Fold smartphone being used by two people seated on a couch in a living room setting.\n\n- **Timestamps (Exact):**\n  * 00:08.1\n    - The phone is opened, displaying its screen.\n  \n---\n\n**Text/Caption:** \"Quick Share\"\n\n---\n### Summary of visible text/captions/CTAs:\n* 00:04.5 - 00:10: \n   **\"SAMSUNG presents Quick Share.\"**\n\nThis summary outlines the key elements and timestamps from your provided storyboard contact sheet for a Samsung video ad, focusing on product demonstration and UI/UI screens captured within specific time frames.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1256,
+      "completion_tokens": 223,
+      "duration_s": 35.033
+    },
+    "ad_ids": [
+      "ad_42",
+      "ad_45",
+      "ad_195",
+      "ad_194"
+    ]
+  },
+  "media/square/merchant-payment-setup-1430259711995845.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a person standing behind a counter with various items such as cups, straws, and a tray filled with food. The background appears to be an indoor setting, possibly a fast-food restaurant.\n\n**Text visible on-screen:**\n- \"Easy to set up.\"\n- \"Ready to sell.\"\n\nBoth texts are in English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 68,
+      "duration_s": 25.769
+    },
+    "ad_ids": [
+      "ad_110"
+    ]
+  },
+  "media/square/stored-card-invoice-workflow-1035355455972728.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a woman at a counter with two customers behind her. The main product is Square's payment processing service.\n\n**Visible Text:**\n- \"Switch to Square and get paid faster.\"\n\nThere are no prices, offers, badges, or CTAs visible on-screen text in this ad. \n\nThe language of the text shown is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1160,
+      "completion_tokens": 70,
+      "duration_s": 23.706
+    },
+    "ad_ids": [
+      "ad_109"
+    ]
+  },
+  "media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+    "media_type": "video",
+    "duration_ms": 10005,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:03.4",
+      "00:04.8",
+      "00:05"
+    ],
+    "summary": "### Scene-by-scene Description\n\n#### 00:00-00:02:\n1. **Opening of the Video**:\n   - The video opens with a black screen displaying \"STARBUCKS REWARDS\" in white text at the top.\n   \n#### 00:03.4-00:05\n1. **Product Demos and UI/App Screens**:\n    - Three smartphone screens are shown, each representing different steps of ordering through Starbucks' app or paying with cash/card/app.\n\n2. **Text on Screen (Timestamps)**:\n   - \"Order in the app\" is displayed at 0:3.\n     - The first screen shows a phone displaying an order review for two beverages (\"Gingerbread Chai Latte,\" \"$5.41\").\n       - A second beverage, \"Caffe Lattes,\" appears with another price of $6.29.\n\n   - At 0:48:\n     - Another smartphone screen displays the same order details as before.\n   \n    - Finally at 0:5:\n      - The third phone shows a different view where you can review and pay for your order, emphasizing \"Pay with cash/card/app.\"\n\n3. **Product Demos** (Bottom of Screen):\n   - Six Starbucks beverages are displayed in red cups with the iconic green logo.\n     - Each cup has whipped cream on top.\n\n#### 00:5-10\n1. **Text and CTAs**:\n    - \"STARBUCKS REWARDS\" is prominently displayed at",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1224,
+      "completion_tokens": 320,
+      "duration_s": 27.279
+    },
+    "ad_ids": [
+      "ad_16",
+      "ad_14"
+    ]
+  },
+  "media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+    "media_type": "video",
+    "duration_ms": 10005,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:01.5",
+      "00:02",
+      "00:03.3",
+      "00:04.5",
+      "00:07.4"
+    ],
+    "summary": "### Scene-by-scene description of the 10-second video ad:\n\n#### Frame 0:00-00:02:\n**Scene:** A woman is holding a smartphone with her left hand, showing it to someone else.\n**Text/Captions/CTAs:** \"Coffee break?\" and \"We've got you.\"\n\n---\n\n### Scene-by-scene description of the video ad:\n\n#### Frame 0:03.3-00:15:\n**Scene:** The woman is now holding a Starbucks coffee cup in her left hand, while still showing it to someone with her right hand.\n**Text/Captions/CTAs:** \"Order ahead\" and \"Pick the time that works for you.\"\n\n---\n\n### Summary of visible text/captions/CTAs:\n\n1. **0:02-0:03**: \n   - Text/Caption: \"Coffee break?\"\n   \n2. **0:04-0:07**:\n   - Text/Caption: \"We've got you.\"\n  \n3. **0:08-0:15**:\n   - Text/Caption: \"Order ahead\"\n     - CTAs/Offers: None explicitly mentioned.\n     \n4. **0:16-0:29**: \n   - Text/Caption: \"Pick the time that works for you.\"\n   \n---\n\nThis storyboard contact sheet provides a clear and detailed breakdown of each frame, highlighting both textual elements and visual cues within the 10-second video ad from Starbucks Rewards.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 314,
+      "duration_s": 26.374
+    },
+    "ad_ids": [
+      "ad_13",
+      "ad_15",
+      "ad_146",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "media/stripe/get-paid-without-code-956203527035969.mp4": {
+    "media_type": "video",
+    "duration_ms": 25920,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:02",
+      "00:04.5",
+      "00:13",
+      "00:22.2",
+      "00:23.7"
+    ],
+    "summary": "Sure! Here is a detailed description of the scene-by-scene for each frame in your video ad:\n\n### Frame 0:00-0:02:\n**Scene:** The opening title card appears, introducing the concept with \"Now that you can build faster\" followed by an animated loading icon. This sets up the viewer's anticipation and introduces the main theme of speed.\n\n---\n\n### Frame 0:13\n**Text/Captions/CTAs:**\n- **Title Card Text:** \n    - \"Start selling in minutes\"\n  \n- **Product Demo UI/App Screen:**\n   - A product demo screen is shown with a payment page interface.\n   \n- **Price and Offer Selector:**\n   - The price displayed on the screen reads \"$15.00 USD.\"\n\n---\n\n### Frame 0:23\n**Text/Captions/CTAs:**\n- **Title Card Text:** \n    - \"Launch sooner\"\n  \n- **Product Demo UI/App Screen:**\n   - A similar product demo is shown, but this time with a different payment page interface.\n   \n- **Price and Offer Selector:**\n   - The price displayed on the screen reads \"$15.00 USD.\"\n\n---\n\n### Frame 0:4\n**Text/Captions/CTAs:**\n- **Title Card Text:** \n    - \"Now that you can build faster\"\n  \n- **Product Demo UI/App Screen:**\n   - Another product demo is shown, this time with a third payment page interface.\n   \n- **Price and Offer Selector:**",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1224,
+      "completion_tokens": 320,
+      "duration_s": 30.25
+    },
+    "ad_ids": [
+      "ad_108",
+      "ad_112",
+      "ad_204"
+    ]
+  },
+  "media/stripe/share-a-payment-link-1683921193299585.mp4": {
+    "media_type": "video",
+    "duration_ms": 46315,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:02",
+      "00:06.5",
+      "00:21.3",
+      "00:23.2",
+      "00:24.7"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:06.5:\n1. **Opening Shot**: The video opens with a split screen showing three individuals in different frames.\n   - Frame 1 (Left): A person wearing glasses, smiling and looking at the camera.\n   - Frame 2 (Middle): Another individual also wearing glasses, speaking animatedly while gesturing towards their face.\n   - Frame 3 (Right): The third person is shown with a neutral expression.\n\n#### 00:06.5-00:14:\nThe video transitions to show the product demo on an app screen at timestamp **00:21** and continues until **00:27**, where it shows different payment methods.\n   - The first frame displays \"Testing\" with a green highlight bar from 00:23.5-00:24, indicating testing phase completion.\n\n#### 00:28:\nThe video then transitions to show the app screen displaying various payment options at **00:29**.\n   - The text on-screen reads \"Pay with Stripe\" and shows different methods such as Alipay, WeChat Pay, etc., each highlighted in green bars from timestamps of approximately 00:31-00:45.\n\n#### Summary:\nThe video starts by showing three individuals interacting. It then transitions to a split screen where the first individual is testing something while another person consults with them about it.\nNext, there's an app demo showcasing different payment methods",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1226,
+      "completion_tokens": 320,
+      "duration_s": 29.958
+    },
+    "ad_ids": [
+      "ad_107",
+      "ad_111",
+      "ad_177",
+      "ad_178",
+      "ad_191",
+      "ad_205"
+    ]
+  },
+  "media/target/airpods-max-product-still-1136690552479592.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features a pair of white wireless earbuds with black accents. The left earbud has an \"R\" label indicating it is for the right ear, while both buds have small circular cutouts on top and a speaker grille at the bottom. There are no visible prices or offers in this image.\n\n**ALL visible text:**\n- R (indicating the right ear bud)",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1140,
+      "completion_tokens": 79,
+      "duration_s": 24.994
+    },
+    "ad_ids": [
+      "ad_07"
+    ]
+  },
+  "media/target/airpods-max-sound-waves-3648227128660176.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The main product is Apple AirPods Max 2 headphones displayed against a white background with colorful accents forming an arc around them.\n\nVisible text includes: \"AirPods Max 2\" and some stylized elements that resemble sound waves or a rainbow, but no specific prices are mentioned in the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 62,
+      "duration_s": 25.838
+    },
+    "ad_ids": [
+      "ad_11"
+    ]
+  },
+  "media/target/apple-holiday-assortment-1332346628909092.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement features three smartphones with different colors: orange, black, and yellow. The main product is an Apple device that includes a laptop icon and another circular logo.\n\n**Text visible on-screen:** \n- \"Give the gift of whoa!\"\n\nNo prices or offers are mentioned; it's purely promotional content for the products shown in the image.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 70,
+      "duration_s": 25.023
+    },
+    "ad_ids": [
+      "ad_08",
+      "ad_06"
+    ]
+  },
+  "media/target/apple-watch-series-12-1413050974101019.jpg": {
+    "media_type": "image",
+    "slide_count": 1,
+    "summary": "The advertisement is for Apple Watch Series 12, highlighting its advanced heart rate sensing technology as one of its key features.\n\n**Visible Text:**\n- The most accurate heart rate sensing in a wearable.\n- New\n- Apple WATCH SERIES 12\n\nAdditional information at the bottom:\n- Requires iPhone 11 or later with iOS 13.0 or later.\n- Apple-conducted study on heart rate accuracy, July-August 2019.\n\nThe language of the text is English.",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1191,
+      "completion_tokens": 104,
+      "duration_s": 25.144
+    },
+    "ad_ids": [
+      "ad_09",
+      "ad_145"
+    ]
+  },
+  "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+    "media_type": "video",
+    "duration_ms": 30016,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:02",
+      "00:03.4",
+      "00:04.5",
+      "00:15"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00-00:02:\n**Scene:** The video opens with a close-up of three miniature houses, each progressively zooming out to reveal more details.\n\n1. **Text/Captions/CTAs**: \n   - \"Cocoa Chilton's\"\n   \n2. **Visual Elements**:\n   - Three small model houses are shown.\n   - Each house is detailed and has distinct architectural features like red roofs or balconies.\n   - The camera zooms out, revealing more of the miniature town setting.\n\n#### 00:03-00:15\n**Scene:** The video transitions to a wider view showcasing various elements within the cocoa chilton's store. \n\n1. **Text/Captions/CTAs**: \n   - \"Cocoa Chilton’s\"\n   \n2. **Visual Elements**:\n   - A cozy, well-lit interior of a chocolate shop is shown.\n     - The setting includes shelves with products and decorations.\n     - There are small animals (possibly mice) interacting in the store.\n\n3. **Specific Details**: \n   - On one shelf, there's an array of chocolates displayed neatly along with other items like mugs or decorative boxes.\n   - A piano is visible near some animal figures, suggesting a playful and inviting atmosphere within the shop.\n\n#### Summary:\n- The video starts by showcasing miniature houses in detail before transitioning to reveal more about the cocoa chilton’s store environment. \n- It highlights various products on display inside the shop with small animals adding",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1224,
+      "completion_tokens": 320,
+      "duration_s": 21.308
+    },
+    "ad_ids": [
+      "ad_53",
+      "ad_51"
+    ]
+  },
+  "media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+    "media_type": "video",
+    "duration_ms": 34633,
+    "sampled_timestamps": [
+      "00:00.3",
+      "00:00.5",
+      "00:03.4",
+      "00:04.5",
+      "00:07.8",
+      "00:17.3"
+    ],
+    "summary": "### Scene-by-Scene Description\n\n#### 00:00 - 00:02:\n- **Scene:** The video opens in a split screen format, showing three different people.\n  \n#### 00:03 - 00:17.3:\n- **First Person (Top Left):**\n  - **Text/Caption/CTA:** \"If you run a salon after you've closed.\"\n    - This person is speaking and gesturing with their hands, likely explaining something.\n  \n- **Second Person (Middle Center):**\n  - **Text/Caption/CTA:** \"if you run a salon\"\n    - Similar to the first person but slightly different wording.\n\n- **Third Person (Top Right):**\n  - **Text/Caption/CTA:** \"after you've closed.\"\n    - This individual is also speaking and gesturing, possibly elaborating on what was said by others.\n  \n#### 00:17.3:\n- **Scene Change to a Single Screen with Laptop Screenshots:**\n  - The video transitions back to the original split screen format but now shows only one person in each frame.\n\n### Detailed Breakdown\n\n**First Person (Top Left):**\n- **Text/Caption/CTA:** \"And by morning\"\n    - This individual is likely explaining or demonstrating something related to a business operation, possibly closing and reopening processes.\n  \n**Second Person (Middle Center):**\n  - **Text/Caption/CTA:** \"So I built this on Lovelive.\"\n    - The second person",
+    "usage": {
+      "model": "qwen2.5vl:3b",
+      "prompt_tokens": 1228,
+      "completion_tokens": 320,
+      "duration_s": 28.929
+    },
+    "ad_ids": [
+      "ad_115"
+    ]
+  }
+}

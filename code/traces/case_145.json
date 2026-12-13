@@ -1,0 +1,82 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 1
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1901,
+        "completion_tokens": 290,
+        "duration_s": 20.449
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": true,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_749",
+            "detail": "Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive."
+          },
+          {
+            "source_id": "ad-limit_751",
+            "detail": "Signed account finance terms for this full $125 booking. Contribution is $18.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive."
+          }
+        ],
+        "rationale": "Both ads ad_92 and ad_93 are eligible to fill the Air Monarch IV media block in California with a full budget of $125. However, neither offers positive net value when considering the signed contribution per order after incentives and reservation prices. Ad_92 projects a net value of $343 - $28 - $125 = $70, while ad_93 projects a net value of $259 - $18 - $125 = -$36. Therefore, neither ad is recommended for booking."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": true,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_92",
+            "scope": {
+              "scope_id": "scope_389"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_390 (São Paulo) for ad_92."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_145",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"net_value\",\"value\":343.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":102,\"denominator\":1428}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":289,\"primary\":{\"name\":\"net_value\",\"value\":259.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":119,\"denominator\":1700}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_749\",\"detail\":\"Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive.\"},{\"source_id\":\"ad-limit_751\",\"detail\":\"Signed account finance terms for this full $125 booking. Contribution is $18.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive.\"}]",
+    "rationale": "Both ads ad_92 and ad_93 are eligible to fill the Air Monarch IV media block in California with a full budget of $125. However, neither offers positive net value when considering the signed contribution per order after incentives and reservation prices. Ad_92 projects a net value of $343 - $28 - $125 = $70, while ad_93 projects a net value of $259 - $18 - $125 = -$36. Therefore, neither ad is recommended for booking."
+  }
+}

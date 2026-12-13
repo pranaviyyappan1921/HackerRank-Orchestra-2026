@@ -1,0 +1,142 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 1,
+      "video_segments_available": 6,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1948,
+        "completion_tokens": 176,
+        "duration_s": 13.334
+      },
+      "response": {
+        "action": "finalize",
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "evidence_refs": [
+          {
+            "source_id": "campaign_18",
+            "detail": "Campaign objective and success criteria"
+          },
+          {
+            "source_id": "ad_limit_939",
+            "detail": "Ad limit for ad_221 in Atlanta"
+          },
+          {
+            "source_id": "ad_limit_940",
+            "detail": "Ad limit for ad_220 in Atlanta"
+          }
+        ],
+        "rationale": "The verified allocation funds the ad with the lower cost per outcome, ad_220 at $6.04 per first grocery order, within its scope and budget constraints."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_ab_comparisons",
+        "get_video_segments",
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 4093,
+        "completion_tokens": 296,
+        "duration_s": 24.71
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "status": "analyzed",
+            "comparison_id": "ab-test_615",
+            "arms": [
+              "arm_01",
+              "arm_02"
+            ],
+            "varied": [
+              "media_path"
+            ],
+            "held_fixed": [
+              "ad_copy",
+              "cta",
+              "region",
+              "delivery_dates",
+              "qualifying_cohort"
+            ],
+            "finding": "Ad 220 (B) had a lower cost per outcome and higher secondary rate, indicating it performed better in the randomized test."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "video-segment_620",
+            "detail": "Peak CTA segment with highest cta_clicks_per_100_starts"
+          },
+          {
+            "source_id": "ab-test_615",
+            "detail": "Completed A/B test results"
+          }
+        ],
+        "rationale": "Ad 220 (B) was selected for funding based on its lower cost per outcome and higher secondary rate, as evidenced by the randomized test. The peak CTA segment's timestamp range is 00:08.9–00:10.5."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_220",
+            "scope": {
+              "scope_id": "scope_1275"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1276 (Chicago) for ad_83."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_391",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_221\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":82,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":376}},{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"video-segment_620\",\"detail\":\"Peak CTA segment with highest cta_clicks_per_100_starts\"}]",
+    "rationale": "Ad 220 (B) was selected for funding based on its lower cost per outcome and higher secondary rate, as evidenced by the randomized test. The peak CTA segment's timestamp range is 00:08.9–00:10.5."
+  }
+}

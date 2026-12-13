@@ -1,0 +1,128 @@
+{
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1647,
+        "completion_tokens": 192,
+        "duration_s": 13.92
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4741",
+            "detail": "Outcome report for ad_50"
+          },
+          {
+            "source_id": "secondary-report_2281",
+            "detail": "Secondary report for ad_50"
+          }
+        ],
+        "rationale": "Funding ad_50 under the scope of 'scope_1294' (Northeast) with a spend of $719.12, as it meets the criteria and has a late gift delivery rate within limits. The unallocated budget is $0."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2108,
+        "completion_tokens": 354,
+        "duration_s": 25.392
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": "ad_50",
+            "element": "copy",
+            "proposed_change": "Replace 'check delivery before you order' with 'unboxing video'",
+            "reference": "video-segment_4741",
+            "reason": "To align with the placement approval requirement of using Cozy Cottage unboxing or gift-focused copy.",
+            "source_id": "ad_50"
+          }
+        ],
+        "comparisons": [],
+        "evidence_refs": [
+          {
+            "source_id": "outcome-report_4741",
+            "detail": "Confirmed net_value of $1,568.88 for ad_50 with late_gift_delivery_rate at 5.77% (meets limit)"
+          },
+          {
+            "source_id": "secondary-report_2281",
+            "detail": "Confirmed late_gift_delivery_rate of 5.77% for ad_50, meeting the <=8% limit"
+          }
+        ],
+        "rationale": "Ad_50 and Ad_51 both meet the primary objective with a net_value of $1,568.88. However, Ad_50's copy has been modified to include Cozy Cottage unboxing video as required by placement approval. Both ads have a late_gift_delivery_rate within the limit, but only Ad_50 is funded due to its alignment with the creative requirement."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_50",
+            "scope": {
+              "scope_id": "scope_1294"
+            },
+            "allocation_usd": 125
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": [
+          "Ineligible scope scope_1295 (Midwest) for ad_53."
+        ]
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_451",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"value\":1568.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":416}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"value\":1568.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":488}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_50\",\"element\":\"copy\",\"proposed_change\":\"Replace 'check delivery before you order' with 'unboxing video'\",\"reference\":\"video-segment_4741\",\"reason\":\"To align with the placement approval requirement of using Cozy Cottage unboxing or gift-focused copy.\",\"source_id\":\"ad_50\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_4741\",\"detail\":\"Confirmed net_value of $1,568.88 for ad_50 with late_gift_delivery_rate at 5.77% (meets limit)\"},{\"source_id\":\"secondary-report_2281\",\"detail\":\"Confirmed late_gift_delivery_rate of 5.77% for ad_50, meeting the <=8% limit\"}]",
+    "rationale": "Ad_50 and Ad_51 both meet the primary objective with a net_value of $1,568.88. However, Ad_50's copy has been modified to include Cozy Cottage unboxing video as required by placement approval. Both ads have a late_gift_delivery_rate within the limit, but only Ad_50 is funded due to its alignment with the creative requirement."
+  }
+}

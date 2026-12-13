@@ -1,0 +1,176 @@
+{
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "qwen2.5:7b",
+  "steps": [
+    {
+      "step": "initial_retrieval",
+      "tools": [
+        "get_campaign_brief",
+        "get_case_evidence"
+      ],
+      "eligible_candidates": 2,
+      "ab_tests_available": 0,
+      "video_segments_available": 0,
+      "peer_ads_available": 0
+    },
+    {
+      "step": "agent_turn_1",
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 1806,
+        "completion_tokens": 296,
+        "duration_s": 24.984
+      },
+      "response": {
+        "action": "finalize",
+        "requested_tools": [],
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [],
+        "comparisons": [
+          {
+            "comparison_id": null,
+            "arms": [
+              "ad_71",
+              "ad_72"
+            ],
+            "varied": [
+              "show_correct_parlour_name_first"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer"
+            ],
+            "decision_rule": "lift",
+            "estimated_cost_usd": 85,
+            "available_for_test_usd": 65,
+            "fits_budget": true,
+            "fits_deadline": false
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad-limit_550",
+            "detail": "Current signed spend clearance for this placement."
+          },
+          {
+            "source_id": "ad-limit_551",
+            "detail": "Current signed spend clearance for this placement."
+          }
+        ],
+        "rationale": "The verified allocation uses $85 for ad_72 and $65 for ad_71, totaling the available budget. A proposed test to show the correct parlour name first is suggested with an estimated cost of $85, but it does not fit within the deadline."
+      }
+    },
+    {
+      "step": "agent_turn_2",
+      "tools_executed": [
+        "get_creative_and_peer_context",
+        "solve_verified_allocations"
+      ],
+      "usage": {
+        "model": "qwen2.5:7b",
+        "prompt_tokens": 2220,
+        "completion_tokens": 398,
+        "duration_s": 33.556
+      },
+      "response": {
+        "allocation_params": {
+          "exclusive_block": false,
+          "allow_projected": false,
+          "per_ad_contribution": {},
+          "excluded_pairs": []
+        },
+        "creative_recommendations": [
+          {
+            "ad_variant_id": null,
+            "element": "copy",
+            "proposed_change": "Show the correct parlour name first to reduce location errors.",
+            "reference": "ad_71 and ad_72",
+            "reason": "To address the client's objective of reducing invalid campaign code rates by improving location accuracy.",
+            "source_id": "case_333"
+          }
+        ],
+        "comparisons": [
+          {
+            "status": "proposed",
+            "comparison_id": null,
+            "arms": [
+              "A: Show parlour name first",
+              "B: Current copy"
+            ],
+            "varied": [
+              "copy"
+            ],
+            "held_fixed": [
+              "audience",
+              "placement",
+              "offer"
+            ],
+            "decision_rule": "Use the arm with lower invalid campaign code rate.",
+            "estimated_cost_usd": 150,
+            "available_for_test_usd": 150,
+            "fits_budget": true,
+            "fits_deadline": true
+          }
+        ],
+        "evidence_refs": [
+          {
+            "source_id": "ad_72",
+            "detail": "scope_1413, delivery_2418"
+          },
+          {
+            "source_id": "ad_71",
+            "detail": "scope_1414, delivery_2419"
+          }
+        ],
+        "rationale": "Ad_72 and ad_71 are funded based on their confirmed primary metrics. The remaining budget of $150 will be allocated to test the proposed creative change by showing the correct parlour name first to reduce location errors, with a proposed A/B test that fits within the budget and deadline."
+      }
+    },
+    {
+      "step": "deterministic_verification",
+      "allocation_params": {
+        "exclusive_block": false,
+        "allow_projected": false,
+        "per_ad_contribution": {},
+        "excluded_pairs": []
+      },
+      "result": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_72",
+            "scope": {
+              "scope_id": "scope_1413"
+            },
+            "allocation_usd": 85
+          },
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1414"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "notes": []
+      }
+    }
+  ],
+  "final_record": {
+    "case_id": "case_333",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1413\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1414\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1413\"},\"spend_usd\":677.65,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":375}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1414\"},\"spend_usd\":677.65,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":15,\"denominator\":165}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy\",\"proposed_change\":\"Show the correct parlour name first to reduce location errors.\",\"reference\":\"ad_71 and ad_72\",\"reason\":\"To address the client's objective of reducing invalid campaign code rates by improving location accuracy.\",\"source_id\":\"case_333\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"A: Show parlour name first\",\"B: Current copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\"],\"decision_rule\":\"Use the arm with lower invalid campaign code rate.\",\"estimated_cost_usd\":150,\"available_for_test_usd\":0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_72\",\"detail\":\"scope_1413, delivery_2418\"},{\"source_id\":\"ad_71\",\"detail\":\"scope_1414, delivery_2419\"}]",
+    "rationale": "Ad_72 and ad_71 are funded based on their confirmed primary metrics. The remaining budget of $150 will be allocated to test the proposed creative change by showing the correct parlour name first to reduce location errors, with a proposed A/B test that fits within the budget and deadline."
+  }
+}
